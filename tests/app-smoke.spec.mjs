@@ -21,3 +21,21 @@ test('homepage search and manifest',async({page,request})=>{
  expect(manifest.start_url).toBe('./index.html');
  expect(manifest.display).toBe('standalone');
 });
+test('PWA versioned assets use exact offline cache',async({page,context})=>{
+ await page.goto(base+'/index.html');
+ await page.evaluate(async()=>{
+  await navigator.serviceWorker.register('app-platform-sw.js');
+  await navigator.serviceWorker.ready;
+ });
+ await page.reload();
+ await expect.poll(()=>page.evaluate(()=>Boolean(navigator.serviceWorker.controller))).toBe(true);
+ const path='app-tabs.css?v=offline-test';
+ const online=await page.evaluate(async p=>{const r=await fetch(p);return {ok:r.ok,body:await r.text()};},path);
+ expect(online.ok).toBe(true);
+ await context.setOffline(true);
+ try{
+  const offline=await page.evaluate(async p=>{const r=await fetch(p);return {ok:r.ok,body:await r.text()};},path);
+  expect(offline).toEqual(online);
+  expect(await page.evaluate(async()=>{try{await fetch('app-tabs.css?v=never-cached');return false;}catch{return true;}})).toBe(true);
+ }finally{await context.setOffline(false);}
+});
