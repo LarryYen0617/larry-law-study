@@ -1,0 +1,11 @@
+{
+  "id": "./app-shell.html",
+  "name": "法域中樞",
+  "short_name": "法域中樞",
+  "start_url": "./app-shell.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f5f0",
+  "theme_color": "#f7f5f0",
+  "lang": "zh-Hant"
+}
