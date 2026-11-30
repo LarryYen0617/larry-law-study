@@ -5,7 +5,7 @@
  ['主要功能',[['home','首頁','index.html',''],['search','搜尋','search-preview.html',''],['courses','課程內容與重點','courses.html',''],['questions','模擬試題','questions.html?view=choice',''],['reading','閱讀','reading.html','']]],
  ['課程資源',[['notes','筆記與法條','essentials.html',''],['english','法學英文','legal-english.html',''],['science','光電科技','photonics.html','']]],
  ['練習與閱讀',[['exams','考試資料','exams.html',''],['saved','收藏與複習','discover.html','#view=saved'],['daily','每日導讀','workspace.html','#/daily'],['novel','小說','novel.html','']]],
- ['個人工具',[['progress','學習進度','workspace.html','progress'],['materials','個人教材','workspace.html','materials'],['coverage','來源與校訂','coverage.html',''],['official','官方法源','study-toolkit.html','#sources'],['settings','備份與設定','settings.html','']]]
+ ['個人工具',[['progress','學習進度','workspace.html','progress'],['official','官方法源','study-toolkit.html','#sources'],['admin','管理中心','admin-center.html','']]]
  ];
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function destination(file,target,subject='crime',current=''){
