@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "法域中樞",
+  "short_name": "法域中樞",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fafaf8",
+  "theme_color": "#fafaf8",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
