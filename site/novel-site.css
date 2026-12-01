@@ -1,5 +1,6 @@
+@import url("theme-tokens.css");
 *{box-sizing:border-box}
-:root{color-scheme:light;--paper:#f6f1e6;--ink:#302821;--muted:#716553;--line:#d6c9b4;--accent:#79551b;--size:16px;--leading:1.55;--kai:"DFKai-SB","標楷體",BiauKai,"LXGW WenKai TC","Kaiti TC",serif;--face:var(--kai);font-family:system-ui,sans-serif}
+:root{color-scheme:light;--paper:#f6f1e6;--ink:#302821;--muted:#716553;--line:#d6c9b4;--accent:var(--lex-accent,#79551b);--size:16px;--leading:1.55;--kai:"DFKai-SB","標楷體",BiauKai,"LXGW WenKai TC","Kaiti TC",serif;--face:var(--kai);font-family:system-ui,sans-serif}
 :root[data-theme=white]{--paper:#fff;--ink:#282626;--muted:#646464;--line:#dadada}
 :root[data-theme=green]{--paper:#e8f0e5;--ink:#25372b;--muted:#4e6556;--line:#bbcbbd}
 :root[data-theme=night]{color-scheme:dark;--paper:#202521;--ink:#f3eddf;--muted:#c1b9a9;--line:#495349;--accent:#a4c4a8}
@@ -18,7 +19,7 @@ button:disabled{opacity:.4;cursor:default}
 .shelf-title{font:38px var(--kai);margin:32px 0 20px}
 .book{display:grid;grid-template-columns:minmax(100px,180px) minmax(0,1fr);gap:clamp(16px,4vw,36px);align-items:start}
 .book a.cover{text-decoration:none}
-.cover{aspect-ratio:3/4;display:grid;place-items:center;color:#f4dfac;background:radial-gradient(ellipse at 30% 90%,#59452b,transparent 60%),#211d18;border:1px solid #a59163;border-left:6px solid #a59163;border-radius:2px 9px 9px 2px;box-shadow:0 8px 20px #181b192c;font:clamp(22px,5vw,36px) var(--kai);letter-spacing:.18em}
+.cover{aspect-ratio:3/4;display:grid;place-items:center;color:#f4dfac;background:radial-gradient(ellipse at 30% 90%,#59452b,transparent 60%),var(--lex-dark,#211d18);border:1px solid #a59163;border-left:6px solid #a59163;border-radius:2px 9px 9px 2px;box-shadow:0 8px 20px #181b192c;font:clamp(22px,5vw,36px) var(--kai);letter-spacing:.18em}
 .cover span{writing-mode:vertical-rl}
 .book h1,.book h2{font:clamp(25px,6vw,42px) var(--kai);margin:.15em 0}
 .meta,.message{color:var(--muted);line-height:1.7}
@@ -49,10 +50,10 @@ input,select{min-height:44px;background:var(--paper);border:1px solid var(--line
 .results small{display:block;color:var(--muted);margin-top:4px}
 @media(max-width:600px){dialog{margin:auto auto 0;padding-bottom:calc(14px + env(safe-area-inset-bottom));border-radius:16px 16px 0 0;width:100%;max-width:100%}.book{grid-template-columns:105px minmax(0,1fr)}}
 
-.shelf-resume{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:26px 0 30px;padding:22px;background:#f0e8d7;color:#302719;border-radius:16px}
+.shelf-resume{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:26px 0 30px;padding:22px;background:var(--lex-soft,#f0e8d7);color:var(--lex-ink,#302719);border-radius:16px}
 .shelf-resume h1{margin:6px 0;font:30px var(--kai)}.shelf-resume p,.shelf-resume span{margin:0;font-size:.86rem}
 .shelf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:580px}
-.shelf-grid .cover{width:100%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 100% 100%,#ad8f61 0 16%,transparent 17%),radial-gradient(ellipse at 75% 110%,#705633 0 41%,transparent 42%),linear-gradient(145deg,#211d18,#59452b)}
+.shelf-grid .cover{width:100%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 100% 100%,#ad8f61 0 16%,transparent 17%),radial-gradient(ellipse at 75% 110%,#705633 0 41%,transparent 42%),linear-gradient(145deg,var(--lex-dark,#211d18),#59452b)}
 .book-name,.shelf-grid small{display:block;margin-top:7px}.book-name{color:inherit;text-decoration:none;font-weight:600}.shelf-grid small{color:var(--muted)}
 .show-tools{min-height:38px;padding:4px 10px}
 .theme-chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.theme-chip{display:grid;justify-items:center;gap:5px;font-size:.82rem}.theme-chip i{border-radius:50%;width:25px;height:25px;border:1px solid #918879;background:#faf3dd}.theme-chip[data-theme-choice=white] i{background:white}.theme-chip[data-theme-choice=green] i{background:#c7dbbf}.theme-chip[data-theme-choice=night] i{background:#252b29}.theme-chip[aria-pressed=true]{outline:2px solid var(--accent)}
