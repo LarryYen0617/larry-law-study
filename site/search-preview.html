@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#162b47">
+<meta name="theme-color" content="#fffdf7">
 <title>全站教材搜尋｜法域中樞 LEX NEXUS</title>
 <link rel="stylesheet" href="design-system.css">
 <style>
@@ -21,18 +21,18 @@ article h2{font-size:1.1rem;margin:0 0 .25rem}article p{margin:.5rem 0 0;white-s
 #page-jump{width:5rem;max-width:100%;min-height:44px}#pager label{display:inline-flex;align-items:center;gap:.35rem}a{overflow-wrap:anywhere}h2:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2c8bd8;outline-offset:2px}
 @media(max-width:700px){.search-grid{grid-template-columns:1fr}.search-grid label{width:100%}article{padding:.85rem}}
 </style>
-<link rel="stylesheet" href="experience.css?v=20261029-structure"><link rel="stylesheet" href="campus.css?v=20261102"><link rel="stylesheet" href="app-tabs.css"><link rel="manifest" href="app-platform.webmanifest"><script src="platform-adaptive.js"></script><link rel="stylesheet" href="platform-adaptive.css"></head>
-<body>
+<link rel="stylesheet" href="experience.css?v=20261029-structure"><link rel="stylesheet" href="campus.css?v=20261102"><link rel="stylesheet" href="app-tabs.css"><link rel="manifest" href="app-platform.webmanifest"><script src="platform-adaptive.js"></script><link rel="stylesheet" href="platform-adaptive.css"><link rel="stylesheet" href="search-interface.css"></head>
+<body class="search-interface">
 <main>
-<nav aria-label="主要導覽"><a href="index.html">首頁</a> · <a href="search-preview.html" aria-current="page">搜尋</a> · <a href="courses.html">課程</a> · <a href="questions.html?view=choice">模擬試題</a> · <a href="reading.html">閱讀</a></nav>
-<h1>全站教材搜尋</h1>
-<p>查詢公開筆記、題目、自編案例、閱讀及小說索引；教師限制閱覽原題不列入公開搜尋。實際資料筆數顯示於下方載入狀態，查詢只在本機瀏覽器進行。</p>
+<a class="search-home" href="index.html">‹ 法域中樞</a>
+<h1>搜尋</h1>
+
 <div class="search-grid" role="search" aria-label="教材搜尋條件">
 <label for="query">關鍵字<input id="query" type="search" maxlength="200" aria-describedby="search-help" aria-controls="results" placeholder="例如：物權 757、強盜、法學英文" autocomplete="off"></label>
 <label for="subject">科目<select id="subject"><option value="">全部科目</option></select></label>
 <label for="kind">資料類型<select id="kind"><option value="">全部類型</option></select></label>
 </div>
-<p id="search-help">可輸入多個關鍵字，以空白分隔；結果須同時符合所有關鍵字。法條可查「第757條」、「§757」、「民法第757條」，以及「759條」、「民法759」、「民法759條」等基本條文簡寫，及「第759之1條」、「第759條之1」、「§759-1」、「759-1」等增訂條文（可搜尋筆記中的簡寫）。最多輸入 200 個字元。</p>
+<details class="search-help"><summary>搜尋說明</summary><p id="search-help">可輸入多個關鍵字，以空白分隔；結果須同時符合所有關鍵字。法條可查「第757條」、「§757」、「民法第757條」，以及「759條」、「民法759」、「民法759條」等基本條文簡寫，及「第759之1條」、「第759條之1」、「§759-1」、「759-1」等增訂條文（可搜尋筆記中的簡寫）。最多輸入 200 個字元。</p></details>
 <button id="reset" type="button" hidden>清除搜尋與篩選條件</button>
 <p id="status" role="status" aria-live="polite">正在讀取教材資料庫……</p>
 <button id="retry" type="button" hidden>重新載入</button>
