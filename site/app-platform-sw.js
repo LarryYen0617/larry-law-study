@@ -1,6 +1,6 @@
-const CACHE='lex-app-preview-v4';
+const CACHE='lex-app-preview-v5';
 const scope=new URL(self.registration.scope);
-const assets=['index.html','app-tabs.css','app-tabs.js','platform-adaptive.css','platform-adaptive.js','app-platform.webmanifest','app-icon.svg'];
+const assets=['index.html','app-tabs.css','app-tabs.js','platform-adaptive.css','platform-adaptive.js','app-platform.webmanifest','app-icon.svg','theme-tokens.css','home.css'];
 const paths=new Set(assets.map(p=>new URL(p,scope).pathname));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(assets.map(p=>new URL(p,scope).href)))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('lex-app-preview-')&&k!==CACHE).map(k=>caches.delete(k))))));
