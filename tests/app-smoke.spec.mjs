@@ -32,10 +32,11 @@ test('PWA versioned assets use exact offline cache',async({page,context})=>{
  const path='app-tabs.css?v=offline-test';
  const online=await page.evaluate(async p=>{const r=await fetch(p);return {ok:r.ok,body:await r.text()};},path);
  expect(online.ok).toBe(true);
+ await context.route('**/app-tabs.css?v=*',route=>route.abort('internetdisconnected'));
  await context.setOffline(true);
  try{
   const offline=await page.evaluate(async p=>{const r=await fetch(p);return {ok:r.ok,body:await r.text()};},path);
   expect(offline).toEqual(online);
   expect(await page.evaluate(async()=>{try{await fetch('app-tabs.css?v=never-cached');return false;}catch{return true;}})).toBe(true);
- }finally{await context.setOffline(false);}
+ }finally{await context.setOffline(false);await context.unroute('**/app-tabs.css?v=*');}
 });
