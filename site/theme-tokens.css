@@ -1,0 +1,2 @@
+/* Shared brand tokens; reader-specific themes may override local tokens. */
+:root{--lex-ink:#302719;--lex-muted:#665b4a;--lex-paper:#fffdf7;--lex-ground:#f5f1e8;--lex-line:#ded3bd;--lex-accent:#79551b;--lex-soft:#f0e8d7;--lex-dark:#211d18;--lex-gold:#a47b34}
