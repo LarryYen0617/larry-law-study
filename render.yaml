@@ -4,7 +4,25 @@ services:
     runtime: static
     branch: main
     autoDeployTrigger: commit
-    buildCommand: >-
+    buildCommand: |-
+      set -eu
+      python3 scripts/publish_note_expansions.py
+      python3 scripts/build_legal_english.py
+      python3 scripts/build_learning_catalog.py
+      node scripts/build_exam_catalog.cjs
+      python3 scripts/publish_question_reviews.py
+      node scripts/build_analysis_notes.cjs
+      python3 scripts/publish_editorials.py
+      node scripts/build_search_index.cjs
+      python3 scripts/prepare_public_teacher_archive.py
+      node tests/search-index-links.cjs
+      python3 scripts/check_public_learning.py --final
+      python3 scripts/unpublish_legacy_novel.py
+      node tests/search-index-links.cjs
+      git fetch --no-tags --depth=1 https://github.com/LarryYen0617/larry-law-study.git a0e499fc1c6da85255db4962c9a84a46d5ce8040
+      python3 scripts/publish_novel_v2.py
+      test -s site/books/zhu-tian-wan-jie-v2/manifest.json
+      sed -i "s|feedUrl: ''|feedUrl: 'https://larryyen0617.github.io/larry-law-study/updates/daily.json'|" site/config.js
       for page in index courses questions reading deutsch workspace search-preview novel; do
         test -s "site/$page.html" || exit 1;
       done
