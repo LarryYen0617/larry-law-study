@@ -1,4 +1,4 @@
-/* Larry Law Study | Law firm visual identity | additive, reversible presentation layer.
+/* AU Law | Law firm visual identity | additive, reversible presentation layer.
    No curriculum, index, user storage, or application logic is modified. */
 :root{
  --ink:#19283a;--muted:#5b6878;--paper:#fffdf9;--bg:#f4f1eb;
@@ -27,7 +27,7 @@ body.has-site-sidebar>.site-sidebar,body.has-main-app>aside{background:#14283b!i
 .site-sidebar .sidebar-group h2,.side-intro>span{color:#d6b982!important}
 .site-sidebar .sidebar-resume{background:#233b51;border-color:#9e7a44;color:#f4e9d8}
 .shell>header{background:#fffdf9!important;border-bottom:1px solid var(--line)!important}
-.shell>header:before{content:"LARRY LAW STUDY  /  LEGAL RESEARCH";font:600 10px/1.5 Georgia,serif;letter-spacing:.18em;color:#987039;display:block;position:absolute;right:clamp(20px,4vw,64px);bottom:3px;pointer-events:none}
+.shell>header:before{content:"AU Law  /  LEGAL RESEARCH";font:600 10px/1.5 Georgia,serif;letter-spacing:.18em;color:#987039;display:block;position:absolute;right:clamp(20px,4vw,64px);bottom:3px;pointer-events:none}
 .shell>header{position:relative}
 .hero,.is-dashboard .hero{background:linear-gradient(115deg,#162d43 0%,#203b51 65%,#31475a 100%)!important;color:#fff!important;border:1px solid #a47a3970!important;border-radius:5px!important;box-shadow:0 12px 34px #15253618!important}
 .hero{padding:36px!important}

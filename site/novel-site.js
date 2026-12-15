@@ -157,7 +157,7 @@ async function openChapter(n, version, continuing) {
   if(typeof row?.text!=='string')throw Error('本章正文無法載入');
   active=n;
   recordChapter(n);
-  document.title=meta.title+'｜諸天萬界';
+  document.title=meta.title+'｜諸天萬界｜AU Law';
   const paragraphs=row.text.split(/\n\s*\n|\n/).map(t=>t.trim()).filter(Boolean);
   app.innerHTML='<main class="reader"><header class="reader-head"><a href="#shelf">‹ 書架</a><button class="show-tools" aria-label="閱讀工具">選單</button></header>'+
   '<h1 class="chapter-caption"><a href="#book" aria-label="章節目錄">‹</a> '+esc(meta.title)+'</h1><article class="prose">'+paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+
@@ -176,7 +176,7 @@ async function route() {
   queryTicket++;
   active=null;
   document.body.dataset.chrome=location.hash.startsWith('#chapter/')?'off':'on';
-  document.title='諸天萬界｜小說書房';
+  document.title='諸天萬界｜小說書房｜AU Law';
   window.scrollTo(0,0);
   const match=location.hash.match(/^#chapter\/(\d+)$/);
   if(match&&chapters[Number(match[1])-1]){
