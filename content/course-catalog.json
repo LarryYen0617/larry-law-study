@@ -9,7 +9,44 @@
       "reading": "essentials.html?subject=criminalgeneral",
       "practice": "questions.html?view=choice&subject=刑法總則",
       "essay": "questions.html?view=essay&subject=criminalgeneral",
-      "materials": [],
+      "materials": [
+        {
+          "id": "au-law",
+          "subjects": [
+            "criminalgeneral",
+            "civilgeneral",
+            "constitution",
+            "crime",
+            "family",
+            "debt",
+            "property",
+            "admin",
+            "tax",
+            "legalenglish"
+          ],
+          "title": "AU Law｜重點整理",
+          "label": "重點整理",
+          "href": "class-notes/au-law.html"
+        },
+        {
+          "id": "criminal-review",
+          "subjects": [
+            "criminalgeneral"
+          ],
+          "title": "刑法總則｜完整複習講義",
+          "label": "複習講義",
+          "href": "class-notes/criminal-review.html"
+        },
+        {
+          "id": "criminal-core",
+          "subjects": [
+            "criminalgeneral"
+          ],
+          "title": "刑法總則｜考前速讀",
+          "label": "複習講義",
+          "href": "class-notes/criminal-core.html"
+        }
+      ],
       "teacherOriginals": false
     },
     {
@@ -20,7 +57,35 @@
       "reading": "essentials.html?subject=civilgeneral",
       "practice": "questions.html?view=choice&subject=民法總則",
       "essay": "questions.html?view=essay&subject=civilgeneral",
-      "materials": [],
+      "materials": [
+        {
+          "id": "au-law",
+          "subjects": [
+            "criminalgeneral",
+            "civilgeneral",
+            "constitution",
+            "crime",
+            "family",
+            "debt",
+            "property",
+            "admin",
+            "tax",
+            "legalenglish"
+          ],
+          "title": "AU Law｜重點整理",
+          "label": "重點整理",
+          "href": "class-notes/au-law.html"
+        },
+        {
+          "id": "civil-review",
+          "subjects": [
+            "civilgeneral"
+          ],
+          "title": "民法總則｜總重點整理",
+          "label": "複習講義",
+          "href": "class-notes/civil-review.html"
+        }
+      ],
       "teacherOriginals": false
     },
     {
@@ -31,7 +96,35 @@
       "reading": "essentials.html?subject=constitution",
       "practice": "questions.html?view=choice&subject=憲法",
       "essay": "questions.html?view=essay&subject=constitution",
-      "materials": [],
+      "materials": [
+        {
+          "id": "au-law",
+          "subjects": [
+            "criminalgeneral",
+            "civilgeneral",
+            "constitution",
+            "crime",
+            "family",
+            "debt",
+            "property",
+            "admin",
+            "tax",
+            "legalenglish"
+          ],
+          "title": "AU Law｜重點整理",
+          "label": "重點整理",
+          "href": "class-notes/au-law.html"
+        },
+        {
+          "id": "constitution-review",
+          "subjects": [
+            "constitution"
+          ],
+          "title": "憲法｜考試整合筆記",
+          "label": "複習講義",
+          "href": "class-notes/constitution-review.html"
+        }
+      ],
       "teacherOriginals": false
     },
     {
@@ -60,6 +153,24 @@
           "title": "刑法分則｜財產犯罪辨析與申論實戰",
           "label": "財產犯罪與申論",
           "href": "class-notes/criminal-property-offenses.html"
+        },
+        {
+          "id": "au-law",
+          "subjects": [
+            "criminalgeneral",
+            "civilgeneral",
+            "constitution",
+            "crime",
+            "family",
+            "debt",
+            "property",
+            "admin",
+            "tax",
+            "legalenglish"
+          ],
+          "title": "AU Law｜重點整理",
+          "label": "重點整理",
+          "href": "class-notes/au-law.html"
         }
       ],
       "teacherOriginals": false
@@ -93,6 +204,24 @@
           "title": "四科法律｜篇・章・節研讀架構",
           "label": "四科研讀架構",
           "href": "class-notes/four-subjects-roadmap.html"
+        },
+        {
+          "id": "au-law",
+          "subjects": [
+            "criminalgeneral",
+            "civilgeneral",
+            "constitution",
+            "crime",
+            "family",
+            "debt",
+            "property",
+            "admin",
+            "tax",
+            "legalenglish"
+          ],
+          "title": "AU Law｜重點整理",
+          "label": "重點整理",
+          "href": "class-notes/au-law.html"
         }
       ],
       "teacherOriginals": true
@@ -117,6 +246,42 @@
           "title": "四科法律｜篇・章・節研讀架構",
           "label": "四科研讀架構",
           "href": "class-notes/four-subjects-roadmap.html"
+        },
+        {
+          "id": "au-law",
+          "subjects": [
+            "criminalgeneral",
+            "civilgeneral",
+            "constitution",
+            "crime",
+            "family",
+            "debt",
+            "property",
+            "admin",
+            "tax",
+            "legalenglish"
+          ],
+          "title": "AU Law｜重點整理",
+          "label": "重點整理",
+          "href": "class-notes/au-law.html"
+        },
+        {
+          "id": "debt-review",
+          "subjects": [
+            "debt"
+          ],
+          "title": "債編總論｜期中學習站",
+          "label": "複習講義",
+          "href": "class-notes/debt-review.html"
+        },
+        {
+          "id": "debt-guide",
+          "subjects": [
+            "debt"
+          ],
+          "title": "債編總論｜案例解題導讀",
+          "label": "複習講義",
+          "href": "class-notes/debt-guide.html"
         }
       ],
       "teacherOriginals": true
@@ -150,6 +315,24 @@
           "title": "四科法律｜篇・章・節研讀架構",
           "label": "四科研讀架構",
           "href": "class-notes/four-subjects-roadmap.html"
+        },
+        {
+          "id": "au-law",
+          "subjects": [
+            "criminalgeneral",
+            "civilgeneral",
+            "constitution",
+            "crime",
+            "family",
+            "debt",
+            "property",
+            "admin",
+            "tax",
+            "legalenglish"
+          ],
+          "title": "AU Law｜重點整理",
+          "label": "重點整理",
+          "href": "class-notes/au-law.html"
         }
       ],
       "teacherOriginals": false
@@ -207,6 +390,24 @@
           "title": "行政法｜公務員懲戒、行政懲處與救濟",
           "label": "10/20課堂重點：懲戒、懲處與救濟",
           "href": "class-notes/administrative-discipline-remedies.html"
+        },
+        {
+          "id": "au-law",
+          "subjects": [
+            "criminalgeneral",
+            "civilgeneral",
+            "constitution",
+            "crime",
+            "family",
+            "debt",
+            "property",
+            "admin",
+            "tax",
+            "legalenglish"
+          ],
+          "title": "AU Law｜重點整理",
+          "label": "重點整理",
+          "href": "class-notes/au-law.html"
         }
       ],
       "teacherOriginals": false
@@ -231,6 +432,24 @@
           "title": "四科法律｜篇・章・節研讀架構",
           "label": "四科研讀架構",
           "href": "class-notes/four-subjects-roadmap.html"
+        },
+        {
+          "id": "au-law",
+          "subjects": [
+            "criminalgeneral",
+            "civilgeneral",
+            "constitution",
+            "crime",
+            "family",
+            "debt",
+            "property",
+            "admin",
+            "tax",
+            "legalenglish"
+          ],
+          "title": "AU Law｜重點整理",
+          "label": "重點整理",
+          "href": "class-notes/au-law.html"
         }
       ],
       "teacherOriginals": false
@@ -252,6 +471,24 @@
           "title": "法學英文｜Legal English",
           "label": "Courts and Jurisdiction 課堂整理",
           "href": "class-notes/legal-english.html"
+        },
+        {
+          "id": "au-law",
+          "subjects": [
+            "criminalgeneral",
+            "civilgeneral",
+            "constitution",
+            "crime",
+            "family",
+            "debt",
+            "property",
+            "admin",
+            "tax",
+            "legalenglish"
+          ],
+          "title": "AU Law｜重點整理",
+          "label": "重點整理",
+          "href": "class-notes/au-law.html"
         }
       ],
       "teacherOriginals": false
@@ -370,6 +607,78 @@
       "title": "親屬法｜期中原題、解答與舊法對照",
       "label": "期中優先：親屬、婚約結婚、法定財產制",
       "href": "class-notes/family-midterm-1151.html"
+    },
+    {
+      "id": "au-law",
+      "subjects": [
+        "criminalgeneral",
+        "civilgeneral",
+        "constitution",
+        "crime",
+        "family",
+        "debt",
+        "property",
+        "admin",
+        "tax",
+        "legalenglish"
+      ],
+      "title": "AU Law｜重點整理",
+      "label": "重點整理",
+      "href": "class-notes/au-law.html"
+    },
+    {
+      "id": "criminal-review",
+      "subjects": [
+        "criminalgeneral"
+      ],
+      "title": "刑法總則｜完整複習講義",
+      "label": "複習講義",
+      "href": "class-notes/criminal-review.html"
+    },
+    {
+      "id": "criminal-core",
+      "subjects": [
+        "criminalgeneral"
+      ],
+      "title": "刑法總則｜考前速讀",
+      "label": "複習講義",
+      "href": "class-notes/criminal-core.html"
+    },
+    {
+      "id": "civil-review",
+      "subjects": [
+        "civilgeneral"
+      ],
+      "title": "民法總則｜總重點整理",
+      "label": "複習講義",
+      "href": "class-notes/civil-review.html"
+    },
+    {
+      "id": "constitution-review",
+      "subjects": [
+        "constitution"
+      ],
+      "title": "憲法｜考試整合筆記",
+      "label": "複習講義",
+      "href": "class-notes/constitution-review.html"
+    },
+    {
+      "id": "debt-review",
+      "subjects": [
+        "debt"
+      ],
+      "title": "債編總論｜期中學習站",
+      "label": "複習講義",
+      "href": "class-notes/debt-review.html"
+    },
+    {
+      "id": "debt-guide",
+      "subjects": [
+        "debt"
+      ],
+      "title": "債編總論｜案例解題導讀",
+      "label": "複習講義",
+      "href": "class-notes/debt-guide.html"
     }
   ]
 }
