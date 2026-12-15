@@ -203,13 +203,13 @@ mark.search-hit{background:#ffe28a;color:inherit;border-radius:3px;padding:0 2px
   .print-only{display:block}
 }
 </style>
-</head>
+<style>body.document-page{--accent:#69361d;--accent2:#714d23;--red:#7a3028}body.document-page button.active b{color:#fff}body.document-page :is(.star,.stars,.flow b,.small,.key){color:#743b14}body.document-page .toc a{color:#4c311f}body.document-page header.hero{background:#5a3527;color:#fff}body.document-page .kicker,body.document-page .subtitle{opacity:1}body.document-page header.hero .kicker{color:#fff}body.document-page a:not([href^="#"]){text-decoration:underline}body.document-page aside{scrollbar-width:auto}body.document-page .document-table-scroll{overflow:auto}body.document-page :is(.flex,.actions,.flow,.topbar,.topbar-inner){flex-wrap:wrap}@media(max-width:640px){body.document-page main{max-width:100%;min-width:0}body.document-page :is(.page,.layout,.grid,.two,.quickgrid){grid-template-columns:minmax(0,1fr)!important}body.document-page .topbar{height:auto}body.document-page :is(input,button){white-space:normal}}</style></head>
 <body>
 <div id="progress"></div>
 
 <header class="topbar">
   <div class="topbar-inner">
-    <button class="menu-btn" id="menuBtn">☰</button>
+    <button class="menu-btn" aria-label="章節目錄" id="menuBtn">☰</button>
     <div class="brand">民法總則 <small>CIVIL CODE — GENERAL PRINCIPLES</small></div>
     <div class="search">⌕ <input aria-label="搜尋民法講義" id="searchInput" placeholder="搜尋：意思表示、代理、時效…" autocomplete="off"></div>
   </div>
