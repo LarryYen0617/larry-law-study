@@ -27,3 +27,9 @@
     }
   }
 })();
+
+if(location.pathname.endsWith('/family-midterm-1151.html')){
+ document.title='親屬法｜期中原題、解答與舊法對照｜AU Law';
+ const label=document.querySelector('main header .eyebrow');
+ if(label)label.textContent='AU Law / FAMILY LAW';
+}
