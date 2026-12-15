@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: larry-law-study
+    runtime: static
+    branch: main
+    autoDeployTrigger: commit
+    buildCommand: >-
+      for page in index courses questions reading deutsch workspace search-preview novel; do
+        test -s "site/$page.html" || exit 1;
+      done
+    staticPublishPath: ./site
+    headers:
+      - path: /app-platform-sw.js
+        name: Cache-Control
+        value: no-cache
