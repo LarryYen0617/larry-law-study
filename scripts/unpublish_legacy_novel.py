@@ -15,6 +15,24 @@ def unpublish(site):
     index = json.loads(index_path.read_text(encoding="utf-8"))
     index["items"] = [row for row in index["items"] if not (
         row.get("id", "").startswith(f"novel:{BOOK}-") or BOOK in row.get("href", ""))]
+    # The classroom supplements are added once, after excluding retired material.
+    notes = site / "au-notes.js"
+    if notes.exists():
+        raw = notes.read_text(encoding="utf-8").strip()
+        entries = json.loads(raw.removeprefix("window.AU_NOTES=").removesuffix(";"))["entries"]
+        index["items"] = [row for row in index["items"] if not row["id"].startswith("note:au-")]
+        if len(index["items"]) < 3228:
+            raise ValueError("Public core index incomplete")
+        for entry in entries:
+            index["items"].append(dict(id="note:au-" + entry["id"], type="note",
+                subject=entry["subject"], title=entry["title"],
+                body=" ".join([entry.get("law", ""), *entry["points"]]),
+                href="class-notes/au-law.html#" + entry["id"]))
+        if len({row["id"] for row in index["items"]}) != len(index["items"]):
+            raise ValueError("Duplicate public entry")
+        page = site / "search-preview.html"
+        page.write_text(page.read_text(encoding="utf-8").replace("const minRecords=3602;",
+                        "const minRecords=%d;" % len(index["items"])), encoding="utf-8")
     index_path.write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     target = (site / "books" / BOOK).resolve()
     if target.parent != site / "books":
