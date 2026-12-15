@@ -1,4 +1,4 @@
-const CACHE='lex-app-preview-v7';
+const CACHE='lex-app-preview-v8';
 const scope=new URL(self.registration.scope);
 const assets=['class-notes/au-law.html','au-reader.js','au-notes.js','personal-notes-data.js','analysis-notes-data.js','home.css?v=au1','deutsch.html','index.html','app-tabs.css','app-tabs.js','platform-adaptive.css','platform-adaptive.js','app-platform.webmanifest','app-icon.svg','theme-tokens.css','home.css'];
 const paths=new Set(assets.map(p=>new URL(p,scope).pathname));
