@@ -60,7 +60,7 @@ function renderOfficialDaily(){
 
 const learningRender=render;
 render=function(){if(page==='daily'){page='dashboard';learningRender();page='daily';renderDailyPage();try{history.replaceState(null,'','#/daily');}catch{}}else{learningRender();if(page==='dashboard'){const plan=dailyPlan();const panel=document.createElement('article');panel.className='daily-banner';panel.innerHTML=`<div><span class="kicker">TODAY / ${plan.editionDate}</span><h2>${esc(dailyFeed?.news?.[0]?.title||'官方法律資訊')}</h2><p class="subtle">${plan.course.name} · 近期官方消息與歷史研讀庫</p></div><button class="primary" data-daily-open="true">閱讀今日內容 →</button>`;$('#content').prepend(panel);}}
- const logo=$('.brand span');if(logo)logo.innerHTML=esc(DAILY_CONFIG.siteName||'法域中樞｜LEX NEXUS')+'<small>LEARN · READ · PRACTICE</small>';
+ const logo=$('.brand span');if(logo)logo.innerHTML=esc(DAILY_CONFIG.siteName||'AU Law')+'<small>LEARN · READ · PRACTICE</small>';
  const source=$('#dailyFeedUrl');if(source&&document.activeElement!==source)source.value=customFeed||DAILY_CONFIG.feedUrl||'';
 };
 window.LEX_DAILY_READY=true;
@@ -77,7 +77,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(b.dataset.dailyAnswer!==undefined){const p=dailyPlan(),key=p.course.id+'-'+p.index,j=Number(b.dataset.dailyAnswer),old=state.answers[key]||{count:0,misses:0};if(!Number.isInteger(j)||j<0||j>3)return;const wrong=j!==p.topic.correct;state.answers[key]={choice:j,count:old.count+1,misses:old.misses+(wrong?1:0),wrong:old.wrong||wrong};state.retake=state.retake||{};delete state.retake[key];persist();render();}
  if(b.dataset.dailyRetry){const p=dailyPlan();state.retake=state.retake||{};state.retake[p.course.id+'-'+p.index]=true;persist();render();}
  if(b.dataset.markReading){state.publicReadings=state.publicReadings||{};state.publicReadings[b.dataset.markReading]=!state.publicReadings[b.dataset.markReading];persist();render();}
- if(b.id==='shareSite'||b.dataset.shareSite){if(!['http:','https:'].includes(location.protocol)){toast('請先上傳網站，再分享公開網址；本機路徑不能分享給朋友。');return;}const url=new URL(location.href);url.search='';try{if(navigator.share)await navigator.share({title:DAILY_CONFIG.siteName||'法域中樞',url:url.href});else{await navigator.clipboard.writeText(url.href);toast('已複製網站連結。');}}catch{toast('尚未完成分享；可直接複製瀏覽器網址。');}}
+ if(b.id==='shareSite'||b.dataset.shareSite){if(!['http:','https:'].includes(location.protocol)){toast('請先上傳網站，再分享公開網址；本機路徑不能分享給朋友。');return;}const url=new URL(location.href);url.search='';try{if(navigator.share)await navigator.share({title:DAILY_CONFIG.siteName||'AU Law',url:url.href});else{await navigator.clipboard.writeText(url.href);toast('已複製網站連結。');}}catch{toast('尚未完成分享；可直接複製瀏覽器網址。');}}
 });
 try{const cached=JSON.parse(localStorage.getItem(DAILY_CACHE_KEY)||'null');if(cached?.address===feedAddress()){const value=validateDaily(cached.value);if(!dailyFeed||value.generatedAt>dailyFeed.generatedAt){dailyFeed=value;dailyLoadedFrom=cached.address;}}}catch{}
 let renderedEdition=dailyPlan().editionDate;

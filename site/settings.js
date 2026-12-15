@@ -2,7 +2,7 @@
  const W=window.LEX_WORKSPACE,$=id=>document.getElementById(id);let staged=null;
  const status=t=>$('settingsStatus').textContent=t;
  async function snapshot(includeBooks){const entries={};for(const key of W.keys){const value=localStorage.getItem(key);if(value!==null)entries[key]=value;}return {format:'lex-nexus-backup',version:1,createdAt:new Date().toISOString(),entries,books:includeBooks?await W.books():[]};}
- async function backup(includeBooks=true,prefix='LEX-NEXUS-完整備份'){const data=await snapshot(includeBooks);W.download(prefix+'-'+new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'})+'.json',data);return data;}
+ async function backup(includeBooks=true,prefix='AU-Law-完整備份'){const data=await snapshot(includeBooks);W.download(prefix+'-'+new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'})+'.json',data);return data;}
  function validate(data){
   if(!data||data.format!=='lex-nexus-backup'||data.version!==1||!data.entries||Array.isArray(data.entries)||!Array.isArray(data.books)||data.books.length>100)throw Error('這不是支援的完整備份格式。');
   const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
@@ -19,7 +19,7 @@
  $('backupAll').onclick=async()=>{try{await backup($('includeBooks').checked);status('備份已下載。');}catch(e){status(e.message+' 可取消包含書籍後再下載學習紀錄。');}};
  $('restoreAll').onchange=async e=>{staged=null;$('confirmRestore').disabled=true;const f=e.target.files?.[0];if(!f)return;try{if(f.size>50_000_000)throw Error('備份檔需小於 50 MB。');staged=validate(JSON.parse(await f.text()));$('restorePreview').textContent=`將套用 ${Object.keys(staged.entries).length} 組學習紀錄、${staged.books.length} 本書籍。`; $('confirmRestore').disabled=false;status('已檢查格式，尚未套用。');}catch(err){status(err.message||'無法讀取備份。');}};
  $('confirmRestore').onclick=async()=>{if(!staged)return;const old={};let oldBooks=[];try{
-  const safety=await backup(true,'LEX-NEXUS-還原前副本');oldBooks=safety.books;for(const key of Object.keys(staged.entries))old[key]=localStorage.getItem(key);
+  const safety=await backup(true,'AU-Law-還原前副本');oldBooks=safety.books;for(const key of Object.keys(staged.entries))old[key]=localStorage.getItem(key);
   for(const [key,value] of Object.entries(staged.entries))localStorage.setItem(key,value);
   await W.putMany(staged.books);
   status('備份已套用，重新開啟筆記或練習即可接續。');$('confirmRestore').disabled=true;staged=null;summary();

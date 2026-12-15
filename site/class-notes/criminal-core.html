@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>刑法總則｜考前速讀｜AU Law</title>
+<style>
+:root{
+  --bg:#fffaf0;
+  --paper:#fffdf8;
+  --ink:#2d2a26;
+  --muted:#6f685f;
+  --line:#e8dcc8;
+  --accent:#b76e3c;
+  --accent2:#f3d7a6;
+  --red:#a83a32;
+  --green:#527a5d;
+  --blue:#466b8a;
+  --shadow:0 10px 30px rgba(70,50,30,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"BiauKai","DFKai-SB","Noto Serif TC","PMingLiU","Songti TC",serif;
+  background:
+    linear-gradient(rgba(255,250,240,.96),rgba(255,250,240,.96)),
+    repeating-linear-gradient(0deg, transparent 0, transparent 31px, rgba(190,160,120,.12) 32px);
+  color:var(--ink);
+  line-height:1.8;
+}
+a{color:inherit}
+.hero{
+  padding:64px 20px 44px;
+  background:linear-gradient(135deg,#6f3d24 0%,#9b5f36 55%,#c78854 100%);
+  color:white;
+  box-shadow:var(--shadow);
+}
+.hero-inner{max-width:1080px;margin:auto}
+.kicker{font-size:.92rem;letter-spacing:.12em;opacity:.86}
+h1{font-size:clamp(2.1rem,5vw,4rem);line-height:1.15;margin:.2em 0 .25em}
+.subtitle{max-width:760px;font-size:1.05rem;opacity:.94}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.badge{
+  background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.28);
+  padding:7px 11px;border-radius:999px;font-size:.9rem
+}
+.layout{
+  max-width:1180px;
+  margin:0 auto;
+  padding:28px 18px 60px;
+  display:grid;
+  grid-template-columns:280px minmax(0,1fr);
+  gap:26px;
+}
+aside{
+  position:sticky;top:16px;align-self:start;
+  background:rgba(255,253,248,.96);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:18px;
+  box-shadow:var(--shadow);
+  max-height:calc(100vh - 32px);
+  overflow:auto;
+}
+aside h3{margin:0 0 10px;color:var(--accent)}
+.toc a{
+  display:block;text-decoration:none;
+  padding:7px 8px;border-radius:10px;
+  color:#4b443d;font-size:.94rem
+}
+.toc a:hover{background:#f5ead9;color:#7b472c}
+main{min-width:0}
+.card{
+  background:rgba(255,253,248,.97);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:26px;
+  margin-bottom:22px;
+  box-shadow:var(--shadow);
+}
+h2{
+  margin:0 0 12px;
+  font-size:1.6rem;
+  color:#7a4327;
+  border-bottom:2px solid #ead4b7;
+  padding-bottom:8px;
+}
+h3{color:#5c4a3b;margin-top:1.1em}
+p{margin:.65em 0}
+.quote{
+  background:#fff4d8;
+  border-left:6px solid #d09a49;
+  padding:14px 16px;
+  border-radius:12px;
+  font-size:1.04rem;
+}
+.rule{
+  background:#f8efe2;
+  border:1px solid #ead9c1;
+  border-radius:14px;
+  padding:14px 16px;
+  margin:12px 0;
+}
+.warn{
+  background:#fff0ef;
+  border-left:6px solid var(--red);
+}
+.good{
+  background:#edf7ef;
+  border-left:6px solid var(--green);
+}
+.info{
+  background:#eef4fa;
+  border-left:6px solid var(--blue);
+}
+table{
+  width:100%;border-collapse:collapse;margin:14px 0;
+  background:#fff;
+  overflow:hidden;border-radius:14px
+}
+th,td{border:1px solid #e6dccf;padding:10px 12px;vertical-align:top}
+th{background:#f2e5d4;color:#5c3a25}
+ul,ol{padding-left:1.5em}
+.key{font-weight:700;color:#9b4c2c}
+.stars{color:#b96930;font-weight:700}
+.flow{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0
+}
+.flow span{
+  background:#f8ead6;border:1px solid #e2c9aa;
+  border-radius:999px;padding:6px 10px
+}
+.flow b{color:#99603d}
+.mini{
+  font-size:.92rem;color:var(--muted)
+}
+.topline{
+  display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px
+}
+.pill{
+  padding:6px 10px;border-radius:999px;
+  background:#f1e7d9;border:1px solid #e0cfbb;
+  font-size:.88rem
+}
+details{
+  border:1px dashed #d8c3a6;
+  border-radius:14px;
+  padding:10px 14px;
+  margin-top:12px;
+  background:#fffdf8
+}
+summary{cursor:pointer;font-weight:700;color:#704429}
+.exam{
+  border:2px solid #c88e4f;
+  background:#fff7e9;
+}
+.footer{
+  text-align:center;color:#7f776f;padding:22px 0 0;font-size:.9rem
+}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  aside{position:relative;top:auto;max-height:none}
+}
+@media print{
+  .hero{padding:28px 20px}
+  aside{display:none}
+  .layout{display:block;max-width:none;padding:0}
+  .card{box-shadow:none;break-inside:avoid}
+  body{background:white}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="kicker">刑法總則｜考前速讀 × 申論架構</div>
+    <h1>刑法總則重點總整理</h1>
+    <div class="subtitle">用「犯罪成立三階層」把客觀歸責、不作為、錯誤、未遂、正犯共犯、身分犯與刑罰全部串成一套可直接拿去解題的架構。</div>
+    <div class="badges">
+      <span class="badge">三階層犯罪論</span>
+      <span class="badge">申論解題順序</span>
+      <span class="badge">考前速讀</span>
+      <span class="badge">手機版適配</span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<aside>
+  <h3>快速目錄</h3>
+  <nav class="toc">
+    <a href="#framework">1. 犯罪論總架構</a>
+    <a href="#objective">2. 客觀構成要件</a>
+    <a href="#imputation">3. 客觀歸責</a>
+    <a href="#mensrea">4. 故意與過失</a>
+    <a href="#omission">5. 不作為犯</a>
+    <a href="#result">6. 加重結果犯</a>
+    <a href="#illegality">7. 違法性</a>
+    <a href="#defense">8. 正當防衛／避難</a>
+    <a href="#culpability">9. 有責性</a>
+    <a href="#mistake">10. 錯誤理論</a>
+    <a href="#attempt">11. 未遂</a>
+    <a href="#complicity">12. 正犯與共犯</a>
+    <a href="#status">13. 身分犯</a>
+    <a href="#offenses">14. 常考分則</a>
+    <a href="#punishment">15. 刑罰概念</a>
+    <a href="#essay">16. 申論萬用模板</a>
+  </nav>
+</aside>
+
+<main>
+
+<section class="card exam" id="framework">
+  <h2>一、犯罪成立三階層</h2>
+  <div class="quote">看到案例先跑：<b>構成要件該當性 → 違法性 → 有責性</b></div>
+  <table>
+    <tr><th>層次</th><th>核心問題</th><th>主要檢查內容</th></tr>
+    <tr><td>① 構成要件該當性</td><td>像不像法律規定的犯罪？</td><td>行為、結果、因果關係、客觀歸責、故意／過失</td></tr>
+    <tr><td>② 違法性</td><td>有沒有正當理由？</td><td>正當防衛、緊急避難、依法令、業務正當行為</td></tr>
+    <tr><td>③ 有責性</td><td>能不能責難行為人？</td><td>責任能力、不法意識、期待可能性</td></tr>
+  </table>
+  <div class="flow">
+    <span>構成要件</span><b>→</b><span>違法性</span><b>→</b><span>有責性</span><b>→</b><span>成立犯罪</span>
+  </div>
+</section>
+
+<section class="card" id="objective">
+  <h2>二、客觀構成要件</h2>
+  <div class="flow">
+    <span>行為主體</span><b>→</b><span>行為客體</span><b>→</b><span>實行行為</span><b>→</b><span>結果</span><b>→</b><span>因果關係</span><b>→</b><span>客觀歸責</span>
+  </div>
+  <h3>因果關係</h3>
+  <div class="rule"><b>條件理論：</b>若無此行為，結果是否仍會發生？若把行為拿掉，結果不會發生，原則上具有因果關係。</div>
+  <p>但注意：<span class="key">有因果關係，不代表一定要負刑責</span>。還要繼續檢查客觀歸責。</p>
+</section>
+
+<section class="card" id="imputation">
+  <h2>三、客觀歸責 <span class="stars">★★★★★</span></h2>
+  <div class="quote">行為人<strong>製造法律所不容許的風險</strong>，且該風險<strong>實現在構成要件結果中</strong>。</div>
+  <ol>
+    <li><b>是否製造法所不容許的風險？</b><br>若只是容許風險、日常生活風險、降低既有風險，原則上否定歸責。</li>
+    <li><b>風險是否實現在結果中？</b><br>結果必須正是行為所創設風險的具體化。</li>
+    <li><b>結果是否落在規範保護目的內？</b><br>也就是該刑法規範是不是為了避免這種結果。</li>
+  </ol>
+  <div class="rule warn"><b>例：</b>甲打傷乙，乙送醫後遇到醫院被隕石砸中而死亡。縱有條件因果關係，死亡也可能不是「打傷」所製造風險的實現，因此可否定客觀歸責。</div>
+</section>
+
+<section class="card" id="mensrea">
+  <h2>四、故意與過失</h2>
+  <h3>故意</h3>
+  <table>
+    <tr><th>類型</th><th>核心心態</th><th>白話</th></tr>
+    <tr><td>直接故意</td><td>明知＋有意使其發生</td><td>「我就是要這個結果。」</td></tr>
+    <tr><td>間接故意</td><td>預見可能發生，且發生不違背本意</td><td>「發生也沒關係。」</td></tr>
+  </table>
+  <h3>過失</h3>
+  <table>
+    <tr><th>類型</th><th>核心</th></tr>
+    <tr><td>無認識過失</td><td>應注意、能注意，但未注意</td></tr>
+    <tr><td>有認識過失</td><td>已預見可能結果，但確信不會發生</td></tr>
+  </table>
+  <div class="rule info"><b>必考比較：</b>間接故意＝「發生也可以」；有認識過失＝「我相信不會發生」。</div>
+</section>
+
+<section class="card" id="omission">
+  <h2>五、不作為犯 <span class="stars">★★★★★</span></h2>
+  <div class="quote">該做而不做，在具有法律上防止義務時，也可能等同積極作為。</div>
+  <div class="flow">
+    <span>構成要件結果</span><b>→</b><span>不作為</span><b>→</b><span>防止可能性</span><b>→</b><span>保證人地位</span><b>→</b><span>準因果關係</span><b>→</b><span>等價性</span>
+  </div>
+  <h3>保證人地位常見來源</h3>
+  <ul>
+    <li>法律規定</li>
+    <li>契約或自願承擔</li>
+    <li>密切生活共同體</li>
+    <li>危險前行為</li>
+    <li>危險源監督義務</li>
+  </ul>
+  <div class="rule good"><b>例：</b>父母看見幼兒落水而故意不救，父母對幼兒具有保護義務，可能成立不純正不作為犯。</div>
+</section>
+
+<section class="card" id="result">
+  <h2>六、加重結果犯</h2>
+  <div class="quote"><b>基本犯故意</b>＋<b>加重結果至少有預見可能性</b></div>
+  <p>例如：行為人故意實施基本犯罪，因而造成死亡或重傷等更嚴重結果。對加重結果不能完全不可預見。</p>
+</section>
+
+<section class="card" id="illegality">
+  <h2>七、違法性</h2>
+  <p>即使符合構成要件，只要有阻卻違法事由，行為仍可能不違法。</p>
+  <table>
+    <tr><th>法理</th><th>內容</th></tr>
+    <tr><td>依法令行為</td><td>依法律授權而為</td></tr>
+    <tr><td>業務正當行為</td><td>依法令或正當業務所必要</td></tr>
+    <tr><td>正當防衛</td><td>對現在不法侵害所為防衛</td></tr>
+    <tr><td>緊急避難</td><td>為避免自己或他人生命、身體、自由、財產之緊急危難</td></tr>
+  </table>
+</section>
+
+<section class="card" id="defense">
+  <h2>八、正當防衛與緊急避難</h2>
+  <h3>正當防衛</h3>
+  <div class="flow"><span>現在</span><b>＋</b><span>不法</span><b>＋</b><span>侵害</span><b>→</b><span>防衛行為</span></div>
+  <div class="rule warn"><b>防衛過當：</b>不是直接無罪，通常進入減輕或免除其刑的問題。</div>
+  <h3>緊急避難</h3>
+  <p>危難來源不限定於人，也可能來自動物、自然災害或其他危險。</p>
+  <table>
+    <tr><th>制度</th><th>危險來源</th></tr>
+    <tr><td>正當防衛</td><td>人的現在不法侵害</td></tr>
+    <tr><td>緊急避難</td><td>人、物、動物、自然等緊急危難</td></tr>
+  </table>
+</section>
+
+<section class="card" id="culpability">
+  <h2>九、有責性</h2>
+  <h3>責任能力</h3>
+  <ul>
+    <li>未滿14歲：不罰</li>
+    <li>14歲以上未滿18歲：得減輕</li>
+    <li>滿80歲：得減輕</li>
+  </ul>
+  <h3>精神障礙</h3>
+  <ul>
+    <li>完全欠缺辨識或控制能力：不罰</li>
+    <li>能力顯著降低：得減輕</li>
+    <li>若故意或過失使自己陷入該狀態，則須注意原因自由行為問題</li>
+  </ul>
+</section>
+
+<section class="card" id="mistake">
+  <h2>十、錯誤理論 <span class="stars">★★★★★</span></h2>
+  <table>
+    <tr><th>類型</th><th>錯在哪裡</th><th>核心效果</th></tr>
+    <tr><td>構成要件錯誤</td><td>犯罪事實</td><td>影響故意是否成立</td></tr>
+    <tr><td>禁止錯誤</td><td>不知道行為違法</td><td>處理不法意識與罪責</td></tr>
+    <tr><td>容許構成要件錯誤</td><td>誤認阻卻違法事由的事實存在</td><td>涉及嚴格／限制罪責理論</td></tr>
+  </table>
+  <details>
+    <summary>容許構成要件錯誤例子</summary>
+    <p>甲誤以為乙要拔槍殺他，於是先攻擊乙，但乙其實只是拿手機。甲誤認存在正當防衛的事實前提。</p>
+  </details>
+  <div class="rule info"><b>考點：</b>嚴格罪責理論 vs. 限制罪責理論。申論題要先定性錯誤類型，再交代學說效果。</div>
+</section>
+
+<section class="card" id="attempt">
+  <h2>十一、犯罪階段與未遂 <span class="stars">★★★★★</span></h2>
+  <div class="flow">
+    <span>犯意</span><b>→</b><span>陰謀</span><b>→</b><span>預備</span><b>→</b><span>著手</span><b>→</b><span>未遂</span><b>→</b><span>既遂</span>
+  </div>
+  <h3>普通未遂</h3>
+  <div class="quote">已著手實行犯罪，但未既遂。</div>
+  <p>核心爭點通常是：<span class="key">何時算「著手」？</span></p>
+  <h3>不能未遂</h3>
+  <p>行為在客觀上根本不能發生犯罪結果，且欠缺危險性時，可能不罰。</p>
+  <h3>中止未遂</h3>
+  <p><b>己意中止</b>或<b>積極防止結果</b>，法律效果比普通未遂更有利。</p>
+  <div class="rule good"><b>速記：</b>普通未遂＝得減；中止未遂＝減輕或免除。</div>
+</section>
+
+<section class="card" id="complicity">
+  <h2>十二、正犯與共犯 <span class="stars">★★★★★</span></h2>
+  <table>
+    <tr><th>類型</th><th>核心判斷</th></tr>
+    <tr><td>共同正犯</td><td>共同犯罪決意＋共同犯罪實行／功能性犯罪支配</td></tr>
+    <tr><td>教唆犯</td><td>使原本沒有犯意的人產生犯意</td></tr>
+    <tr><td>幫助犯</td><td>對已存在的犯意提供助力</td></tr>
+  </table>
+  <div class="rule info"><b>一句話：</b>共同正犯＝一起掌控犯罪；教唆＝叫他想犯罪；幫助＝他本來就想，你幫他一把。</div>
+</section>
+
+<section class="card" id="status">
+  <h2>十三、身分犯</h2>
+  <h3>真正身分犯</h3>
+  <p>特殊身分是犯罪成立要件；沒有該身分，本來就不成立該罪。</p>
+  <h3>不真正身分犯</h3>
+  <p>特殊身分只影響刑罰輕重，不影響基本犯罪成立。</p>
+  <div class="rule"><b>申論提醒：</b>遇到公務員、親屬、業務身分等字眼，要立刻想到「這個身分是成立要件，還是只是加減刑要件？」</div>
+</section>
+
+<section class="card" id="offenses">
+  <h2>十四、常考分則搭配</h2>
+  <h3>竊盜／搶奪／強盜／準強盜</h3>
+  <table>
+    <tr><th>罪名</th><th>核心</th></tr>
+    <tr><td>竊盜</td><td>不法所有意圖＋竊取他人動產</td></tr>
+    <tr><td>搶奪</td><td>猝然奪取</td></tr>
+    <tr><td>強盜</td><td>以強暴、脅迫等至使不能抗拒</td></tr>
+    <tr><td>準強盜</td><td>先竊盜／搶奪，為護贓、脫免逮捕、湮滅罪證而當場強暴脅迫</td></tr>
+  </table>
+  <div class="quote">準強盜口訣：<b>竊／搶＋當場＋三目的＋強暴脅迫</b></div>
+
+  <h3>強盜致死 vs. 強盜故意殺人</h3>
+  <div class="rule warn"><b>致死：</b>基本犯罪有故意，但死亡屬加重結果。<br><b>故意殺人：</b>對死亡結果本身也具有故意。</div>
+
+  <h3>放火罪</h3>
+  <p>看到建築物是否「現供人使用」「現有人所在」，先判斷客體類型；放火罪保護重點是公共安全。</p>
+</section>
+
+<section class="card" id="punishment">
+  <h2>十五、刑罰概念</h2>
+  <table>
+    <tr><th>概念</th><th>誰決定</th><th>例子</th></tr>
+    <tr><td>法定刑</td><td>立法者</td><td>法律規定5年以下</td></tr>
+    <tr><td>宣告刑</td><td>法院</td><td>判處2年</td></tr>
+    <tr><td>執行刑</td><td>依最終執行結果</td><td>數罪併罰定應執行3年</td></tr>
+  </table>
+  <div class="quote">法律寫多少＝法定刑；法官判多少＝宣告刑；最後執行多少＝執行刑。</div>
+</section>
+
+<section class="card exam" id="essay">
+  <h2>十六、申論題萬用模板</h2>
+  <div class="topline">
+    <span class="pill">先定罪名</span>
+    <span class="pill">再跑三階層</span>
+    <span class="pill">最後處理未遂、共犯、競合</span>
+  </div>
+  <ol>
+    <li><b>定罪名與爭點</b></li>
+    <li><b>構成要件該當性</b>
+      <ul>
+        <li>客觀構成要件</li>
+        <li>因果關係</li>
+        <li>客觀歸責</li>
+        <li>主觀故意／過失</li>
+      </ul>
+    </li>
+    <li><b>違法性</b>：有無正當防衛、緊急避難等</li>
+    <li><b>有責性</b>：責任能力、禁止錯誤、期待可能性</li>
+    <li><b>特殊問題</b>：未遂、中止、不作為、錯誤、正犯共犯、身分犯</li>
+    <li><b>競合</b></li>
+    <li><b>結論</b></li>
+  </ol>
+  <div class="quote">刑總一條龍：<b>行為 → 因果關係 → 客觀歸責 → 故意／過失 → 違法性 → 有責性 → 未遂 → 共犯 → 錯誤 → 競合 → 刑罰</b></div>
+</section>
+
+<div class="footer">刑法總則｜考前整理版</div>
+</main>
+</div>
+<a style="position:fixed;right:14px;bottom:68px;z-index:200;background:#142f32;color:white;border-radius:24px;padding:9px 15px;text-decoration:none;font:14px system-ui" href="au-law.html?group=guide">AU Law · 重點整理</a></body>
+</html>

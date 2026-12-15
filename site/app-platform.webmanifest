@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "法域中樞",
-  "short_name": "法域中樞",
+  "name": "AU Law",
+  "short_name": "AU Law",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

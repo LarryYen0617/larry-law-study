@@ -1,4 +1,4 @@
-/* Larry Law Study visual foundation: law-firm design is built in, not a palette option. */
+/* AU Law visual foundation: law-firm design is built in, not a palette option. */
 (()=>{
  const base=document.currentScript?.src||location.href;
  for(const [file,version] of [['law-firm.css','20261105-integrated1'],['rebuild.css','20261105-rebuild1']]){

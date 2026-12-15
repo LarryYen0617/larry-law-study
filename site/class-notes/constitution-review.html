@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>憲法｜考試整合筆記｜AU Law</title>
+<style>
+  :root{
+    --bg:#f6f2e8;
+    --paper:#fffdf7;
+    --ink:#1f2937;
+    --muted:#6b7280;
+    --line:#d8d1c1;
+    --accent:#6f3f2c;
+    --accent2:#b68153;
+    --soft:#efe6d8;
+    --danger:#9b2c2c;
+    --shadow:0 12px 30px rgba(71,49,31,.10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:linear-gradient(180deg,#f8f5ed 0%,#f2eee4 100%);
+    color:var(--ink);
+    font-family:"DFKai-SB","BiauKai","Noto Serif TC","PMingLiU",serif;
+    line-height:1.85;
+  }
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    backdrop-filter:blur(10px);
+    background:rgba(255,253,247,.92);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:1180px;margin:auto;padding:10px 18px;
+    display:flex;gap:12px;align-items:center;justify-content:space-between;
+  }
+  .brand{font-weight:800;letter-spacing:.05em;color:var(--accent)}
+  .actions{display:flex;gap:8px;flex-wrap:wrap}
+  button{
+    border:1px solid var(--line);background:#fff;color:var(--ink);
+    padding:8px 12px;border-radius:10px;cursor:pointer;font-family:inherit;
+  }
+  button:hover{border-color:var(--accent2);background:var(--soft)}
+  .page{max-width:1180px;margin:28px auto;padding:0 18px;display:grid;grid-template-columns:260px 1fr;gap:24px}
+  aside{
+    position:sticky;top:74px;align-self:start;
+    background:var(--paper);border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);padding:16px;max-height:calc(100vh - 96px);overflow:auto;
+  }
+  aside h3{margin:.2rem 0 .8rem;color:var(--accent)}
+  .search{
+    width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;
+    font-family:inherit;background:#fffdf9;margin-bottom:12px;
+  }
+  nav a{
+    display:block;text-decoration:none;color:var(--ink);
+    padding:6px 8px;border-radius:8px;font-size:.95rem;
+  }
+  nav a:hover{background:var(--soft);color:var(--accent)}
+  main{min-width:0}
+  .hero{
+    background:linear-gradient(135deg,#fffdf7 0%,#f3e8d9 100%);
+    border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
+    padding:34px 34px 28px;margin-bottom:22px;
+  }
+  .kicker{color:var(--accent);font-weight:700;letter-spacing:.08em}
+  h1{font-size:clamp(2rem,5vw,3.7rem);line-height:1.15;margin:.35rem 0 .8rem;color:#3d2b20}
+  .hero p{font-size:1.08rem;color:#4b5563;margin:.3rem 0}
+  .quickline{
+    margin-top:18px;padding:14px 16px;background:rgba(255,255,255,.7);
+    border-left:5px solid var(--accent2);border-radius:10px;font-weight:700
+  }
+  section{
+    background:var(--paper);border:1px solid var(--line);border-radius:18px;
+    padding:26px 28px;margin:18px 0;box-shadow:0 8px 24px rgba(71,49,31,.06)
+  }
+  section h2{margin-top:0;color:var(--accent);font-size:1.55rem}
+  h3{color:#4b3326;margin-top:1.4rem}
+  .tag{
+    display:inline-block;padding:3px 9px;border-radius:999px;background:var(--soft);
+    color:var(--accent);font-size:.84rem;font-weight:700;margin-left:6px
+  }
+  .star{color:#b0762f;letter-spacing:.04em}
+  blockquote{
+    margin:14px 0;padding:12px 16px;border-left:5px solid var(--accent2);
+    background:#fbf6ef;border-radius:8px;color:#49382d
+  }
+  table{width:100%;border-collapse:collapse;margin:14px 0;background:#fff}
+  th,td{border:1px solid var(--line);padding:10px 12px;vertical-align:top}
+  th{background:#f3e9dc;color:#4b3326;text-align:left}
+  .flow{
+    display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0
+  }
+  .node{
+    background:#fff;border:1px solid var(--line);padding:7px 11px;border-radius:10px
+  }
+  .arrow{color:var(--accent2);font-weight:bold}
+  .exam{
+    background:#f9f1e7;border:1px dashed #caa67f;padding:16px 18px;border-radius:12px;
+  }
+  .warn{
+    background:#fff3f3;border:1px solid #e2b2b2;border-left:5px solid var(--danger);
+    padding:14px 16px;border-radius:10px
+  }
+  .checklist li{margin:.35rem 0}
+  .hidden{display:none!important}
+  mark{background:#ffe7a3;padding:0 .08em;border-radius:3px}
+  .footer{
+    color:var(--muted);text-align:center;padding:28px 10px 50px;font-size:.92rem
+  }
+  @media(max-width:900px){
+    .page{grid-template-columns:1fr}
+    aside{position:relative;top:auto;max-height:none}
+  }
+  @media print{
+    .topbar,aside{display:none!important}
+    .page{display:block;max-width:none;margin:0;padding:0}
+    body{background:#fff}
+    section,.hero{box-shadow:none;break-inside:avoid;border-color:#bbb}
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">憲法總筆記</div>
+    <div class="actions">
+      <button onclick="window.print()">列印 / 存成 PDF</button>
+      <button onclick="expandAll()">全部展開</button>
+      <button onclick="collapseAll()">全部收合</button>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+  <aside>
+    <h3>章節導覽</h3>
+    <input id="search" class="search" placeholder="搜尋：比例原則、§23、地方自治…" oninput="filterNotes()" />
+    <nav id="toc">
+      <a href="#map">1. 憲法全圖</a>
+      <a href="#state">2. 國家基本概念</a>
+      <a href="#principles">3. 憲政原則</a>
+      <a href="#rights">4. 基本權總論</a>
+      <a href="#rights-detail">5. 重要基本權</a>
+      <a href="#art23">6. §23與比例原則</a>
+      <a href="#art24">7. §24國家賠償</a>
+      <a href="#powers">8. 權力分立</a>
+      <a href="#hierarchy">9. 法規範位階</a>
+      <a href="#local">10. 中央地方與自治</a>
+      <a href="#court">11. 憲法法庭</a>
+      <a href="#amend">12. 修憲程序</a>
+      <a href="#exam">13. 考前速讀</a>
+    </nav>
+  </aside>
+
+  <main id="content">
+    <div class="hero">
+      <div class="kicker">財法系｜考試整合版</div>
+      <h1>憲法總筆記</h1>
+      <p>把零散條號整理成一條能直接拿去上課複習、期中期末與申論作答的主線。</p>
+      <div class="quickline">核心主線：國家 → 權力 → 基本權 → 權力限制 → 救濟</div>
+    </div>
+
+    <section id="map">
+      <h2>一、整部憲法的地圖</h2>
+      <p>憲法主要處理兩件事：<strong>國家權力如何組織</strong>，以及<strong>人民權利如何保障</strong>。</p>
+      <div class="flow">
+        <span class="node">國家</span><span class="arrow">→</span>
+        <span class="node">權力</span><span class="arrow">→</span>
+        <span class="node">基本權</span><span class="arrow">→</span>
+        <span class="node">權力限制</span><span class="arrow">→</span>
+        <span class="node">救濟</span>
+      </div>
+    </section>
+
+    <section id="state">
+      <h2>二、國家基本概念</h2>
+      <h3>1. 國家四要素</h3>
+      <table>
+        <tr><th>要素</th><th>意義</th></tr>
+        <tr><td>國民</td><td>組成國家的人民</td></tr>
+        <tr><td>領土</td><td>國家統治權所及的空間</td></tr>
+        <tr><td>政府</td><td>實際行使國家權力的組織</td></tr>
+        <tr><td>主權</td><td>國家最高統治權；對內最高、對外獨立</td></tr>
+      </table>
+      <blockquote><strong>速記：</strong>領土＋國民＋政府＋主權</blockquote>
+      <h3>2. 憲法第2條｜國民主權</h3>
+      <p><strong>中華民國之主權屬於國民全體。</strong></p>
+      <p>因此國家權力並不是國家機關「自己所有」，而是源自人民。</p>
+    </section>
+
+    <section id="principles">
+      <h2>三、我國憲政體制核心原則</h2>
+      <table>
+        <tr><th>原則</th><th>核心</th></tr>
+        <tr><td>民主共和國</td><td>國家權力源自人民</td></tr>
+        <tr><td>法治國</td><td>國家也受憲法與法律拘束</td></tr>
+        <tr><td>權力分立</td><td>透過分工與制衡避免權力集中</td></tr>
+        <tr><td>基本權保障</td><td>國家不得任意侵害人民基本權</td></tr>
+      </table>
+      <p>法治國常見工具：<strong>法律保留、法律明確性、比例原則、正當法律程序、司法救濟</strong>。</p>
+    </section>
+
+    <section id="rights">
+      <h2>四、基本權總論</h2>
+      <blockquote>基本權可以理解成：<strong>人民對抗國家權力的防護盾。</strong></blockquote>
+      <div class="exam">
+        <strong>基本權申論標準順序：</strong><br>
+        誰的基本權 → 哪一個基本權 → 國家有沒有干預 → 有沒有法律依據 → §23 → 比例原則 → 程序保障 → 結論
+      </div>
+    </section>
+
+    <section id="rights-detail">
+      <h2>五、重要基本權 <span class="tag">高頻考點</span></h2>
+
+      <h3>§7 平等權 <span class="star">★★★★★</span></h3>
+      <p>不是所有人都要一模一樣，而是<strong>相同情形原則上相同處理；不同情形得合理差別待遇</strong>。</p>
+      <p>看到男女、年齡、身高、身分、考試資格差別時，優先想到 §7。</p>
+
+      <h3>§8 人身自由 <span class="star">★★★★★</span></h3>
+      <p>保護人民免於國家任意逮捕、拘禁、審問與處罰，並重視<strong>法定程序、司法控制、正當法律程序</strong>。</p>
+      <blockquote>強制抽血等重大身體侵害題型，可連結：§8 人身自由＋§22 身體權／資訊隱私權＋§23。</blockquote>
+
+      <h3>§11 表現自由</h3>
+      <p>保障言論、講學、著作及出版自由。常見於網路言論、政治言論、新聞出版與校園言論。</p>
+
+      <h3>§13 宗教自由</h3>
+      <p>可分成<strong>內在信仰自由</strong>與<strong>外在宗教行為</strong>。經典題型是宗教自由與 §20 服兵役義務的衝突。</p>
+
+      <h3>§14 集會結社自由</h3>
+      <p>保障集會與結社。遇集會遊行制度，可一起寫：<strong>§14＋§11＋§23</strong>。</p>
+
+      <h3>§15 生存權、工作權、財產權</h3>
+      <table>
+        <tr><th>題型</th><th>可能涉及</th></tr>
+        <tr><td>吊銷職業資格、限制營業</td><td>工作權</td></tr>
+        <tr><td>沒收、土地徵收</td><td>財產權</td></tr>
+        <tr><td>社會保障</td><td>生存權</td></tr>
+      </table>
+      <div class="warn"><strong>注意：</strong>違法侵害 → 國家賠償；合法徵收 → 損失補償。不要混。</div>
+
+      <h3>§16 請願、訴願、訴訟權</h3>
+      <p>人民受到國家侵害後，有要求救濟的權利。行政法常見：<strong>行政處分 → 訴願 → 行政訴訟</strong>。</p>
+
+      <h3>§18 應考試、服公職權</h3>
+      <p>公務員考試、公職資格、任用標準常與 §7 平等權一起考。</p>
+
+      <h3>§20 服兵役義務</h3>
+      <p>常與 §13 宗教自由衝突，仍須進入 §23 比例原則，而不是直接以義務優先結束分析。</p>
+
+      <h3>§22 概括基本權 <span class="star">★★★★★</span></h3>
+      <p>憲法沒有明文列舉的權利，也可能受到憲法保障。可視為<strong>基本權兜底條款</strong>。</p>
+      <p>常見：隱私權、資訊自主權、身體權、婚姻自由等。</p>
+    </section>
+
+    <section id="art23">
+      <h2>六、憲法第23條｜基本權限制 <span class="star">★★★★★</span></h2>
+      <blockquote>基本權不是絕對不能限制，而是國家不能「隨便限制」。</blockquote>
+
+      <h3>1. 法律保留原則</h3>
+      <p>國家限制人民基本權，原則上應有法律依據；若由行政命令限制，還要檢查法律授權是否具體明確。</p>
+
+      <h3>2. 比例原則</h3>
+      <table>
+        <tr><th>階段</th><th>要問的問題</th></tr>
+        <tr><td>目的正當性</td><td>國家追求的目的是否正當？</td></tr>
+        <tr><td>適當性</td><td>此手段是否有助於達成目的？</td></tr>
+        <tr><td>必要性</td><td>有沒有同樣有效但侵害更小的方法？</td></tr>
+        <tr><td>狹義比例性</td><td>公益與人民基本權損失是否失衡？</td></tr>
+      </table>
+
+      <div class="exam">
+        <strong>申論萬用公式：</strong><br>
+        一、基本權保障範圍<br>
+        二、基本權干預<br>
+        三、法律保留<br>
+        四、比例原則：目的正當性 → 適當性 → 必要性 → 狹義比例性<br>
+        五、程序保障<br>
+        六、結論
+      </div>
+    </section>
+
+    <section id="art24">
+      <h2>七、憲法第24條｜國家賠償 <span class="star">★★★★★</span></h2>
+      <p>公務員違法侵害人民權利時，人民得依法請求國家賠償。</p>
+      <div class="flow">
+        <span class="node">§22 基本權保障</span><span class="arrow">→</span>
+        <span class="node">§23 限制基本權控制</span><span class="arrow">→</span>
+        <span class="node">§24 違法侵害後救濟</span>
+      </div>
+      <h3>公務員違法可能同時涉及</h3>
+      <table>
+        <tr><th>責任</th><th>內容</th></tr>
+        <tr><td>刑事責任</td><td>成立犯罪</td></tr>
+        <tr><td>民事責任</td><td>損害賠償</td></tr>
+        <tr><td>行政／懲戒責任</td><td>違反職務義務</td></tr>
+        <tr><td>國家賠償</td><td>被害人民向國家請求</td></tr>
+      </table>
+    </section>
+
+    <section id="powers">
+      <h2>八、權力分立</h2>
+      <p>目的不是把機關完全切開，而是<strong>分工＋制衡</strong>。</p>
+      <table>
+        <tr><th>機關</th><th>主要功能</th></tr>
+        <tr><td>行政院</td><td>行政</td></tr>
+        <tr><td>立法院</td><td>立法</td></tr>
+        <tr><td>司法院</td><td>司法</td></tr>
+        <tr><td>考試院</td><td>考試</td></tr>
+        <tr><td>監察院</td><td>監察</td></tr>
+      </table>
+    </section>
+
+    <section id="hierarchy">
+      <h2>九、法規範位階</h2>
+      <blockquote><strong>憲法 ＞ 法律 ＞ 法規命令</strong></blockquote>
+      <ul>
+        <li><strong>§170：</strong>法律由立法院通過，總統公布。</li>
+        <li><strong>§171：</strong>法律與憲法牴觸者無效。</li>
+        <li><strong>§172：</strong>命令與憲法或法律牴觸者無效。</li>
+      </ul>
+      <p>這就是憲法最高性的具體表現。</p>
+    </section>
+
+    <section id="local">
+      <h2>十、中央地方與地方自治 <span class="star">★★★★★</span></h2>
+      <h3>§108 中央權限</h3>
+      <p>屬於中央立法並執行，或交由地方執行的事項。考試不用死背全部款項，先掌握「涉及全國一致性」的事務通常具有較強中央性。</p>
+
+      <h3>自治事項 vs 委辦事項</h3>
+      <table>
+        <tr><th>類型</th><th>性質</th><th>中央監督</th></tr>
+        <tr><td>自治事項</td><td>地方自己的事務</td><td>原則偏向合法性監督</td></tr>
+        <tr><td>委辦事項</td><td>中央交地方辦理</td><td>可有較廣泛的合法性與合目的性監督</td></tr>
+      </table>
+
+      <h3>§125 的正確內容</h3>
+      <div class="warn">
+        <strong>重要更正：</strong>§125 不是「司法院為最高司法機關」。<br>
+        §125 的重點是：<strong>縣單行規章與國家法律或省法規牴觸者無效。</strong>
+      </div>
+    </section>
+
+    <section id="court">
+      <h2>十一、憲法法庭</h2>
+      <p>現行制度由大法官組成憲法法庭處理憲法訴訟。重要案件類型包括：</p>
+      <ul>
+        <li>法規範與裁判憲法審查</li>
+        <li>機關爭議</li>
+        <li>總統、副總統彈劾</li>
+        <li>政黨違憲解散</li>
+        <li>地方自治保障</li>
+        <li>統一解釋法律及命令</li>
+      </ul>
+      <blockquote>現在的考試觀念要更新：不只記「大法官作成釋字」，而要理解「憲法法庭作成憲法判決」。</blockquote>
+    </section>
+
+    <section id="amend">
+      <h2>十二、修憲程序 <span class="star">★★★★★</span></h2>
+      <p>現行以<strong>憲法增修條文第12條</strong>為核心。</p>
+      <div class="flow">
+        <span class="node">1/4 提議</span><span class="arrow">→</span>
+        <span class="node">3/4 出席</span><span class="arrow">→</span>
+        <span class="node">出席者 3/4 決議</span><span class="arrow">→</span>
+        <span class="node">公告半年</span><span class="arrow">→</span>
+        <span class="node">選舉人總額過半同意</span>
+      </div>
+      <blockquote><strong>速記：</strong>1/4提 → 3/4出 → 3/4決 → 公告半年 → 全體選舉人過半</blockquote>
+      <div class="warn"><strong>注意：</strong>最後不是「有去投票的人過半」，而是<strong>選舉人總額過半</strong>。</div>
+    </section>
+
+    <section id="exam">
+      <h2>十三、考前速讀區</h2>
+      <table>
+        <tr><th>等級</th><th>主題</th><th>核心</th></tr>
+        <tr><td>★★★★★</td><td>§23</td><td>法律保留＋比例原則</td></tr>
+        <tr><td>★★★★★</td><td>§22</td><td>概括基本權</td></tr>
+        <tr><td>★★★★★</td><td>§7</td><td>平等權</td></tr>
+        <tr><td>★★★★★</td><td>§8</td><td>人身自由＋正當程序</td></tr>
+        <tr><td>★★★★★</td><td>地方自治</td><td>自治／委辦＋中央監督</td></tr>
+        <tr><td>★★★★★</td><td>憲法法庭</td><td>違憲審查</td></tr>
+        <tr><td>★★★★☆</td><td>§24</td><td>國家賠償</td></tr>
+        <tr><td>★★★★☆</td><td>§11、§14</td><td>表意＋集會結社</td></tr>
+        <tr><td>★★★★☆</td><td>§13、§20</td><td>宗教自由 vs 兵役</td></tr>
+        <tr><td>★★★★☆</td><td>§15</td><td>生存、工作、財產</td></tr>
+        <tr><td>★★★★☆</td><td>修憲</td><td>1/4 → 3/4 → 3/4 → 半年 → 全體選舉人過半</td></tr>
+        <tr><td>★★★☆☆</td><td>§170～172</td><td>法規範位階</td></tr>
+      </table>
+
+      <h3>最後一條主線</h3>
+      <div class="flow">
+        <span class="node">國民主權</span><span class="arrow">→</span>
+        <span class="node">民主／法治／權力分立</span><span class="arrow">→</span>
+        <span class="node">基本權</span><span class="arrow">→</span>
+        <span class="node">§22</span><span class="arrow">→</span>
+        <span class="node">§23</span><span class="arrow">→</span>
+        <span class="node">正當程序</span><span class="arrow">→</span>
+        <span class="node">§24</span><span class="arrow">→</span>
+        <span class="node">憲法法庭</span>
+      </div>
+
+      <div class="exam">
+        <strong>申論起手式：</strong><br>
+        基本權是什麼 → 國家是否干預 → 法律保留 → §23比例原則 → 正當法律程序 → 結論。<br><br>
+        國家違法造成損害 → 再接 §24＋國賠法§2。<br>
+        中央與地方衝突 → 中央地方權限 → 自治／委辦 → 監督界線 → 地方自治保障 → 憲法法庭。
+      </div>
+    </section>
+
+    <div class="footer">憲法總筆記｜網頁版・可列印・可搜尋</div>
+  </main>
+</div>
+
+<script>
+function filterNotes(){
+  const q=document.getElementById('search').value.trim().toLowerCase();
+  const sections=[...document.querySelectorAll('main section')];
+  sections.forEach(sec=>{
+    sec.classList.remove('hidden');
+    sec.querySelectorAll('mark').forEach(m=>m.replaceWith(m.textContent));
+    if(!q) return;
+    const text=sec.innerText.toLowerCase();
+    if(!text.includes(q)) sec.classList.add('hidden');
+  });
+}
+function collapseAll(){
+  document.querySelectorAll('main section').forEach(s=>{
+    s.dataset.open='0';
+    [...s.children].forEach((el,i)=>{ if(i>0) el.style.display='none'; });
+  });
+}
+function expandAll(){
+  document.querySelectorAll('main section').forEach(s=>{
+    s.dataset.open='1';
+    [...s.children].forEach(el=>el.style.display='');
+  });
+}
+document.querySelectorAll('main section h2').forEach(h=>{
+  h.style.cursor='pointer';
+  h.title='點擊收合 / 展開';
+  h.addEventListener('click',()=>{
+    const s=h.parentElement;
+    const hide=s.dataset.open!=='0';
+    [...s.children].forEach((el,i)=>{ if(i>0) el.style.display=hide?'none':''; });
+    s.dataset.open=hide?'0':'1';
+  });
+});
+</script>
+<a style="position:fixed;right:14px;bottom:68px;z-index:200;background:#142f32;color:white;border-radius:24px;padding:9px 15px;text-decoration:none;font:14px system-ui" href="au-law.html?group=guide">AU Law · 重點整理</a></body>
+</html>

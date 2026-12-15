@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>民法總則｜總重點整理｜AU Law</title>
+<style>
+:root{
+  --paper:#f6f2e8;
+  --paper2:#fffdf8;
+  --ink:#2e302d;
+  --muted:#6f746d;
+  --jade:#3d7567;
+  --jade2:#dfece6;
+  --gold:#a47b36;
+  --gold2:#f2e8d3;
+  --red:#9a514c;
+  --red2:#f5e3e1;
+  --blue:#516f8a;
+  --blue2:#e5edf4;
+  --line:#d9d3c6;
+  --shadow:0 12px 36px rgba(54,49,39,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(61,117,103,.08), transparent 23rem),
+    radial-gradient(circle at 88% 30%, rgba(164,123,54,.08), transparent 25rem),
+    var(--paper);
+  font-family:"DFKai-SB","BiauKai","STKaiti","KaiTi","PMingLiU","Noto Serif TC",serif;
+  line-height:1.85;
+}
+button,input{font:inherit}
+a{color:var(--jade)}
+#progress{
+  position:fixed;left:0;top:0;height:4px;width:0;
+  background:linear-gradient(90deg,var(--jade),var(--gold));
+  z-index:9999;
+}
+.topbar{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(14px);
+  background:rgba(246,242,232,.9);
+  border-bottom:1px solid rgba(164,123,54,.18);
+}
+.topbar-inner{
+  max-width:1480px;margin:auto;padding:10px 20px;
+  display:flex;align-items:center;gap:12px;
+}
+.brand{font-weight:900;letter-spacing:.08em;white-space:nowrap}
+.brand small{display:block;font-size:11px;color:var(--muted);letter-spacing:.12em}
+.search{
+  margin-left:auto;display:flex;align-items:center;gap:8px;
+  background:var(--paper2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;
+}
+.search input{border:0;outline:0;background:transparent;width:min(32vw,360px);color:var(--ink)}
+.menu-btn{
+  display:none;border:1px solid var(--line);background:var(--paper2);
+  border-radius:10px;padding:6px 10px;cursor:pointer;
+}
+.layout{
+  max-width:1480px;margin:0 auto;
+  display:grid;grid-template-columns:285px minmax(0,1fr);
+  gap:24px;padding:24px 20px 60px;
+}
+.sidebar{
+  position:sticky;top:74px;height:calc(100vh - 94px);overflow:auto;
+  background:rgba(255,253,248,.72);border:1px solid var(--line);border-radius:22px;
+  padding:18px;box-shadow:var(--shadow);
+}
+.sidebar h3{margin:0 0 8px;font-size:16px;color:var(--jade)}
+.toc{display:grid;gap:5px}
+.toc button{
+  width:100%;text-align:left;border:0;background:transparent;color:var(--ink);
+  padding:8px 10px;border-radius:10px;cursor:pointer;transition:.18s;
+}
+.toc button:hover,.toc button.active{background:var(--jade2);color:#244c42}
+.toc button b{display:inline-block;width:28px;color:var(--gold)}
+.side-note{
+  margin-top:14px;padding:12px;border-radius:14px;
+  border:1px dashed #c7b991;background:rgba(242,232,211,.55);
+  font-size:13px;color:#625638;
+}
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#fffdf8 0%,#f5efe1 100%);
+  border:1px solid var(--line);border-radius:28px;padding:34px;
+  box-shadow:var(--shadow);margin-bottom:20px;
+}
+.hero:after{
+  content:"民法";position:absolute;right:24px;bottom:-40px;
+  font-size:150px;font-weight:900;color:rgba(61,117,103,.055);line-height:1;
+}
+.eyebrow{color:var(--gold);font-size:13px;font-weight:900;letter-spacing:.18em}
+.hero h1{font-size:clamp(30px,5vw,58px);line-height:1.15;margin:8px 0 12px}
+.hero p{max-width:820px;color:var(--muted);margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.badge{
+  display:inline-flex;padding:5px 10px;border-radius:999px;
+  font-size:12px;border:1px solid var(--line);background:#fff;
+}
+.quickgrid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 24px;
+}
+.quick{
+  background:var(--paper2);border:1px solid var(--line);border-radius:18px;padding:15px;
+  box-shadow:0 6px 18px rgba(54,49,39,.045);
+}
+.quick b{display:block;color:var(--jade);font-size:17px}
+.quick span{font-size:12px;color:var(--muted)}
+.chapter{display:none;animation:fade .2s ease}
+.chapter.active{display:block}
+@keyframes fade{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:none}}
+.section-title{
+  display:flex;align-items:end;justify-content:space-between;gap:12px;
+  margin:8px 0 14px;
+}
+.section-title h2{font-size:30px;margin:0}
+.section-title .range{font-size:13px;color:var(--gold);font-weight:700}
+.card{
+  background:rgba(255,253,248,.9);border:1px solid var(--line);
+  border-radius:20px;padding:20px 22px;margin:13px 0;box-shadow:0 7px 24px rgba(55,49,39,.05);
+}
+.card h3{margin:0 0 8px;color:var(--jade);font-size:21px}
+.card h4{margin:15px 0 6px;color:#765b27}
+.card p{margin:5px 0}
+.card ul,.card ol{margin:7px 0;padding-left:1.4em}
+.card li{margin:4px 0}
+.k{font-weight:900;color:var(--red)}
+.article{
+  border-left:4px solid var(--gold);background:var(--gold2);
+  padding:12px 14px;border-radius:4px 14px 14px 4px;margin:10px 0;
+}
+.article strong{color:#705522}
+.issue{
+  border-left:4px solid var(--red);background:var(--red2);
+  padding:12px 14px;border-radius:4px 14px 14px 4px;margin:10px 0;
+}
+.exam{
+  border-left:4px solid var(--blue);background:var(--blue2);
+  padding:12px 14px;border-radius:4px 14px 14px 4px;margin:10px 0;
+}
+.compare{
+  overflow:auto;border:1px solid var(--line);border-radius:14px;margin:10px 0;
+}
+table{border-collapse:collapse;width:100%;min-width:620px;background:#fffdf9}
+th,td{padding:10px 12px;border-bottom:1px solid #e7e1d6;text-align:left;vertical-align:top}
+th{background:#edf3ef;color:#315f54}
+tr:last-child td{border-bottom:0}
+.flow{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;
+}
+.flow span{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px 10px;
+}
+.flow i{font-style:normal;color:var(--gold);font-weight:900}
+.pill{
+  display:inline-block;padding:2px 8px;border-radius:999px;
+  background:var(--jade2);color:#315d52;font-size:12px;font-weight:900;
+}
+details{
+  margin:9px 0;border:1px solid var(--line);border-radius:14px;background:#fffdf9;overflow:hidden;
+}
+summary{cursor:pointer;padding:10px 13px;font-weight:900;color:#4d625c}
+details>div{padding:0 13px 12px}
+mark.search-hit{background:#ffe28a;color:inherit;border-radius:3px;padding:0 2px}
+.footer{
+  margin-top:24px;padding:18px 6px;color:var(--muted);font-size:12px;text-align:center
+}
+.print-only{display:none}
+@media(max-width:980px){
+  .layout{grid-template-columns:1fr;padding:15px 12px 48px}
+  .sidebar{
+    display:none;position:fixed;z-index:90;left:12px;right:12px;top:66px;height:min(72vh,650px);
+    background:#fffdf8;
+  }
+  .sidebar.open{display:block}
+  .menu-btn{display:block}
+  .quickgrid{grid-template-columns:repeat(2,1fr)}
+  .hero{padding:24px 20px}
+  .hero:after{font-size:95px}
+  .search input{width:38vw}
+}
+@media(max-width:560px){
+  .brand small{display:none}
+  .topbar-inner{padding:9px 10px}
+  .search{padding:5px 9px}
+  .search input{width:34vw}
+  .quickgrid{grid-template-columns:1fr 1fr}
+  .card{padding:16px}
+  .section-title h2{font-size:25px}
+}
+@media print{
+  body{background:white}
+  .topbar,.sidebar,.quickgrid{display:none!important}
+  .layout{display:block;max-width:none;padding:0}
+  .chapter{display:block!important;page-break-inside:auto}
+  .card{box-shadow:none;break-inside:avoid}
+  .hero{box-shadow:none}
+  .print-only{display:block}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="menu-btn" id="menuBtn">☰</button>
+    <div class="brand">民法總則 <small>CIVIL CODE — GENERAL PRINCIPLES</small></div>
+    <div class="search">⌕ <input id="searchInput" placeholder="搜尋：意思表示、代理、時效…" autocomplete="off"></div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <h3>總則導航</h3>
+    <nav class="toc" id="toc">
+      <button class="active" data-target="c0"><b>00</b>考試總覽</button>
+      <button data-target="c1"><b>01</b>法例與基本原則</button>
+      <button data-target="c2"><b>02</b>人・權利能力・行為能力</button>
+      <button data-target="c3"><b>03</b>法人</button>
+      <button data-target="c4"><b>04</b>物</button>
+      <button data-target="c5"><b>05</b>法律行為總論</button>
+      <button data-target="c6"><b>06</b>意思表示</button>
+      <button data-target="c7"><b>07</b>條件與期限</button>
+      <button data-target="c8"><b>08</b>代理</button>
+      <button data-target="c9"><b>09</b>無效・撤銷・無權處分</button>
+      <button data-target="c10"><b>10</b>期日與期間</button>
+      <button data-target="c11"><b>11</b>消滅時效</button>
+      <button data-target="c12"><b>12</b>權利行使</button>
+      <button data-target="c13"><b>13</b>申論解題模板</button>
+    </nav>
+    <div class="side-note">
+      <b>讀法：</b><br>
+      先判斷「主體 → 客體 → 行為 → 效力 → 時效」，再進入個別爭點。<br><br>
+      <b>考場口訣：</b><br>
+      誰？對什麼？做了什麼？有效嗎？還能主張嗎？
+    </div>
+  </aside>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">民法第一編・總則｜考試重點版</div>
+      <h1>民法總則<br>總重點整理</h1>
+      <p>把民總拆成「人、物、法律行為、意思表示、代理、時效、權利行使」七條主線。每個章節都用法條定位、核心概念、常考爭點與申論思路整理，適合上課複習、期中期末與實例題使用。</p>
+      <div class="badges">
+        <span class="badge">單檔 HTML</span>
+        <span class="badge">手機版</span>
+        <span class="badge">章節切換</span>
+        <span class="badge">關鍵字搜尋</span>
+        <span class="badge">可直接列印／另存 PDF</span>
+      </div>
+    </section>
+
+    <div class="quickgrid">
+      <div class="quick"><b>主體</b><span>自然人・法人・權利能力・行為能力</span></div>
+      <div class="quick"><b>客體</b><span>物・動產／不動產・主物／從物・孳息</span></div>
+      <div class="quick"><b>行為</b><span>法律行為・意思表示・代理・無效撤銷</span></div>
+      <div class="quick"><b>時間</b><span>期日期間・消滅時效・權利行使</span></div>
+    </div>
+
+    <!-- 00 -->
+    <section class="chapter active" id="c0">
+      <div class="section-title"><h2>00｜考試總覽</h2><span class="range">先建立整體骨架</span></div>
+
+      <div class="card">
+        <h3>民總一張圖</h3>
+        <div class="flow">
+          <span>法例 §§1–5</span><i>→</i>
+          <span>人 §§6–65</span><i>→</i>
+          <span>物 §§66–70</span><i>→</i>
+          <span>法律行為 §§71–118</span><i>→</i>
+          <span>期日／期間 §§119–124</span><i>→</i>
+          <span>消滅時效 §§125–147</span><i>→</i>
+          <span>權利行使 §§148–152</span>
+        </div>
+        <div class="exam"><b>申論第一反應：</b>題目發生爭議時，先找「法律關係」，再找當事人資格與法律行為效力，不要看到某一條就立刻跳進去。</div>
+      </div>
+
+      <div class="card">
+        <h3>最常考的 10 組爭點</h3>
+        <ol>
+          <li><b>未成年人交易：</b>§77 → §78／§79 → §80以下。</li>
+          <li><b>意思表示不一致：</b>§86 單獨虛偽、§87 通謀虛偽。</li>
+          <li><b>錯誤：</b>§88、§89、§90、§91。</li>
+          <li><b>詐欺脅迫：</b>§92、§93。</li>
+          <li><b>意思表示生效：</b>對話 §94；非對話 §95；公示送達 §97。</li>
+          <li><b>代理：</b>§103、§105、§106、§107、§110。</li>
+          <li><b>無效／撤銷：</b>§111–§117，注意「自始無效」與「撤銷前有效」。</li>
+          <li><b>無權處分：</b>§118，處分行為效力未定。</li>
+          <li><b>消滅時效：</b>§125、§128、§129、§144。</li>
+          <li><b>誠信與權利濫用：</b>§148。</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>法律行為效力判斷順序</h3>
+        <div class="flow">
+          <span>① 行為能力</span><i>→</i>
+          <span>② 標的可能／合法／妥當</span><i>→</i>
+          <span>③ 意思表示健全</span><i>→</i>
+          <span>④ 方式</span><i>→</i>
+          <span>⑤ 代理權</span><i>→</i>
+          <span>⑥ 條件期限</span><i>→</i>
+          <span>⑦ 無效／撤銷／效力未定</span>
+        </div>
+        <div class="issue"><b>超重要：</b>「債權行為」與「物權行為」要分開判斷。買賣契約成立，不等於所有權已移轉；同樣地，某一處分行為有問題，也不必然使原因行為一起失效。</div>
+      </div>
+    </section>
+
+    <!-- 01 -->
+    <section class="chapter" id="c1">
+      <div class="section-title"><h2>01｜法例與基本原則</h2><span class="range">§§1–5</span></div>
+      <div class="card">
+        <h3>法源適用順序</h3>
+        <div class="article"><strong>§1 核心：</strong>民事事件，法律未規定者依習慣；無習慣者依法理。</div>
+        <div class="flow"><span>法律</span><i>→</i><span>習慣</span><i>→</i><span>法理</span></div>
+        <p><span class="pill">注意</span> 「習慣」作為法源，通常要求有反覆實踐與法之確信；單純地方生活習慣不當然等於法律上的習慣。</p>
+      </div>
+      <div class="card">
+        <h3>使用文字與確定數量</h3>
+        <p>§§2–5 多屬法例與解釋性規定。考試通常不是單獨大題，但可能與契約文字、金額、期間或交易習慣一起出現。</p>
+        <div class="exam"><b>讀法：</b>本章掌握「民事法源」即可，把火力留給法律行為、意思表示、代理、時效。</div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="c2">
+      <div class="section-title"><h2>02｜人・權利能力・行為能力</h2><span class="range">自然人 §§6–24</span></div>
+
+      <div class="card">
+        <h3>權利能力</h3>
+        <div class="article"><strong>§6：</strong>人的權利能力，始於出生，終於死亡。</div>
+        <p><b>權利能力</b>＝成為權利義務主體的資格。原則上每個自然人都有，不因年齡或心智能力而異。</p>
+        <h4>胎兒</h4>
+        <p>胎兒原則尚未出生，但關於其<span class="k">個人利益之保護</span>，法律採「視為既已出生」的特別保護思維；前提是之後非死產。</p>
+        <div class="issue"><b>常考：</b>胎兒能不能繼承、受贈、請求侵權損害賠償？先辨認是否為「個人利益」，再處理出生狀態。</div>
+      </div>
+
+      <div class="card">
+        <h3>死亡宣告</h3>
+        <p>目的：人在生死不明時，為了安定財產、婚姻、繼承等法律關係，由法院依法定條件宣告死亡。</p>
+        <div class="compare">
+          <table>
+            <tr><th>問題</th><th>重點</th></tr>
+            <tr><td>效果</td><td>以法律所定之推定死亡時點，發生如死亡般之法律效果。</td></tr>
+            <tr><td>本人其實活著</td><td>可依法撤銷死亡宣告；撤銷後仍要處理善意第三人與既成法律關係的保護。</td></tr>
+            <tr><td>考題切法</td><td>先處理「死亡宣告是否存在」→「撤銷」→「財產返還／第三人」。</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>行為能力三層次</h3>
+        <div class="compare">
+          <table>
+            <tr><th>類型</th><th>典型身分</th><th>法律行為</th></tr>
+            <tr><td>無行為能力</td><td>未滿 7 歲之未成年人；受監護宣告者</td><td>原則由法定代理人代為／代受意思表示。</td></tr>
+            <tr><td>限制行為能力</td><td>滿 7 歲以上、未滿 18 歲之未成年人</td><td>原則需法定代理人允許；例外：純獲法律上利益、依年齡身分日常生活所必需。</td></tr>
+            <tr><td>完全行為能力</td><td>滿 18 歲且未受監護宣告</td><td>原則可獨立為有效法律行為。</td></tr>
+          </table>
+        </div>
+        <div class="article"><strong>§12：</strong>滿十八歲為成年。</div>
+        <div class="article"><strong>§13：</strong>未滿七歲無行為能力；滿七歲以上之未成年人為限制行為能力人。</div>
+      </div>
+
+      <div class="card">
+        <h3>限制行為能力人：考題主戰場</h3>
+        <div class="article"><strong>§77：</strong>原則應得法定代理人允許；純獲法律上利益或日常生活所必需者例外。</div>
+        <div class="article"><strong>§78：</strong>未得允許所為之「單獨行為」，原則無效。</div>
+        <div class="article"><strong>§79：</strong>未得允許所訂之「契約」，原則效力未定，須法定代理人承認。</div>
+        <div class="flow"><span>先看是不是限制行為能力人</span><i>→</i><span>§77 有無例外／允許</span><i>→</i><span>單獨行為 §78</span><i>／</i><span>契約 §79</span></div>
+        <div class="exam"><b>申論句型：</b>「甲為限制行為能力人，其意思表示原則應得法定代理人允許。若無§77但書事由，應再區分其所為係單獨行為或契約，以判斷為無效或效力未定。」</div>
+      </div>
+
+      <div class="card">
+        <h3>§83 詐術使人信其有行為能力</h3>
+        <p>限制行為能力人若以詐術使相對人相信其有行為能力或已得允許，法律會降低對其保護，避免行為能力制度被當成交易後反悔工具。</p>
+        <div class="issue"><b>爭點：</b>不是「只要說自己成年」就當然構成詐術；通常要看是否有積極欺罔情節與相對人的信賴。</div>
+      </div>
+
+      <div class="card">
+        <h3>監護宣告與輔助宣告</h3>
+        <p><b>監護宣告：</b>著重欠缺意思能力程度較高者，法律效果與行為能力直接相連。</p>
+        <p><b>輔助宣告：</b>當事人並非全面喪失行為能力，而是對法律列舉的重要行為需要輔助人同意。</p>
+        <div class="exam"><b>別混：</b>受輔助宣告 ≠ 無行為能力。題目要逐一檢查該行為是否落入需同意的範圍。</div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="c3">
+      <div class="section-title"><h2>03｜法人</h2><span class="range">§§25–65</span></div>
+      <div class="card">
+        <h3>法人是什麼？</h3>
+        <p>法人不是自然人，而是法律承認其具有獨立權利義務主體地位的組織。</p>
+        <div class="compare">
+          <table>
+            <tr><th>分類</th><th>核心</th><th>例子</th></tr>
+            <tr><td>社團法人</td><td>以「人」的集合為基礎</td><td>協會、部分法人組織</td></tr>
+            <tr><td>財團法人</td><td>以「財產」的集合與特定目的為基礎</td><td>基金會等</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>法人能力</h3>
+        <p>法人的權利能力受其<span class="k">法令限制、設立目的與性質</span>影響。像生命、身體、親屬身分等專屬自然人的權利，法人不可能享有。</p>
+        <div class="issue"><b>考點：</b>不要寫成「法人什麼權利都有」。先問該權利是否依性質只能由自然人享有。</div>
+      </div>
+
+      <div class="card">
+        <h3>法人侵權責任</h3>
+        <p>法人機關在執行職務過程造成他人損害時，可能發生法人本身的侵權責任。實例題要同時檢查：</p>
+        <ol>
+          <li>行為人是否屬法人之董事或其他有代表權機關。</li>
+          <li>是否在執行職務範圍內。</li>
+          <li>是否具備一般侵權行為要件。</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="chapter" id="c4">
+      <div class="section-title"><h2>04｜物</h2><span class="range">§§66–70</span></div>
+      <div class="card">
+        <h3>不動產與動產</h3>
+        <div class="article"><strong>§66：</strong>土地及其定著物為不動產。</div>
+        <div class="article"><strong>§67：</strong>不動產以外之物為動產。</div>
+        <div class="issue"><b>關鍵不是「能不能搬」而已：</b>定著物判斷通常要看是否固定、是否具有繼續附著於土地而使用之目的及交易觀念。</div>
+      </div>
+
+      <div class="card">
+        <h3>主物、從物、重要成分</h3>
+        <p><b>主物／從物：</b>數物在法律上仍是各自獨立的物，但從物依交易觀念常輔助主物效用，處分主物時可能一併及於從物。</p>
+        <p><b>重要成分：</b>通常不能在不毀損或不變更其性質的情況下分離；與主物的結合比「從物」更強。</p>
+        <div class="exam"><b>考場：</b>先問「是不是獨立之物？」若不是，談重要成分；若仍獨立，再談是否從物。</div>
+      </div>
+
+      <div class="card">
+        <h3>孳息</h3>
+        <div class="compare">
+          <table>
+            <tr><th>類型</th><th>概念</th><th>例子</th></tr>
+            <tr><td>天然孳息</td><td>依物之自然性質產出</td><td>果實、幼畜</td></tr>
+            <tr><td>法定孳息</td><td>因法律關係而取得之收益</td><td>租金、利息等</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="chapter" id="c5">
+      <div class="section-title"><h2>05｜法律行為總論</h2><span class="range">§§71–85</span></div>
+
+      <div class="card">
+        <h3>法律行為 vs. 事實行為</h3>
+        <div class="compare">
+          <table>
+            <tr><th></th><th>法律行為</th><th>事實行為</th></tr>
+            <tr><td>核心</td><td>以意思表示為要素，依當事人意思發生法律效果</td><td>法律效果主要由法律直接規定</td></tr>
+            <tr><td>例子</td><td>買賣、贈與、所有權移轉</td><td>無因管理、加工等典型事實狀態</td></tr>
+            <tr><td>考點</td><td>能力、意思表示、方式、效力</td><td>通常不以意思表示效力規則為中心</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>債權行為 vs. 物權行為</h3>
+        <div class="compare">
+          <table>
+            <tr><th></th><th>債權行為</th><th>物權行為</th></tr>
+            <tr><td>目的</td><td>使一方負擔給付義務</td><td>直接使物權發生、變更、消滅</td></tr>
+            <tr><td>買賣例</td><td>A 與 B 訂買賣契約</td><td>A 交付動產並合意移轉所有權</td></tr>
+            <tr><td>核心</td><td>「答應要移轉」</td><td>「真的把權利移轉」</td></tr>
+          </table>
+        </div>
+        <div class="issue"><b>重要：</b>臺灣民法採債權行為、物權行為區分。實例題要分層審查，不要一句「買賣成立所以所有權移轉」帶過。</div>
+      </div>
+
+      <div class="card">
+        <h3>§71、§72、§73、§74</h3>
+        <div class="article"><strong>§71：</strong>違反強制或禁止規定之法律行為，原則無效；但該規定並不以之為無效者例外。</div>
+        <div class="article"><strong>§72：</strong>違反公共秩序或善良風俗之法律行為無效。</div>
+        <div class="article"><strong>§73：</strong>法律行為不依法定方式者，原則無效；法律另有規定者例外。</div>
+        <div class="article"><strong>§74：</strong>乘他人急迫、輕率或無經驗，使其為顯失公平之財產給付或約定，法院得依聲請撤銷或減輕給付。</div>
+        <div class="exam"><b>排序：</b>碰到奇怪契約 → 先§71 → 再§72 → 有方式要求看§73 → 有暴利／顯失公平情境看§74。</div>
+      </div>
+
+      <div class="card">
+        <h3>要式行為</h3>
+        <p>法律行為原則上採方式自由，但法律特別要求書面、公證、登記等方式時，就要符合。</p>
+        <p>常見學習串聯：<b>§73</b>是總則入口，再到各該契約或物權規定檢查具體方式，例如不動產物權變動與租賃等。</p>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="chapter" id="c6">
+      <div class="section-title"><h2>06｜意思表示</h2><span class="range">§§86–98</span></div>
+
+      <div class="card">
+        <h3>意思表示瑕疵總表</h3>
+        <div class="compare">
+          <table>
+            <tr><th>類型</th><th>條文</th><th>基本效果</th><th>一句話</th></tr>
+            <tr><td>單獨虛偽表示</td><td>§86</td><td>原則仍有效；相對人明知者例外</td><td>我自己心裡知道我不想真的做</td></tr>
+            <tr><td>通謀虛偽表示</td><td>§87</td><td>虛偽表示無效</td><td>雙方一起演戲</td></tr>
+            <tr><td>錯誤</td><td>§§88–91</td><td>符合要件得撤銷</td><td>表意人認知出了錯</td></tr>
+            <tr><td>詐欺</td><td>§92</td><td>得撤銷</td><td>被騙而表示</td></tr>
+            <tr><td>脅迫</td><td>§92</td><td>得撤銷</td><td>因不法威脅而表示</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>§86 單獨虛偽意思表示</h3>
+        <p>表意人自己保留真意，外部卻做出不同表示。法律為保護交易信賴，原則不因「我心裡不是這樣想」就無效；但相對人明知表意人非真意者，不能主張信賴。</p>
+        <div class="exam"><b>例：</b>A 為了面子對 B 說「這台車送你」，其實內心不想送。要看 B 是否知道 A 只是說說。</div>
+      </div>
+
+      <div class="card">
+        <h3>§87 通謀虛偽意思表示</h3>
+        <p>雙方共同知道外觀表示是假的，虛偽意思表示原則無效。</p>
+        <p>若虛偽行為背後其實隱藏另一個真正法律行為，則<span class="k">隱藏行為是否有效，要依該隱藏行為本身要件判斷</span>。</p>
+        <div class="issue"><b>常考：</b>假買賣真贈與。先判假買賣§87無效，再判隱藏贈與是否符合贈與的成立、方式與其他要件。</div>
+      </div>
+
+      <div class="card">
+        <h3>錯誤 §§88–91</h3>
+        <p>錯誤題核心不是「有錯就撤銷」，而是依現行規定檢查：錯誤類型、重要性、表意人可歸責程度及相對人交易安全。</p>
+        <div class="flow"><span>是否有錯誤</span><i>→</i><span>是否屬重要事項</span><i>→</i><span>§88 撤銷要件</span><i>→</i><span>§90 期間</span><i>→</i><span>§91 信賴損害</span></div>
+        <div class="article"><strong>§89：</strong>傳達人或傳達機關傳達不實，可依錯誤規則處理。</div>
+        <div class="exam"><b>實例：</b>價格打錯一個零、標的物認錯、傳訊息被錯誤轉達，都是高機率題型。</div>
+      </div>
+
+      <div class="card">
+        <h3>詐欺與脅迫 §§92–93</h3>
+        <p><b>詐欺：</b>故意使他人陷於錯誤，因錯誤而為意思表示。</p>
+        <p><b>脅迫：</b>以不法威脅造成恐懼，使表意人因恐懼而為意思表示。</p>
+        <h4>第三人詐欺</h4>
+        <p>若詐欺是第三人所為，原則需再看相對人是否明知或可得而知，兼顧表意人保護與交易安全。</p>
+        <div class="issue"><b>易混：</b>詐欺使人「認知錯誤」；脅迫通常是「知道自己在做什麼，但因恐懼不得不做」。</div>
+      </div>
+
+      <div class="card">
+        <h3>意思表示何時生效？</h3>
+        <div class="compare">
+          <table>
+            <tr><th>情境</th><th>條文</th><th>重點</th></tr>
+            <tr><td>對話意思表示</td><td>§94</td><td>相對人了解時發生效力。</td></tr>
+            <tr><td>非對話意思表示</td><td>§95</td><td>通知達到相對人時發生效力。</td></tr>
+            <tr><td>表意人發出後死亡／失能</td><td>§96</td><td>原則不因此妨礙已發出意思表示效力。</td></tr>
+            <tr><td>相對人所在不明等</td><td>§97</td><td>可依法公示送達。</td></tr>
+          </table>
+        </div>
+        <div class="issue"><b>「到達」不是一定要本人親手讀到：</b>通常重點在意思表示是否已進入相對人支配範圍，依通常情形可了解其內容。</div>
+      </div>
+
+      <div class="card">
+        <h3>§98 意思表示解釋</h3>
+        <p>解釋意思表示，應探求當事人真意，不得拘泥於所用辭句。</p>
+        <div class="exam"><b>但是：</b>「探求真意」不代表可以完全無視客觀表示與交易安全。契約解釋會綜合文義、目的、締約過程、交易習慣與誠信原則。</div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="chapter" id="c7">
+      <div class="section-title"><h2>07｜條件與期限</h2><span class="range">§§99–102</span></div>
+      <div class="card">
+        <h3>停止條件 vs. 解除條件</h3>
+        <div class="compare">
+          <table>
+            <tr><th></th><th>停止條件</th><th>解除條件</th></tr>
+            <tr><td>條件成就前</td><td>效力尚未發生</td><td>效力已存在</td></tr>
+            <tr><td>條件成就後</td><td>開始發生效力</td><td>效力消滅</td></tr>
+            <tr><td>口訣</td><td>「等條件到了才開始」</td><td>「先有效，條件到了就結束」</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3>條件成就的誠信控制</h3>
+        <p>當事人若為自己的利益，以不正當行為阻止或促成條件成就，法律會用擬制方式修正結果，避免有人操弄條件。</p>
+        <div class="exam"><b>看到：</b>故意阻止考試通過、故意讓條件失敗、刻意製造條件成就 → 想到條件制度＋誠信。</div>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="chapter" id="c8">
+      <div class="section-title"><h2>08｜代理</h2><span class="range">§§103–110</span></div>
+
+      <div class="card">
+        <h3>代理三角關係</h3>
+        <div class="flow"><span>本人</span><i>授權 →</i><span>代理人</span><i>以本人名義 →</i><span>相對人</span></div>
+        <div class="article"><strong>§103 核心：</strong>代理人在代理權限內，以本人名義所為意思表示，效力直接及於本人。</div>
+        <p>所以代理的效果不是「先歸代理人再轉給本人」，而是<span class="k">直接歸屬本人</span>。</p>
+      </div>
+
+      <div class="card">
+        <h3>代理要件</h3>
+        <ol>
+          <li>代理人為意思表示或受意思表示。</li>
+          <li>有代理權。</li>
+          <li>以本人名義為之（顯名原則）。</li>
+          <li>行為具有可代理性。</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>§105：意思瑕疵看誰？</h3>
+        <p>原則上，代理行為中的意思欠缺、詐欺脅迫、知情與否等，應以<span class="k">代理人</span>為判斷中心。</p>
+        <p>但代理人只是照本人特定指示行事時，部分知情事項會回到本人判斷，避免本人故意藉代理人切斷惡意。</p>
+      </div>
+
+      <div class="card">
+        <h3>§106 自己代理／雙方代理</h3>
+        <p><b>自己代理：</b>代理人一邊代表本人，一邊自己成為相對人。</p>
+        <p><b>雙方代理：</b>同一代理人同時代表交易雙方。</p>
+        <p>原則禁止，以防利益衝突；但本人允許或法律行為只是專履行債務等情形，有例外空間。</p>
+      </div>
+
+      <div class="card">
+        <h3>§107 代理權限制與撤回</h3>
+        <p>代理權的內部限制或撤回，牽涉第三人交易安全。對善意第三人是否可以主張，要依條文處理；第三人有過失時保護會降低。</p>
+      </div>
+
+      <div class="card">
+        <h3>§110 無代理權人的責任</h3>
+        <div class="article"><strong>§110：</strong>無代理權人以他人代理人名義所為法律行為，對善意相對人負損害賠償責任。</div>
+        <div class="issue"><b>別跟無權處分混：</b>無權代理＝「替別人做法律行為但沒有代理權」；無權處分＝「自己名義處分不屬於自己的權利」。兩者問題結構完全不同。</div>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="chapter" id="c9">
+      <div class="section-title"><h2>09｜無效・撤銷・無權處分</h2><span class="range">§§111–118</span></div>
+
+      <div class="card">
+        <h3>四種效力狀態</h3>
+        <div class="compare">
+          <table>
+            <tr><th>狀態</th><th>意思</th><th>典型</th></tr>
+            <tr><td>有效</td><td>正常發生法律效果</td><td>一般合法有效契約</td></tr>
+            <tr><td>無效</td><td>原則自始不生所欲法律效果</td><td>§72、通謀虛偽等</td></tr>
+            <tr><td>得撤銷</td><td>撤銷前有效，撤銷後依法律規定溯及處理</td><td>錯誤、詐欺、脅迫</td></tr>
+            <tr><td>效力未定</td><td>是否生效要等有權者承認等後續事實</td><td>限制行為能力人未經允許契約、無權處分</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>§111 一部無效</h3>
+        <p>法律行為一部分無效時，原則全部無效；但除去無效部分仍可成立者，其餘部分有效。</p>
+        <div class="exam"><b>核心問題：</b>當事人如果知道該部分無效，還會不會做剩下的交易？</div>
+      </div>
+
+      <div class="card">
+        <h3>§112 無效行為的轉換</h3>
+        <p>一個無效的法律行為，如果符合另一法律行為的要件，而且可以認為當事人若知原行為無效仍會希望成立另一行為，可能發生「轉換」效果。</p>
+      </div>
+
+      <div class="card">
+        <h3>撤銷的基本效果</h3>
+        <p>撤銷權行使後，依總則規範處理其溯及效果。實例題不要只寫「可撤銷」，要繼續寫：</p>
+        <div class="flow"><span>有撤銷原因</span><i>→</i><span>撤銷權人</span><i>→</i><span>期間</span><i>→</i><span>向誰表示</span><i>→</i><span>撤銷後返還關係</span></div>
+      </div>
+
+      <div class="card">
+        <h3>§118 無權處分</h3>
+        <div class="article"><strong>§118 核心：</strong>無權利人就權利標的物所為處分，經有權利人承認始生效力；無權利人之後取得該權利時，法律另有使處分發生效力的規定。</div>
+        <div class="issue"><b>最常錯：</b>無權處分不是「契約一定無效」。例如出賣他人之物的買賣契約（債權行為）與所有權移轉（處分行為）要分開判。</div>
+        <details><summary>案例：A 把 B 的手機賣給 C</summary><div>
+          <p>第一層：A 與 C 的「買賣契約」是否成立有效？原則不能只因 A 不是所有權人就說買賣無效。</p>
+          <p>第二層：A 若進一步以自己名義移轉 B 的所有權，才進入無權處分問題。</p>
+          <p>第三層：再看 B 是否承認、A 是否嗣後取得權利，以及是否另有善意取得等物權法制度可適用。</p>
+        </div></details>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="chapter" id="c10">
+      <div class="section-title"><h2>10｜期日與期間</h2><span class="range">§§119–124</span></div>
+      <div class="card">
+        <h3>考點在「怎麼算」</h3>
+        <p>總則對期間起算、末日、以日／週／月／年計算等設有一般規則。實務與考試常和催告、撤銷權、時效、契約履行期限一起出現。</p>
+        <div class="exam"><b>作答習慣：</b>先確認期間是「法定期間」還是「約定期間」，再確認起算點、期間單位、末日與是否有特別規定。</div>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="chapter" id="c11">
+      <div class="section-title"><h2>11｜消滅時效</h2><span class="range">§§125–147</span></div>
+
+      <div class="card">
+        <h3>時效不是「權利自動消失」</h3>
+        <div class="article"><strong>§125：</strong>一般請求權因十五年間不行使而有消滅時效問題；法律有較短期間者從其規定。</div>
+        <p>時效完成後，核心效果是債務人取得<span class="k">拒絕給付的抗辯</span>，不是債權在時間到的瞬間物理性消滅。</p>
+        <div class="issue"><b>超常考：</b>「消滅時效完成」與「權利消滅」不要畫等號。</div>
+      </div>
+
+      <div class="card">
+        <h3>常見期間</h3>
+        <div class="compare">
+          <table>
+            <tr><th>條文</th><th>期間</th><th>概念</th></tr>
+            <tr><td>§125</td><td>15 年</td><td>一般請求權</td></tr>
+            <tr><td>§126</td><td>5 年</td><td>利息、紅利、租金及其他一年或不及一年之定期給付</td></tr>
+            <tr><td>§127</td><td>2 年</td><td>條文列舉的若干職業、商品、服務等短期請求權</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>§128 起算</h3>
+        <p>原則自請求權<span class="k">可行使時</span>起算。若權利還不能行使，通常不應開始跑一般消滅時效。</p>
+        <div class="exam"><b>看到「何時到期／何時能請求」：</b>先定起算點，再算期間。</div>
+      </div>
+
+      <div class="card">
+        <h3>§129 時效中斷</h3>
+        <p>典型中斷事由包含請求、承認、起訴等法定情形。中斷後，依法律規定重新起算。</p>
+        <div class="flow"><span>時效進行</span><i>→</i><span>法定中斷事由</span><i>→</i><span>中斷</span><i>→</i><span>重新起算</span></div>
+        <div class="issue"><b>請求≠永久中斷：</b>僅有催告等「請求」後，還要注意法定期間內是否進一步採取法律行動，否則可能視為不中斷。</div>
+      </div>
+
+      <div class="card">
+        <h3>時效不完成 vs. 時效中斷</h3>
+        <div class="compare">
+          <table>
+            <tr><th></th><th>中斷</th><th>不完成</th></tr>
+            <tr><td>概念</td><td>已進行的時效因法定事由被切斷，之後重算</td><td>時效接近完成時，因特殊障礙暫不讓它完成</td></tr>
+            <tr><td>效果想像</td><td>計時器歸零再跑</td><td>最後一段先暫停</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>§144 時效完成後</h3>
+        <p>消滅時效完成後，債務人得拒絕給付。若債務人明知或不知時效完成而仍自願履行，原則上不能以「其實已經過時效」為由要求返還。</p>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="chapter" id="c12">
+      <div class="section-title"><h2>12｜權利行使</h2><span class="range">§§148–152</span></div>
+
+      <div class="card">
+        <h3>§148：誠信原則與權利濫用禁止</h3>
+        <div class="article"><strong>第一層：</strong>權利之行使，不得違反公共利益，或以損害他人為主要目的。</div>
+        <div class="article"><strong>第二層：</strong>行使權利、履行義務，應依誠實及信用方法。</div>
+        <p>§148 是民法非常重要的一般原則，但不是看到結果不公平就直接祭出。原則上應先適用具體規範，再於必要時以誠信原則補充、限制或調整。</p>
+        <div class="issue"><b>申論禁忌：</b>不要只寫「依誠信原則所以甲敗訴」。要具體說明信賴如何形成、權利如何行使、為何前後矛盾或不當，以及與具體規範的關係。</div>
+      </div>
+
+      <div class="card">
+        <h3>正當防衛、緊急避難、自助行為</h3>
+        <p>總則末端設有在特殊緊急情境下自行保護權利的制度。考題重點通常是：</p>
+        <ol>
+          <li>是否存在急迫危險或不法侵害。</li>
+          <li>手段是否必要。</li>
+          <li>是否逾越合理範圍。</li>
+          <li>若逾越，是否應負損害賠償責任。</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="chapter" id="c13">
+      <div class="section-title"><h2>13｜申論解題模板</h2><span class="range">實例題直接套用</span></div>
+
+      <div class="card">
+        <h3>民總萬用五步驟</h3>
+        <ol>
+          <li><b>定法律關係：</b>誰對誰主張什麼權利？</li>
+          <li><b>找請求權基礎／效力規範：</b>契約、撤銷、代理、無權處分、返還等。</li>
+          <li><b>拆要件：</b>逐項涵攝題目事實。</li>
+          <li><b>處理抗辯：</b>無效、撤銷、時效、善意第三人、誠信等。</li>
+          <li><b>下結論：</b>有效／無效／得撤銷／效力未定／得拒絕給付。</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>意思表示題模板</h3>
+        <div class="exam">
+          <b>① 定性：</b>甲之表示是否屬單獨虛偽、通謀虛偽、錯誤、詐欺或脅迫？<br>
+          <b>② 要件：</b>依對應條文逐一檢查主觀與客觀要件。<br>
+          <b>③ 第三人：</b>若涉及第三人，處理善意保護。<br>
+          <b>④ 期間：</b>撤銷權是否仍可行使。<br>
+          <b>⑤ 效果：</b>撤銷／無效後的法律效果與返還。
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>限制行為能力人題模板</h3>
+        <div class="exam">
+          「甲於行為時為滿七歲以上未滿十八歲之未成年人，屬限制行為能力人。依民法第77條，其為意思表示原則上應得法定代理人允許。若本件非純獲法律上利益，亦非依其年齡及身分、日常生活所必需，且未得允許，則應再依行為性質區分：如屬單獨行為，依第78條原則無效；如屬契約，依第79條原則效力未定，須視法定代理人是否承認。」
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>無權處分題模板</h3>
+        <div class="exam">
+          「應區分原因行為與處分行為。A雖非標的物權利人，其與C間之買賣契約並不當然因此無效；至A就該標的物所為之處分，因欠缺處分權，應依民法第118條判斷，原則須經有權利人承認始生效力。其後並應再檢查是否有嗣後取得權利、善意取得等規定之適用。」
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>消滅時效題模板</h3>
+        <div class="exam">
+          「先判斷系爭請求權適用之時效期間，再依民法第128條判斷起算時點，並檢查期間內是否有第129條等中斷事由或時效不完成之情形。如時效已完成，債務人得依第144條主張拒絕給付；惟時效完成並非請求權本身當然消滅。」
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>最後 30 秒檢查表</h3>
+        <div class="compare">
+          <table>
+            <tr><th>檢查</th><th>你有沒有寫？</th></tr>
+            <tr><td>主體</td><td>年齡？監護／輔助？法人？</td></tr>
+            <tr><td>意思表示</td><td>真意？錯誤？詐欺？脅迫？何時到達？</td></tr>
+            <tr><td>代理</td><td>本人名義？代理權？自己代理？無權代理？</td></tr>
+            <tr><td>效力</td><td>無效、撤銷、效力未定有沒有分清楚？</td></tr>
+            <tr><td>處分</td><td>債權行為、物權行為有沒有分層？</td></tr>
+            <tr><td>時間</td><td>撤銷期間、消滅時效、起算與中斷？</td></tr>
+            <tr><td>一般原則</td><td>最後才考慮§148，不要拿誠信原則取代具體條文。</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="print-only">民法總則｜總重點整理</div>
+      本頁為學習整理，不取代正式法規文字。法規依據：中華民國民法第一編總則；法務部資料顯示民法最近修正日期為民國115年8月17日（該次修正涉及第1223條）。<br>
+      建議考前以法務部主管法規查詢系統／全國法規資料庫核對最新條文。<br>
+      <a href="https://mojlaw.moj.gov.tw/LawContent.aspx?LSID=FL001351" target="_blank" rel="noopener">開啟法務部民法全文</a>
+    </footer>
+  </main>
+</div>
+
+<script>
+const chapters=[...document.querySelectorAll('.chapter')];
+const buttons=[...document.querySelectorAll('.toc button')];
+const sidebar=document.getElementById('sidebar');
+const menuBtn=document.getElementById('menuBtn');
+const searchInput=document.getElementById('searchInput');
+
+function showChapter(id){
+  chapters.forEach(c=>c.classList.toggle('active',c.id===id));
+  buttons.forEach(b=>b.classList.toggle('active',b.dataset.target===id));
+  localStorage.setItem('civil-general-last',id);
+  window.scrollTo({top:0,behavior:'smooth'});
+  sidebar.classList.remove('open');
+}
+buttons.forEach(b=>b.addEventListener('click',()=>showChapter(b.dataset.target)));
+menuBtn.addEventListener('click',()=>sidebar.classList.toggle('open'));
+
+const saved=localStorage.getItem('civil-general-last');
+if(saved && document.getElementById(saved)) showChapter(saved);
+
+window.addEventListener('scroll',()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  document.getElementById('progress').style.width=(max>0?scrollY/max*100:0)+'%';
+});
+
+function clearMarks(){
+  document.querySelectorAll('mark.search-hit').forEach(m=>{
+    m.replaceWith(document.createTextNode(m.textContent));
+  });
+}
+searchInput.addEventListener('input',()=>{
+  clearMarks();
+  const q=searchInput.value.trim();
+  if(!q) return;
+  const candidates=chapters.filter(c=>c.innerText.toLowerCase().includes(q.toLowerCase()));
+  if(candidates.length){
+    showChapter(candidates[0].id);
+    const walker=document.createTreeWalker(candidates[0],NodeFilter.SHOW_TEXT);
+    const nodes=[];
+    while(walker.nextNode()) nodes.push(walker.currentNode);
+    let first=null;
+    nodes.forEach(node=>{
+      if(['SCRIPT','STYLE'].includes(node.parentElement?.tagName)) return;
+      const txt=node.nodeValue, idx=txt.toLowerCase().indexOf(q.toLowerCase());
+      if(idx>=0){
+        const frag=document.createDocumentFragment();
+        frag.append(txt.slice(0,idx));
+        const mark=document.createElement('mark'); mark.className='search-hit'; mark.textContent=txt.slice(idx,idx+q.length);
+        frag.append(mark); frag.append(txt.slice(idx+q.length));
+        node.replaceWith(frag);
+        if(!first) first=mark;
+      }
+    });
+    first?.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+});
+</script>
+<a style="position:fixed;right:14px;bottom:68px;z-index:200;background:#142f32;color:white;border-radius:24px;padding:9px 15px;text-decoration:none;font:14px system-ui" href="au-law.html?group=guide">AU Law · 重點整理</a></body>
+</html>
