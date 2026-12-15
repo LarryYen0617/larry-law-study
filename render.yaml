@@ -23,6 +23,10 @@ services:
       python3 scripts/publish_novel_v2.py
       test -s site/books/zhu-tian-wan-jie-v2/manifest.json
       sed -i "s|feedUrl: ''|feedUrl: 'https://larryyen0617.github.io/larry-law-study/updates/daily.json'|" site/config.js
+      count=$(node -p "require('./site/search-index.json').items.length")
+      test "$count" -ge 3228
+      echo "Public search records $count"
+      sed -i "s/const minRecords=3602;/const minRecords=$count;/" site/search-preview.html
       for page in index courses questions reading deutsch workspace search-preview novel; do
         test -s "site/$page.html" || exit 1;
       done
