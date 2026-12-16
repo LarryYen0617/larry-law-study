@@ -27,25 +27,25 @@ const events=[
  ['2027-06-10','2027-06-12','第二學期期末考']
 ];
 // Only major releases and manually selected milestones belong on this board.
-const releases=[['2026-12-16','版本更新','新版首頁與分類選單','directory']];
+const releases=[['2026-12-16','版本更新','校園首頁與全站分類導覽','directory']];
 const milestones=new Set(['第一學期期末考','第二學期開學、開始上課','第二學期期中考','第二學期期末考']);
 const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const pad=n=>String(n).padStart(2,'0'),short=d=>d.slice(5).replace('-','/'), range=(a,b)=>short(a)+(b?'–'+short(b):'');
 let [year,month]=today.split('-').map(Number),selected=today;
 const menu=$('directory');
 if(['#directory','#study','#exam','#services','#read'].includes(location.hash))menu.showModal();
-$('stamp').textContent=today;
+$('stamp').textContent=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(new Date());
 function front(data){
  const rows=(data?.news||[]).filter(n=>n.title&&/^https:\/\//i.test(n.url)).sort((a,b)=>String(b.publishedAt).localeCompare(String(a.publishedAt))).slice(0,4);
  const story=data?.editorial?.article;
  if(data?.plan?.topicTitle){let slot=$('rotation');if(!slot){slot=el('a','');slot.id='rotation';slot.href='workspace.html#/daily';$('feature').parentElement.append(slot)}slot.textContent='輪讀 · '+data.plan.topicTitle}
  if(story?.title)$('feature').textContent=story.date+' · '+story.title;
- if(!rows.length){if(data?.plan?.topicTitle){$('headline').replaceChildren(el('small','本期輪讀 · '+data.editionDate),el('h1',data.plan.topicTitle));$('briefs').textContent=data.plan.courseName;return}$('headline').replaceChildren(el('h1','每日頭條'),el('p','暫無新聞'));$('briefs').textContent='';return}
+ if(!rows.length){if(data?.plan?.topicTitle){$('headline').replaceChildren(el('small','本期輪讀 · '+data.editionDate),el('h3',data.plan.topicTitle));$('briefs').textContent=data.plan.courseName;return}$('headline').replaceChildren(el('h3','每日頭條'),el('p','暫無新聞'));$('briefs').textContent='';return}
  $('briefs').replaceChildren();
  rows.forEach((n,i)=>{
  const a=el('a','');a.href=n.url;a.target='_blank';a.rel='noopener';
  const date=new Date(n.publishedAt).toLocaleDateString('zh-TW',{timeZone:'Asia/Taipei'});
- a.append(el('small',n.source+' · '+date),el(i?'span':'h1',n.title));
+ a.append(el('small',n.source+' · '+date),el(i?'span':'h3',n.title));
  if(i)$('briefs').append(a);else $('headline').replaceChildren(a,el('p',String(n.excerpt||'').slice(0,115)+(n.excerpt?.length>115?'…':'')))
  })
 }
@@ -90,7 +90,7 @@ function notices(){
  item.className='notice';item.dataset.type=type;time.dateTime=date;time.title=date;
  item.append(time,el('small',type),el('b',title),el('i','›'));
  item.onclick=()=>{if(target==='directory'){menu.showModal();return}
- jump(date);$('calendar').tabIndex=-1;$('calendar').focus({preventScroll:true});$('calendar').scrollIntoView({block:'nearest'})};
+ jump(date);$('calendar').tabIndex=-1;$('calendar').focus({preventScroll:true});if(matchMedia('(max-width:760px)').matches)$('calendar').scrollIntoView({block:'nearest'})};
  $('news').append(item)
  }
 }

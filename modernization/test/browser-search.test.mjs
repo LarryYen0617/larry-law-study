@@ -48,6 +48,8 @@ try{
         await view.locator('#browse').click();
         assert.ok(await view.locator('#directory').isVisible());
         assert.equal(await view.locator('#directory a').count(),20);
+        assert.ok(await view.locator('#directory a').evaluateAll((anchors,root)=>anchors.every(a=>a.href.startsWith(root)),base));
+        assert.ok(await view.evaluate(()=>document.querySelector('#announcements').getBoundingClientRect().top<document.querySelector('.paper').getBoundingClientRect().top));
         assert.equal(view.url(),base+'index.html');
         await view.keyboard.press('Escape');
         await view.locator('header nav a[href="#calendar"]').click();

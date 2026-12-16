@@ -171,6 +171,18 @@
  if(typeof document==='undefined'||!document.body||window.self!==window.top||document.getElementById('auShell'))return;
  const home=!!document.getElementById('browse'),prefix=location.pathname.includes('/class-notes/')?'../':'';
  const root=document.createElement('div');root.id='auShell';
+ const siteBase=new URL(prefix+'./',location.href);
+ const normalizeLink=a=>{
+  const url=new URL(a.href,location.href);
+  const base=url.hostname==='larryyen0617.github.io'?'/larry-law-study/':url.hostname==='larry-law-study.onrender.com'?'/':null;
+  if(!base||!url.pathname.startsWith(base))return;
+  const path=url.pathname.slice(base.length).replace(/^\/+/, '')||'index.html';
+  const local=new URL('./'+path+url.search+url.hash,siteBase);
+  if(local.origin===siteBase.origin&&local.pathname.startsWith(siteBase.pathname)&&local.href!==url.href)a.href=local.href;
+ };
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(a&&!a.hasAttribute('download'))normalizeLink(a)},true);
+ document.addEventListener('auxclick',e=>{const a=e.target.closest('a[href]');if(a)normalizeLink(a)},true);
+ 
  const style=document.createElement('style');
  style.textContent=`
  @media(prefers-reduced-motion:no-preference){#page:not([hidden]),#pool:not([hidden]),#auShell dialog[open]{animation:auAppear .14s ease-out}@keyframes auAppear{from{opacity:.65}to{opacity:1}}}
@@ -191,10 +203,20 @@
  body.auWorkspace>aside{display:none!important}body.auWorkspace{display:block!important;padding:0!important;margin:0!important}body.auWorkspace>.shell{margin:0!important;width:100%!important}
  @media(max-width:640px){#auShell .auMenu{grid-template-columns:1fr 1fr;gap:15px}#auShell .auBar{gap:12px;font-size:14px}#auShell .auBar .wide{display:none}}
  `;
+ style.textContent+=`
+ #auShell .auBar{border-bottom:3px solid #c3a161;min-height:65px;box-sizing:border-box}
+ #auShell .auMenu a{padding:10px 8px;border-bottom:1px solid #e5ebe6;font-size:16px}
+ #auShell .auMenu a:hover,#auShell .auMenu a[aria-current]{background:#eaf2ed;color:#073e39;text-decoration:none}
+ #auShell .auTitle b{font:700 24px Georgia,"Noto Serif TC",serif}
+ #auShell .auMenu strong{font-size:17px;padding-left:8px}
+ #auShell .auBar [aria-current]{box-shadow:inset 0 -2px #e9cf95;color:#fff4d9}
+ @media(max-width:640px){#auShell .auBar{gap:10px;padding:10px 12px;font-size:14px}#auShell .auMenu a{padding:9px 2px;font-size:15px}#auShell dialog{padding:16px}}
+ `;
  document.head.append(style);
- if(!home)root.innerHTML='<div class="auBar" role="navigation" aria-label="主要導覽"><a href="'+prefix+'index.html">AU Law</a><button id="browse" type="button" aria-haspopup="dialog">分類導覽 ▾</button><a href="'+prefix+'class-notes/au-law.html">重點筆記</a><a class="wide" href="'+prefix+'questions.html?view=choice">模擬試題</a><a href="'+prefix+'search-preview.html">搜尋</a></div>';
+ if(!home)root.innerHTML='<div class="auBar" role="navigation" aria-label="主要導覽"><a href="'+prefix+'index.html">AU Law</a><button id="browse" type="button" aria-haspopup="dialog">分類導覽 ▾</button><a class="wide" href="'+prefix+'courses.html">課程</a><a href="'+prefix+'class-notes/au-law.html">筆記</a><a href="'+prefix+'questions.html?view=choice">考試</a><a class="wide" href="'+prefix+'reading.html">閱讀</a><a href="'+prefix+'search-preview.html">搜尋</a></div>';
  root.insertAdjacentHTML('beforeend','<dialog id="directory" aria-labelledby="dirTitle"><div class="auTitle"><b id="dirTitle">分類導覽</b><button id="closeMenu" type="button">關閉 ×</button></div><div class="auMenu"></div></dialog>');
  document.body.prepend(root);
+ for(const a of root.querySelectorAll('.auBar a'))if(new URL(a.href).pathname===location.pathname)a.setAttribute('aria-current','page');
  const menu=root.querySelector('dialog'),open=document.getElementById('browse');
  for(const [title,items] of window.LEX_NAVIGATION.groups){
  const section=document.createElement('div'),heading=document.createElement('strong');heading.textContent=title;section.append(heading);
@@ -204,5 +226,5 @@
  root.querySelector('.auMenu').append(section)}
  open.onclick=()=>menu.showModal();root.querySelector('#closeMenu').onclick=()=>menu.close();
  menu.addEventListener('click',e=>{if(e.target.closest('a'))menu.close();else if(e.target===menu){const r=menu.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)menu.close()}});
- if(document.getElementById('mainNav'))document.body.classList.add('auWorkspace');
+ if(location.pathname.endsWith('/workspace.html')||document.getElementById('mainNav'))document.body.classList.add('auWorkspace');
 })();
