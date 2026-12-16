@@ -4,6 +4,7 @@ const $=s=>document.querySelector(s),make=(tag,text)=>{const el=document.createE
 const {entries,subjects,resources}=window.AU_NOTES, groups={all:'全部',recent:'課堂補充',guide:'講義',chapter:'九科章節',analysis:'題目解析'}, input=$('input'),select=$('select'),list=$('#list'),more=$('#more'),params=new URLSearchParams(location.search);
 const names=Object.fromEntries(Object.entries(subjects).map(([k,v])=>[v,k]));names['債編總論']='debt';
 for(const [k,v] of Object.entries(subjects))select.add(new Option(v,k));
+entries.unshift({id:'life-review',subject:'crime',title:'生命法益｜殺人故意與死亡後行為',law:'271,277,247',points:['先畫時間軸，標出行為、死亡與後續處置。爭點是行為當時對死亡結果的認識與意欲。','分別列出支持與反對殺人故意的事實。若僅能證明傷害故意，另檢查死亡結果的因果關係、客觀歸責及預見可能性。','死亡結果不能單獨證明殺人故意。另就死亡後的行為檢查第 247 條，避免把事後反應直接當成先前犯意。']});
 const all=entries.map(n=>({...n,group:n.href?'guide':'recent'}));
 resources.forEach((r,i)=>all.push({...r,id:'resource-'+i,group:'guide',subject:['','admin','admin','admin','admin','crime','crime','family','','legalenglish','property',''][i],points:[]}));
 for(const s of window.LEX_PERSONAL_NOTES.subjects)for(const c of s.chapters)all.push({group:'chapter',id:c.id,title:c.title,subject:s.id,points:[c.focus,c.trap].filter(Boolean),keywords:c.text||'',href:'../essentials.html?subject='+s.id+'#'+c.id});
@@ -18,8 +19,12 @@ const codes={criminalgeneral:'C0000001',crime:'C0000001',admin:'A0030055',tax:'G
 function card(n,open){
  const a=make('article'),d=make('details'),s=make('summary'),box=make('div');a.id=n.id;d.open=open;box.className='text';
  s.append(make('small',[(subjects[n.subject]||'綜合'),groups[n.group],n.archive?'歷次整理':''].filter(Boolean).join('　／　')),make('span',n.title));
- for(const [i,t] of n.points.entries()){if(n.group==='guide')break;const p=make('p');const label=n.group==='recent'?(n.id.startsWith('real-')?['規範','辨析']:['爭點與規範','案例涵攝','作答提醒'])[i]:n.group==='chapter'?['章節重點','易錯處'][i]:'';if(label)p.append(make('b',label));p.append(String(t));box.append(p)}
- if(n.trap)box.append(make('p','易錯處　'+n.trap));
+ if(n.group!=='guide'&&n.points.length){
+ const toggle=make('button','遮住筆記');toggle.type='button';toggle.onclick=()=>{toggle.textContent=box.classList.toggle('quiz')?'顯示筆記':'遮住筆記'};box.append(toggle);
+ const points=n.points.filter(Boolean),last=points.length>2&&!n.trap?points.pop():n.trap;
+ points.forEach((t,i)=>{const row=make('p');row.className='cue';row.append(make('b',i===0?'核心爭點是什麼？':n.group==='chapter'?'哪裡容易混淆？':i===1?'如何辨析與適用？':'還有哪些要件？'),make('span',t));box.append(row)});
+ const recap=make('p');recap.className='recap';recap.append(make('b','摘要與自測'),make('span',last||String(points[0]).split('。')[0]+'。'));box.append(recap)
+ }
  if(n.href){const link=make('a','開啟完整教材 →');link.href=n.href;box.append(link)}
  if(n.law)for(const num of n.law.split(',')){const l=make('a',(n.subject==='constitution'?'憲法':n.subject==='tax'?'稅捐稽徵法':n.subject==='admin'?'行政程序法':codes[n.subject]?'刑法':'民法')+' §'+num);l.href='https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode='+(codes[n.subject]||'B0000001')+'&flno='+num;box.append(l)}
  d.append(s,box);a.append(d);return a;

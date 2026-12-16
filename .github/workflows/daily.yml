@@ -68,6 +68,11 @@ jobs:
       - name: 取得 Pages 設定
         id: pages
         uses: actions/configure-pages@v5
+      - name: 同步亞洲大學校曆
+        continue-on-error: true
+        run: |
+          python -m pip install pypdf
+          python scripts/calendar_au.py
       - name: 從官方來源更新公開資料
         run: python scripts/update_daily.py --previous-url '${{ steps.pages.outputs.base_url }}/updates/daily.json'
       - name: 發布已提交的原創導讀與歷史文章（無需 API 金鑰）

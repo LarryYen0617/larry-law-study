@@ -28,11 +28,12 @@ const events=[
  ['2027-06-10','2027-06-12','第二學期期末考']
 ];
 const posts=[
- ['2026-12-16','站務','首頁改版與兩站使用說明','portal-rules.html'],
+ ['2026-12-16','教材','生命法益｜殺人故意與死亡後行為','class-notes/au-law.html#life-review'],
+ ['2026-12-16','站務','網站使用規範','portal-rules.html'],
  ['2026-12-15','教材','刑法分則｜遺棄罪與照護義務的判斷','class-notes/au-law.html#dec-1'],
  ['2026-12-15','教材','刑法總則｜三階層與第 20 至 24 條校正','class-notes/au-law.html#general-0'],
  ['2026-12-15','教材','民法與法學英文｜要約、要約引誘與契約成立','class-notes/au-law.html#dec-10'],
- ['2026-12-15','站務','更換裝置或站點前，請先備份學習紀錄','settings.html']
+ ['2026-12-15','站務','學習紀錄備份','settings.html']
 ];
 const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const pad=n=>String(n).padStart(2,'0'),short=d=>d.slice(5).replace('-','/'), range=(a,b)=>short(a)+(b?'–'+short(b):'');
@@ -64,8 +65,9 @@ function calendar(){
 function jump(d){[year,month]=d.split('-').map(Number);selected=d;calendar()}
 function shift(n){let x=new Date(year,month-1+n,1);year=x.getFullYear();month=x.getMonth()+1;selected='';calendar()}
 $('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);$('today').onclick=()=>jump(today);calendar();
-const school=events.filter(([a,b])=>(b||a)>=today).map(([a,b,t])=>[a,'校務',t+(b?'（'+range(a,b)+'）':''),'#calendar']);
+const schoolRows=()=>events.filter(([a,b])=>(b||a)>=today).map(([a,b,t])=>[a,'校務',t+(b?'（'+range(a,b)+'）':''),'#calendar']);
 function show(type){
+ const school=schoolRows();
  for(const b of $('filters').children)b.setAttribute('aria-pressed',String(b.textContent===type));
  const rows=type==='全部'?[...school.slice(0,3),...posts.slice(0,3)]:type==='校務'?school.slice(0,8):posts.filter(p=>p[1]===type);
  $('news').replaceChildren();
@@ -78,5 +80,16 @@ function show(type){
  }
 }
 for(const name of ['全部','校務','教材','站務']){const b=el('button',name);b.onclick=()=>show(name);$('filters').append(b)}show('全部');
+if(['larryyen0617.github.io','larry-law-study.onrender.com'].includes(location.hostname))
+fetch('https://larryyen0617.github.io/larry-law-study/au-calendar.json',{cache:'no-store',credentials:'omit'}).then(r=>r.json()).then(data=>{
+ for(const row of events){const pair=data[row[2]];if(Array.isArray(pair)&&pair.length===2&&pair.every((v,i)=>i&&v===''||typeof v==='string'&&v.slice(0,7)===row[0].slice(0,7)&&v.length===10&&Number.isFinite(Date.parse(v))))[row[0],row[1]]=pair}
+ events.sort((a,b)=>a[0].localeCompare(b[0]));calendar();show($('filters').querySelector('[aria-pressed=true]').textContent)
+}).catch(()=>{});
+let promptEvent;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e});
+const install=$('install');
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)install.style.display='none';
+window.addEventListener('appinstalled',()=>install.style.display='none');
+install.onclick=async e=>{e.preventDefault();if(promptEvent){const ev=promptEvent;promptEvent=null;try{await ev.prompt();return}catch{}}$('installHelp').showModal()};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('app-platform-sw.js').catch(()=>{});
 })();
