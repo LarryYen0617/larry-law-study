@@ -173,7 +173,7 @@
  const root=document.createElement('div');root.id='auShell';
  const style=document.createElement('style');
  style.textContent=`
- @view-transition{navigation:auto}
+ @media(prefers-reduced-motion:no-preference){#page:not([hidden]),#pool:not([hidden]),#auShell dialog[open]{animation:auAppear .14s ease-out}@keyframes auAppear{from{opacity:.65}to{opacity:1}}}
  @media(prefers-reduced-motion:reduce){::view-transition-group(root){animation:none}}
  #auShell{font:16px/1.55 system-ui;color:#103c37;box-sizing:border-box}
  #auShell .auBar{background:#073e39;color:white;display:flex;align-items:center;gap:18px;padding:14px max(14px,calc((100vw - 1120px)/2));flex-wrap:wrap}

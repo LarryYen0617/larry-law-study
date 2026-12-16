@@ -1,4 +1,4 @@
-@view-transition{navigation:auto}
+
 ::view-transition-group(root){animation-duration:.18s}
 header nav button{font-weight:700;background:#20564f;color:white;padding:0}
 #directory{width:min(820px,94vw);max-height:82dvh;border:0;border-top:5px solid #b48a49;color:#073e39;padding:24px;border-radius:10px;overscroll-behavior:contain}
