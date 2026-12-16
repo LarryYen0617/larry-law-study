@@ -20,7 +20,7 @@
  const rootPrefix=location.pathname.includes('/class-notes/')?'../':'';
  const aside=main?main.closest('aside'):document.createElement('aside');aside.classList.add('site-sidebar');
  const nav=main||document.createElement('nav');nav.id=main?'mainNav':'siteNavigation';nav.setAttribute('aria-label','完整功能分類');
- if(!main){aside.innerHTML=`<a class="sidebar-brand" href="${rootPrefix}index.html?v=${window.LEX_NAVIGATION.version}#/dashboard"><b>AU Law</b><span>法律學習工作室</span></a>`;aside.append(nav);document.body.prepend(aside);}
+ if(!main){aside.innerHTML=`<a class="sidebar-brand" href="${rootPrefix}index.html"><b>AU Law</b><span>法律學習工作室</span></a>`;aside.append(nav);document.body.prepend(aside);}
  else aside.querySelector('.sidebar-foot')?.remove();
  document.body.classList.add('has-site-sidebar');if(main)document.body.classList.add('has-main-app');
  const toggle=document.createElement('button');toggle.className='sidebar-toggle';toggle.textContent='☰ 功能分類';toggle.type='button';toggle.setAttribute('aria-controls',nav.id);toggle.setAttribute('aria-expanded','false');aside.insertBefore(toggle,nav);
@@ -28,7 +28,7 @@
  const content=document.querySelector('main');if(content&&!content.id)content.id='mainReadingContent';if(content){content.tabIndex=-1;skip.href='#'+content.id;skip.addEventListener('click',e=>{e.preventDefault();content.focus({preventScroll:true});content.scrollIntoView({block:'start'});});}
  function context(){
   let subject=typeof course!=='undefined'?course.id:'crime',active='home';
-  if(main){const p=typeof page==='undefined'?'dashboard':page;active=({dashboard:'home',quiz:'quiz',allwrong:'wrong',wrong:'wrong'})[p]||p;}
+  if(main){const p=typeof page==='undefined'?'dashboard':page;active=({dashboard:'progress',quiz:'quiz',allwrong:'wrong',wrong:'wrong'})[p]||p;}
   else if(file==='essentials.html'){subject=typeof knowledgeSubject==='undefined'?'crime':knowledgeSubject;active=typeof knowledgeMode!=='undefined'&&knowledgeMode==='teacher'?'teacher':typeof knowledgeMode!=='undefined'&&knowledgeMode==='inventory'?'coverage':'notes';}
   else if(file==='library.html')active=typeof mode!=='undefined'?({questions:'archive',teacher:'originals',sources:'sources',notes:'archivenotes'})[mode]:'archive';
   else if(location.pathname.includes('/class-notes/')||file==='courses.html')active='courses';else if(file==='legal-english.html')active='english';else if(file==='photonics.html')active='science';

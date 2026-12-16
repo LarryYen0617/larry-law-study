@@ -68,7 +68,7 @@ function recordChapter(n) {
   write(progressKey,{...read(progressKey,{}),[bookId]:{chapter:n-1,updatedAt:new Date().toISOString()}});
 }
 function shell(content) {
-  return '<main class="shell"><header class="site-head"><a class="brand" href="#shelf">書架</a><button data-panel="search" class="search-icon" aria-label="搜尋">⌕</button></header>'+content+'</main>';
+  return '<main class="shell"><header class="site-head"><a class="brand" href="index.html">AU Law</a><a href="reading.html">閱讀書房</a><a href="#shelf">書架</a><button data-panel="search" class="search-icon" aria-label="搜尋">⌕</button></header>'+content+'</main>';
 }
 function toc(current) {
   return '<ul class="results">'+chapters.map(chapter=>'<li><a '+(chapter.number===current?'aria-current="page" ':'')+'href="'+chapterLink(chapter.number)+'">'+esc(chapter.title)+'</a></li>').join('')+'</ul>';

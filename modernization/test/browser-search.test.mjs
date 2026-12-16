@@ -13,7 +13,7 @@ const types={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8"
 const server=createServer(async(req,res)=>{
   try{
     const url=new URL(req.url,"http://127.0.0.1");
-    const path=resolve(site,"."+url.pathname);
+    const path=resolve(site,"."+url.pathname.replace(/^\/larry-law-study\//,"/"));
     if(!path.startsWith(site+"/")){res.writeHead(403);res.end();return}
     const data=await readFile(path);
     res.writeHead(200,{"content-type":types[extname(path)]||"application/octet-stream"});
@@ -32,6 +32,40 @@ let browser;
 try{
   assert.ok(executablePath,"Chromium/Chrome executable not found on CI runner");
   browser=await chromium.launch({executablePath,headless:true,args:["--no-sandbox"]});
+  if(!process.argv.includes('--novel')){
+    const portal=await browser.newContext({timezoneId:'Asia/Taipei',serviceWorkers:'block'});
+    const view=await portal.newPage(), errors=[];
+    view.on('pageerror',e=>errors.push(e.message));
+    await view.clock.setFixedTime(new Date('2026-12-16T02:00:00Z'));
+    view.setDefaultTimeout(6000);
+    for(const root of ['/','/larry-law-study/']){
+      const base='http://127.0.0.1:'+port+root;
+      for(const width of [320,390,820,1440]){
+        await view.setViewportSize({width,height:920});
+        await view.goto(base+'index.html');
+        assert.equal(await view.locator('#news a').count(),6);
+        assert.ok(await view.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+        await view.locator('header nav a[href="#calendar"]').click();
+        await view.reload();
+        assert.equal(view.url(),base+'index.html#calendar');
+        await view.locator('[data-date="2026-12-18"]').click();
+        assert.match(await view.locator('#agenda').innerText(),/預選[\s\S]*期末考/);
+        await view.locator('#next').click();
+        await view.locator('[data-date="2027-01-01"]').click();
+        assert.match(await view.locator('#agenda').innerText(),/彈性學習/);
+        await view.locator('#today').click();
+        await view.locator('#filters button').filter({hasText:'教材'}).click();
+        assert.equal(await view.locator('#news a').count(),3);
+        assert.ok(await view.locator('a[href]').evaluateAll((links,start)=>links.every(a=>a.target==='_blank'||a.href.startsWith(start)),base));
+        await view.locator('input[name=q]').fill('民法');
+        await view.locator('form[role=search] button').click();
+        assert.ok(view.url().startsWith(base+'search-preview.html?q='));
+      }
+    }
+    assert.deepEqual(errors,[]);
+    await portal.close();
+    console.log('PASS: AU Law portal calendar, section anchors, filters and search across both site roots and four viewport sizes');
+  }
   if(process.argv.includes('--novel')){
     const readerContext=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
     const reader=await readerContext.newPage();

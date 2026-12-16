@@ -9,16 +9,15 @@
   document.querySelectorAll('main>footer').forEach(f=>f.innerHTML=`<span>AU Law · 閱讀、理解、練習。</span><a href="${rootPrefix}coverage.html?v=${version}">資料來源</a><a href="${rootPrefix}settings.html?v=${version}">資料與備份</a>`);
   const mainApp=document.getElementById('mainNav');
   if(!mainApp){try{const pref=JSON.parse(localStorage.getItem('larry-law-midterm-v1')||'{}');document.body.classList.toggle('dark',pref.dark===true);}catch{}}
-  document.body.classList.toggle('is-dashboard',Boolean(mainApp&&typeof page!=='undefined'&&page==='dashboard'&&!query));
   if(mainApp&&typeof page!=='undefined'&&page==='dashboard'&&!query){
-   document.getElementById('title').textContent='把考題讀懂，把知識串起來。';document.getElementById('intro').textContent='按科目讀筆記，按期別準備考試，再用練習把觀念變成自己的能力。';
-   const eyebrow=document.querySelector('.hero .eyebrow');if(eyebrow)eyebrow.textContent='AU Law / STUDY & EXAMS';
-   document.getElementById('content').innerHTML=`<section class="new-home" aria-labelledby="new-home-title"><div class="new-home-mark" aria-hidden="true">L</div><p class="new-home-kicker">AU Law</p><h1 id="new-home-title">AU Law</h1><p class="new-home-subtitle">法律 · 思辨 · 研究</p><div class="new-home-rule" aria-hidden="true"></div><p class="new-home-caption">以知識為基礎，以思辨為方法。</p><a class="new-home-enter" href="courses.html" aria-label="進入學習平台，查看課程與功能">進入網站 <span aria-hidden="true">→</span></a></section>`
+   document.getElementById('crumb').textContent='我的學習';
+   document.getElementById('title').textContent='學習總覽';
+   document.getElementById('intro').textContent='查看進度或接續練習。公告與行事曆請由「首頁」進入。';
   }
  }
  const main=document.querySelector('main');if(main){const tools=document.createElement('div');tools.className='page-reading-tools';const focus=document.createElement('button');focus.className='focus-toggle';focus.type='button';focus.textContent='專注模式';focus.setAttribute('aria-pressed','false');focus.onclick=()=>{const active=document.body.classList.toggle('focus-reading');focus.textContent=active?'離開專注模式':'專注模式';focus.setAttribute('aria-pressed',String(active));};tools.append(focus);main.prepend(tools);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('focus-reading'))focus.click();});}
  if(document.getElementById('mainNav')&&typeof render==='function'){const previous=render;render=function(){previous();surface();};}
- document.addEventListener('submit',e=>{if(e.target.id==='homeSearch'){e.preventDefault();location.href='discover.html#q='+encodeURIComponent(document.getElementById('homeSearchQuery').value.trim());}});
- document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!e.target.closest('input,textarea,[contenteditable=true]')){e.preventDefault();const input=document.getElementById('homeSearchQuery')||document.getElementById('discoverQuery');if(input)input.focus();else location.href='discover.html';}});
+ document.addEventListener('submit',e=>{if(e.target.id==='homeSearch'){e.preventDefault();location.href='search-preview.html?q='+encodeURIComponent(document.getElementById('homeSearchQuery').value.trim());}});
+ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!e.target.closest('input,textarea,[contenteditable=true]')){e.preventDefault();const input=document.getElementById('homeSearchQuery')||document.getElementById('discoverQuery');if(input)input.focus();else location.href=(location.pathname.includes('/class-notes/')?'../':'')+'search-preview.html';}});
  surface();
 })();
