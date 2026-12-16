@@ -43,7 +43,7 @@ try{
       for(const width of [320,390,820,1440]){
         await view.setViewportSize({width,height:920});
         await view.goto(base+'index.html');
-        assert.equal(await view.locator('#news a').count(),6);
+        assert.deepEqual(await view.locator('#news small').allTextContents(),['大事報','版本更新']);
         assert.ok(await view.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
         await view.locator('#browse').click();
         assert.ok(await view.locator('#directory').isVisible());
@@ -59,9 +59,11 @@ try{
         await view.locator('[data-date="2027-01-01"]').click();
         assert.match(await view.locator('#agenda').innerText(),/彈性學習/);
         await view.locator('#today').click();
-        await view.locator('#filters button').filter({hasText:'教材'}).click();
-        assert.equal(await view.locator('#news a').count(),4);
-        assert.equal(await view.locator('#news a[data-type="教材"]').count(),4);
+        await view.locator('#news [data-type="大事報"]').click();
+        assert.match(await view.locator('#agenda').innerText(),/期末考/);
+        await view.locator('#news [data-type="版本更新"]').click();
+        assert.ok(await view.locator('#directory').isVisible());
+        await view.keyboard.press('Escape');
         await view.locator('#install').click();
         assert.ok(await view.locator('#installHelp').isVisible());
         await view.locator('#installHelp button').click();
@@ -74,7 +76,7 @@ try{
     }
     assert.deepEqual(errors,[]);
     await portal.close();
-    console.log('PASS: AU Law portal calendar, section anchors, filters and search across both site roots and four viewport sizes');
+    console.log('PASS: AU Law portal calendar, section anchors, curated notices and search across both site roots and four viewport sizes');
   }
   if(process.argv.includes('--novel')){
     const readerContext=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
