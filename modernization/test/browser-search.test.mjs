@@ -55,7 +55,12 @@ try{
         assert.match(await view.locator('#agenda').innerText(),/彈性學習/);
         await view.locator('#today').click();
         await view.locator('#filters button').filter({hasText:'教材'}).click();
-        assert.equal(await view.locator('#news a').count(),3);
+        assert.equal(await view.locator('#news a').count(),4);
+        assert.equal(await view.locator('#news a[data-type="教材"]').count(),4);
+        await view.locator('#install').click();
+        assert.ok(await view.locator('#installHelp').isVisible());
+        await view.locator('#installHelp button').click();
+        assert.ok(!(await view.locator('#installHelp').isVisible()));
         assert.ok(await view.locator('a[href]').evaluateAll((links,start)=>links.every(a=>a.target==='_blank'||a.href.startsWith(start)),base));
         await view.locator('input[name=q]').fill('民法');
         await view.locator('form[role=search] button').click();
