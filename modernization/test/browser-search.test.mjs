@@ -376,7 +376,9 @@ try{
   const discipline=await context.newPage();
   await discipline.setViewportSize({width:320,height:800});
   await discipline.goto("http://127.0.0.1:"+port+"/class-notes/administrative-discipline-remedies.html",{waitUntil:"domcontentloaded"});
-  await discipline.waitForFunction(()=>document.body.classList.contains("has-site-sidebar"));
+  await discipline.locator('#auShell #browse').click();
+  assert.equal(await discipline.locator('#directory a[data-nav-id="au-notes"]').getAttribute('href'),'../class-notes/au-law.html');
+  await discipline.keyboard.press('Escape');
   assert.equal(await discipline.getByRole("heading",{name:"實務補充｜釋字第785號",exact:true}).count(),1);
   assert.ok(await discipline.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"discipline page horizontal overflow");
   for(const region of await discipline.locator(".scroll").all()){

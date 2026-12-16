@@ -192,7 +192,7 @@
  @media(max-width:640px){#auShell .auMenu{grid-template-columns:1fr 1fr;gap:15px}#auShell .auBar{gap:12px;font-size:14px}#auShell .auBar .wide{display:none}}
  `;
  document.head.append(style);
- if(!home)root.innerHTML='<div class="auBar"><a href="'+prefix+'index.html">AU Law</a><button id="browse" type="button" aria-haspopup="dialog">分類導覽 ▾</button><a href="'+prefix+'class-notes/au-law.html">重點筆記</a><a class="wide" href="'+prefix+'questions.html?view=choice">模擬試題</a><a href="'+prefix+'search-preview.html">搜尋</a></div>';
+ if(!home)root.innerHTML='<div class="auBar" role="navigation" aria-label="主要導覽"><a href="'+prefix+'index.html">AU Law</a><button id="browse" type="button" aria-haspopup="dialog">分類導覽 ▾</button><a href="'+prefix+'class-notes/au-law.html">重點筆記</a><a class="wide" href="'+prefix+'questions.html?view=choice">模擬試題</a><a href="'+prefix+'search-preview.html">搜尋</a></div>';
  root.insertAdjacentHTML('beforeend','<dialog id="directory" aria-labelledby="dirTitle"><div class="auTitle"><b id="dirTitle">分類導覽</b><button id="closeMenu" type="button">關閉 ×</button></div><div class="auMenu"></div></dialog>');
  document.body.prepend(root);
  const menu=root.querySelector('dialog'),open=document.getElementById('browse');
