@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#073e39"><title>AU Law｜法律學習入口</title>
 <meta name="description" content="AU Law 個人法律學習站。查看亞洲大學重要校務日期、課堂筆記、模擬試題與每日閱讀。">
 <link rel="icon" href="au192.png"><link rel="manifest" href="app-platform.webmanifest">
-<link rel="stylesheet" href="portal.css"><link rel="stylesheet" href="app-tabs.css">
+<link rel="stylesheet" href="portal.css"><link rel="stylesheet" href="press.css"><script defer src="daily-snapshot.js"></script><link rel="stylesheet" href="app-tabs.css">
 <script>
 /* Only legacy workspace routes may leave the portal. Keep normal section anchors local. */
 if(/^#\/(?:daily|allwrong|crime|criminalgeneral|civilgeneral|constitution|family|debt|property|admin|tax)(?:\/|$)/.test(location.hash)){
@@ -17,29 +17,15 @@ if(/^#\/(?:daily|allwrong|crime|criminalgeneral|civilgeneral|constitution|family
 <header><div class="wrap mast"><a class="brand" href="index.html"><img src="au192.png" alt="" width="52" height="52"><span>AU Law<small>法律學習站</small></span></a>
 <form action="search-preview.html" role="search"><input aria-label="全站搜尋" type="search" name="q" maxlength="200" placeholder="搜尋法條、講義或題目" required><button>搜尋</button></form>
 <a class="profile" href="workspace.html#/crime/progress/0">我的學習 <span>↗</span></a></div>
-<nav aria-label="主選單"><div class="wrap"><a href="#announcements">最新公告</a><a href="#calendar">行事曆</a><a href="#study">課程筆記</a><a href="#exam">考試練習</a><a href="#read">閱讀語言</a><a href="#services">個人服務</a></div></nav></header>
-<main>
-<section class="hero"><div class="wrap">
-<div><div class="term" id="term">AU LAW　 /　 STUDENT PORTAL</div>
-<h1>法律學習入口</h1><div class="lead"><a href="class-notes/au-law.html">重點整理 <span>→</span></a><a href="questions.html?view=choice">模擬試題 <span>→</span></a><a href="workspace.html#/daily">每日晨報 <span>→</span></a><a id="install" href="#installHelp" role="button">加入主畫面 ＋</a></div></div>
-<svg viewBox="0 0 510 214" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-<defs><g id="column"><path d="M0 0h31v5H0zM3 5h25v5H3zM6 10 4 98h23l-2-88M10 11 9 97m6-86v86m6-86 1 86M2 98h27v5H2zM0 103h31v6H0z"/></g></defs>
-<circle cx="265" cy="143" r="139" opacity=".25"/><circle cx="265" cy="143" r="130" opacity=".22"/>
-<path d="M12 209h492M45 204h428m-420-6h411m-402-6h393M69 186h380M65 62l194-53 194 53zM88 58l171-43 168 43zM66 66h386v10H66zM72 71h374M36 107h46m353 0h45M20 114h62m357 0h55M30 119h52m357 0h47M31 124v68m455-68v68"/>
-<use href="#column" x="80" y="77"/><use href="#column" x="134" y="77"/><use href="#column" x="188" y="77"/><use href="#column" x="298" y="77"/><use href="#column" x="352" y="77"/><use href="#column" x="406" y="77"/>
-<path d="M225 185v-41a33 33 0 0 1 66 0v41m-60 0v-41a27 27 0 0 1 54 0v41m-54-41h54m-27-27v68M258 25v25m-14 0h28m-34-17h40m-40 0-8 12h16zM278 33l-8 12h16z"/></svg>
-</div></section>
+<nav aria-label="主選單"><div class="wrap"><button id="browse" aria-haspopup="dialog">分類導覽 ▾</button><a href="class-notes/au-law.html">重點筆記</a><a href="questions.html?view=choice">模擬試題</a><a href="workspace.html#/daily">每日晨報</a><a href="#announcements">公告</a><a href="#calendar">行事曆</a></div></nav></header>
+<dialog id="directory" aria-labelledby="dirTitle"><div class="heading"><h2 id="dirTitle">分類導覽</h2><button id="closeMenu">關閉 ×</button></div><div class="shelves"><section><h3>課程與講義</h3><a href="courses.html">全部課程</a><a href="class-notes/au-law.html?group=guide">講義與索引</a><a href="photonics.html">光電科技</a></section><section><h3>筆記與法源</h3><a href="class-notes/au-law.html">重點整理</a><a href="essentials.html">九科筆記與法條</a><a href="study-toolkit.html#sources">官方法源</a></section><section><h3>考試練習</h3><a href="exams.html">期中與期末考題</a><a href="questions.html?view=choice">選擇題練習</a><a href="questions.html?view=essay">申論演練</a><a href="questions.html?view=wrong">錯題複習</a></section><section><h3>晨報與閱讀</h3><a href="workspace.html#/daily">深度閱讀晨報</a><a href="reading.html">閱讀書房</a><a href="novel.html">諸天萬界</a></section><section><h3>語言學習</h3><a href="legal-english.html">法學英文</a><a href="deutsch.html">德文學習</a></section><section><h3>個人服務</h3><a href="workspace.html#/crime/progress/0">我的學習進度</a><a href="discover.html#view=due">今日複習</a><a href="discover.html#view=saved">我的收藏</a><a href="settings.html">資料與備份</a><a href="admin-center.html">管理中心</a></section></div></dialog>
+<main><section class="wrap paper"><div class="edition"><b>AU LAW　／　每日頭條</b><time id="stamp"></time><button id="install">加入主畫面 ＋</button></div>
+<div class="front"><article id="headline"><h1>每日頭條</h1></article><div id="briefs"></div><aside><small>深度閱讀</small><a href="workspace.html#/daily" id="feature">閱讀最新晨報 →</a><a href="reading.html">閱讀書房 →</a></aside></div></section>
 <div class="wrap board">
 <section id="announcements"><div class="heading"><h2>最新公告</h2><small>NOTICES</small></div>
-<div id="filters" aria-label="公告分類" role="group"></div><div id="news" aria-live="polite"></div><noscript>開啟 JavaScript 即可瀏覽公告及月曆。下方分類連結可直接使用。</noscript></section>
+<div id="filters" aria-label="公告分類" role="group"></div><div id="news" aria-live="polite"></div><noscript>開啟 JavaScript 即可瀏覽公告及月曆。</noscript></section>
 <section id="calendar"><div class="heading"><h2>行事曆</h2><a class="official" href="https://www.asia.edu.tw/var/file/0/1000/img/23/calendar115.pdf" target="_blank" rel="noopener">亞洲大學校曆 PDF ↗</a></div>
 <div class="month"><button id="prev" aria-label="上個月">‹</button><h3 id="month" aria-live="polite"></h3><button id="next" aria-label="下個月">›</button><button id="today">今天</button></div>
 <div id="days"></div><div id="agenda" aria-live="polite"></div></section></div>
-<section class="directory" id="directory"><div class="wrap"><div class="heading"><h2>分類導覽</h2><small>DIRECTORY</small></div><div class="cols">
-<section id="study"><h3>課程與筆記</h3><a href="courses.html">全部課程</a><a href="class-notes/au-law.html">重點整理</a><a href="class-notes/au-law.html?group=guide">講義與索引</a><a href="essentials.html">九科筆記與法條</a><a href="photonics.html">光電科技</a></section>
-<section id="exam"><h3>考試與練習</h3><a href="exams.html">期中與期末考題</a><a href="questions.html?view=choice">選擇題練習</a><a href="questions.html?view=essay">申論演練</a><a href="questions.html?view=wrong">錯題複習</a><a href="study-toolkit.html#sources">官方法源</a></section>
-<section id="read"><h3>閱讀與語言</h3><a href="workspace.html#/daily">深度閱讀晨報</a><a href="reading.html">閱讀書房</a><a href="novel.html">諸天萬界</a><a href="legal-english.html">法學英文</a><a href="deutsch.html">德文學習</a></section>
-<section id="services"><h3>個人服務</h3><a href="workspace.html#/crime/progress/0">我的學習進度</a><a href="discover.html#view=due">今日複習</a><a href="discover.html#view=saved">我的收藏</a><a href="settings.html">資料與備份</a><a href="admin-center.html">管理中心</a></section>
-</div></div></section>
 </main><footer><div class="wrap"><div><b>AU Law</b>　個人學習站 · 校務以亞大公告為準</div><a href="#top">回到頁首 ↑</a></div></footer><dialog id="installHelp" style="width:min(86vw,380px);border:none;border-radius:16px;padding:24px;color:#073e39;line-height:1.8"><img src="au180.png" width="68" alt=""><h2>安裝 AU Law</h2><p>iPhone／iPad　用 Safari 開啟，點分享 → 加入主畫面。</p><p>Android　Chrome 選單 → 加入主畫面或安裝應用程式。</p><p>Windows　用 Edge 或 Chrome，選網址列的安裝圖示。</p><form method="dialog"><button style="padding:10px 20px">關閉</button></form></dialog>
 <script src="app-tabs.js"></script></body></html>

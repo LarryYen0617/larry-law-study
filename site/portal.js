@@ -38,7 +38,32 @@ const posts=[
 const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const pad=n=>String(n).padStart(2,'0'),short=d=>d.slice(5).replace('-','/'), range=(a,b)=>short(a)+(b?'–'+short(b):'');
 let [year,month]=today.split('-').map(Number),selected=today;
-if(today>='2026-08-01'&&today<'2027-08-01')$('term').textContent='115 學年度　第'+(today<'2027-02-01'?'一':'二')+'學期　 /　 AU LAW';
+const menu=$('directory');
+$('browse').onclick=()=>menu.showModal();
+$('closeMenu').onclick=()=>menu.close();
+menu.onclick=e=>{if(e.target===menu){const r=menu.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)menu.close()}};
+if(['#directory','#study','#exam','#services','#read'].includes(location.hash))menu.showModal();
+$('stamp').textContent=today;
+function front(data){
+ const rows=(data?.news||[]).filter(n=>n.title&&/^https:\/\//i.test(n.url)).sort((a,b)=>String(b.publishedAt).localeCompare(String(a.publishedAt))).slice(0,4);
+ const story=data?.editorial?.article;
+ if(data?.plan?.topicTitle){let slot=$('rotation');if(!slot){slot=el('a','');slot.id='rotation';slot.href='workspace.html#/daily';$('feature').parentElement.append(slot)}slot.textContent='輪讀 · '+data.plan.topicTitle}
+ if(story?.title)$('feature').textContent=story.date+' · '+story.title;
+ if(!rows.length){if(data?.plan?.topicTitle){$('headline').replaceChildren(el('small','本期輪讀 · '+data.editionDate),el('h1',data.plan.topicTitle));$('briefs').textContent=data.plan.courseName;return}$('headline').replaceChildren(el('h1','每日頭條'),el('p','目前沒有可顯示的新聞。'));$('briefs').textContent='';return}
+ $('briefs').replaceChildren();
+ rows.forEach((n,i)=>{
+ const a=el('a','');a.href=n.url;a.target='_blank';a.rel='noopener';
+ const date=new Date(n.publishedAt).toLocaleDateString('zh-TW',{timeZone:'Asia/Taipei'});
+ a.append(el('small',n.source+' · '+date),el(i?'span':'h1',n.title));
+ if(i)$('briefs').append(a);else $('headline').replaceChildren(a,el('p',String(n.excerpt||'').slice(0,115)+(n.excerpt?.length>115?'…':'')))
+ })
+}
+front(window.LAW_DAILY_SNAPSHOT);
+async function refreshNews(){try{
+ const r=await fetch(location.hostname==='larry-law-study.onrender.com'?'https://larryyen0617.github.io/larry-law-study/updates/daily.json':'updates/daily.json',{cache:'no-store',credentials:'omit'});
+ if(r.ok)front(await r.json())
+}catch{}}
+refreshNews();setInterval(refreshNews,900000);
 const onDate=d=>events.filter(([a,b])=>a<=d&&d<=(b||a));
 function calendar(){
  const first=year+'-'+pad(month)+'-',count=new Date(year,month,0).getDate();

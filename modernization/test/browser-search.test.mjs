@@ -45,6 +45,11 @@ try{
         await view.goto(base+'index.html');
         assert.equal(await view.locator('#news a').count(),6);
         assert.ok(await view.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+        await view.locator('#browse').click();
+        assert.ok(await view.locator('#directory').isVisible());
+        assert.equal(await view.locator('#directory a').count(),20);
+        assert.equal(view.url(),base+'index.html');
+        await view.keyboard.press('Escape');
         await view.locator('header nav a[href="#calendar"]').click();
         await view.reload();
         assert.equal(view.url(),base+'index.html#calendar');
