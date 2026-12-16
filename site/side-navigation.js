@@ -2,12 +2,157 @@
 (()=>{
  const version='20261027-architecture',subjects=['crime','family','debt','property','admin','tax','criminalgeneral','civilgeneral','constitution'];
  const groups=[
- ['課程與講義',[['courses','課程內容與重點','courses.html',''],['guide','講義與索引','class-notes/au-law.html?group=guide',''],['science','光電科技','photonics.html','']]],
- ['筆記與法源',[['au-notes','重點筆記','class-notes/au-law.html',''],['notes','筆記與法條','essentials.html',''],['official','官方法源','study-toolkit.html','#sources']]],
- ['考試練習',[['exams','考試資料','exams.html',''],['questions','選擇題','questions.html?view=choice',''],['essay','申論題','questions.html?view=essay',''],['wrong','錯題','questions.html?view=wrong','']]],
- ['晨報與閱讀',[['daily','每日導讀','workspace.html','#/daily'],['reading','閱讀','reading.html',''],['novel','小說','novel.html',''],]],['語言學習',[['german','德文學習','deutsch.html',''],['english','法學英文','legal-english.html','']]],
- ['個人服務',[['progress','學習進度','workspace.html','progress'],['saved','收藏與複習','discover.html','#view=saved'],['admin','管理中心','admin-center.html',''],['search','搜尋','search-preview.html',''],['home','首頁','index.html','']]]
- ];
+ [
+  "課程",
+  [
+   [
+    "courses",
+    "課程目錄",
+    "courses.html",
+    ""
+   ],
+   [
+    "guide",
+    "教材講義",
+    "class-notes/au-law.html?group=guide",
+    ""
+   ],
+   [
+    "science",
+    "光電科技",
+    "photonics.html",
+    ""
+   ]
+  ]
+ ],
+ [
+  "筆記",
+  [
+   [
+    "au-notes",
+    "重點筆記",
+    "class-notes/au-law.html",
+    ""
+   ],
+   [
+    "notes",
+    "章節筆記",
+    "class-notes/au-law.html?group=chapter",
+    ""
+   ],
+   [
+    "official",
+    "法源查詢",
+    "study-toolkit.html",
+    "#sources"
+   ]
+  ]
+ ],
+ [
+  "考試",
+  [
+   [
+    "exams",
+    "歷屆試題",
+    "exams.html",
+    ""
+   ],
+   [
+    "questions",
+    "選擇題",
+    "questions.html?view=choice",
+    ""
+   ],
+   [
+    "essay",
+    "申論題",
+    "questions.html?view=essay",
+    ""
+   ],
+   [
+    "wrong",
+    "錯題",
+    "questions.html?view=wrong",
+    ""
+   ]
+  ]
+ ],
+ [
+  "閱讀",
+  [
+   [
+    "daily",
+    "每日晨報",
+    "workspace.html",
+    "#/daily"
+   ],
+   [
+    "reading",
+    "閱讀書房",
+    "reading.html",
+    ""
+   ],
+   [
+    "novel",
+    "諸天萬界",
+    "novel.html",
+    ""
+   ]
+  ]
+ ],
+ [
+  "語言",
+  [
+   [
+    "english",
+    "法學英文",
+    "legal-english.html",
+    ""
+   ],
+   [
+    "german",
+    "德文",
+    "deutsch.html",
+    ""
+   ]
+  ]
+ ],
+ [
+  "個人",
+  [
+   [
+    "progress",
+    "學習進度",
+    "workspace.html",
+    "progress"
+   ],
+   [
+    "saved",
+    "收藏",
+    "discover.html",
+    "#view=saved"
+   ],
+   [
+    "due",
+    "今日複習",
+    "discover.html",
+    "#view=due"
+   ],
+   [
+    "backup",
+    "資料備份",
+    "settings.html",
+    ""
+   ],
+   [
+    "admin",
+    "管理中心",
+    "admin-center.html",
+    ""
+   ]
+  ]
+ ]
+];
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function destination(file,target,subject='crime',current=''){
   const id=subjects.includes(subject)?subject:'crime';let hash=target;
@@ -17,7 +162,47 @@
  function resume(last){const prefix=typeof location!=='undefined'&&/\/class-notes\//.test(location.pathname||'')?'../':'';return last&&subjects.includes(last.subject)&&/^personal-[a-z0-9-]+$/.test(last.chapter)?`${prefix}essentials.html?v=${version}&subject=${last.subject}#${last.chapter}`:null;}
  function markup(ctx={}){
   const last=resume(ctx.last);
-  return `<div class="side-intro"><a href="${esc(destination('index.html','#announcements'))}">最新公告</a>　<a href="${esc(destination('index.html','#calendar'))}">行事曆</a></div>${last?`<a class="sidebar-resume" href="${esc(last)}"><small>接續上次閱讀 →</small><span>${esc(ctx.last.title||'我的重點筆記')}</span></a>`:''}${groups.map(([label,items])=>`<section class="sidebar-group"><h2>${label}</h2>${items.map(([id,label,file,target])=>`<a class="sidebar-link" data-nav-id="${id}" href="${esc(destination(file,target,ctx.subject,ctx.file))}" ${ctx.active===id?'aria-current="page"':''}><span class="sidebar-marker" aria-hidden="true"></span>${label}</a>`).join('')}</section>`).join('')}<a class="sidebar-link" href="${esc(destination('settings.html',''))}">資料與備份</a>`;
+  return `<div class="side-intro"><a href="${esc(destination('index.html','#announcements'))}">最新公告</a>　<a href="${esc(destination('index.html','#calendar'))}">行事曆</a></div>${last?`<a class="sidebar-resume" href="${esc(last)}"><small>接續上次閱讀 →</small><span>${esc(ctx.last.title||'我的重點筆記')}</span></a>`:''}${groups.map(([label,items])=>`<section class="sidebar-group"><h2>${label}</h2>${items.map(([id,label,file,target])=>`<a class="sidebar-link" data-nav-id="${id}" href="${esc(destination(file,target,ctx.subject,ctx.file))}" ${ctx.active===id?'aria-current="page"':''}><span class="sidebar-marker" aria-hidden="true"></span>${label}</a>`).join('')}</section>`).join('')}`;
  }
  window.LEX_NAVIGATION={groups,destination,resume,markup,version};
+})();
+
+(()=>{
+ if(typeof document==='undefined'||!document.body||window.self!==window.top||document.getElementById('auShell'))return;
+ const home=!!document.getElementById('browse'),prefix=location.pathname.includes('/class-notes/')?'../':'';
+ const root=document.createElement('div');root.id='auShell';
+ const style=document.createElement('style');
+ style.textContent=`
+ @view-transition{navigation:auto}
+ @media(prefers-reduced-motion:reduce){::view-transition-group(root){animation:none}}
+ #auShell{font:16px/1.55 system-ui;color:#103c37;box-sizing:border-box}
+ #auShell .auBar{background:#073e39;color:white;display:flex;align-items:center;gap:18px;padding:14px max(14px,calc((100vw - 1120px)/2));flex-wrap:wrap}
+ #auShell a,#auShell button{font:inherit;color:inherit;text-decoration:none;letter-spacing:normal;cursor:pointer;background:none;border:0;padding:6px 0;margin:0;border-radius:0;box-shadow:none;width:auto}
+ #auShell .auBar a:first-child{font:bold 24px Georgia,serif;margin-right:auto;color:white}
+ #auShell a:hover,#auShell button:hover{text-decoration:underline}
+ #auShell dialog{margin:auto;position:fixed;inset:0;box-sizing:border-box;width:min(820px,94vw);max-height:82dvh;padding:20px;background:#fff;color:#153c36;border:0;border-top:4px solid #bd9855;border-radius:10px;overscroll-behavior:contain}
+ #auShell dialog::backdrop{background:#031e1c99}
+ #auShell .auMenu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+ #auShell .auMenu a{display:block;line-height:1.6}
+ #auShell .auTitle{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+ #auShell strong{display:block;color:#75541d;border-bottom:1px solid #d3dfdc;padding-bottom:6px}
+ body:has(#auShell dialog[open]){overflow:hidden}
+ body:has(#auShell)>.lex-app-tabs,body:has(#auShell)>.site-sidebar{display:none!important}
+ body.auWorkspace>aside{display:none!important}body.auWorkspace{display:block!important;padding:0!important;margin:0!important}body.auWorkspace>.shell{margin:0!important;width:100%!important}
+ @media(max-width:640px){#auShell .auMenu{grid-template-columns:1fr 1fr;gap:15px}#auShell .auBar{gap:12px;font-size:14px}#auShell .auBar .wide{display:none}}
+ `;
+ document.head.append(style);
+ if(!home)root.innerHTML='<div class="auBar"><a href="'+prefix+'index.html">AU Law</a><button id="browse" type="button" aria-haspopup="dialog">分類導覽 ▾</button><a href="'+prefix+'class-notes/au-law.html">重點筆記</a><a class="wide" href="'+prefix+'questions.html?view=choice">模擬試題</a><a href="'+prefix+'search-preview.html">搜尋</a></div>';
+ root.insertAdjacentHTML('beforeend','<dialog id="directory" aria-labelledby="dirTitle"><div class="auTitle"><b id="dirTitle">分類導覽</b><button id="closeMenu" type="button">關閉 ×</button></div><div class="auMenu"></div></dialog>');
+ document.body.prepend(root);
+ const menu=root.querySelector('dialog'),open=document.getElementById('browse');
+ for(const [title,items] of window.LEX_NAVIGATION.groups){
+ const section=document.createElement('div'),heading=document.createElement('strong');heading.textContent=title;section.append(heading);
+ for(const [id,label,file,hash] of items){const a=document.createElement('a');a.href=prefix+file+(hash==='progress'?'#/crime/progress/0':hash);a.textContent=label;a.dataset.navId=id;
+ if(a.href===location.href)a.setAttribute('aria-current','page');a.onclick=e=>{if(a.href===location.href){e.preventDefault();menu.close()}}
+ section.append(a)}
+ root.querySelector('.auMenu').append(section)}
+ open.onclick=()=>menu.showModal();root.querySelector('#closeMenu').onclick=()=>menu.close();
+ menu.addEventListener('click',e=>{if(e.target.closest('a'))menu.close();else if(e.target===menu){const r=menu.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)menu.close()}});
+ if(document.getElementById('mainNav'))document.body.classList.add('auWorkspace');
 })();

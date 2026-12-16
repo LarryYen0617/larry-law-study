@@ -72,6 +72,18 @@ try{
         await view.locator('input[name=q]').fill('民法');
         await view.locator('form[role=search] button').click();
         assert.ok(view.url().startsWith(base+'search-preview.html?q='));
+        await view.goto(base+'class-notes/au-law.html');
+        await view.locator('#list a[href*="subject=crime"]').first().click();
+        await view.locator('#list a[href$="#life-review"]').click();
+        assert.ok(await view.locator('#page article').isVisible());
+        await view.locator('#page button').click();
+        assert.ok(!(await view.locator('#page section').nth(1).isVisible()));
+        await view.goBack();
+        await view.locator('#pool').waitFor({state:'visible'});
+        assert.equal(await view.locator('#course').inputValue(),'crime');
+        await view.locator('#browse').click();
+        assert.equal(await view.locator('#directory a').count(),20);
+        await view.keyboard.press('Escape');
       }
     }
     assert.deepEqual(errors,[]);

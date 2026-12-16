@@ -17,6 +17,13 @@
  if(typeof MutationObserver==='undefined'||!window.LEX_NAVIGATION)return;
  const key='lex-nexus-reading-position-v1',file=location.pathname.split('/').pop()||'index.html',main=document.getElementById('mainNav');
  let last=null;try{last=JSON.parse(localStorage.getItem(key)||'null');}catch{}
+ if(document.getElementById('auShell')){
+ if(file==='essentials.html'){
+ document.addEventListener('click',e=>{if(e.target.closest('#auShell'))return;
+ const b=e.target.closest('button[data-mode]');
+ if(b){const url=new URL(location.href);url.hash=b.dataset.mode==='teacher'?'teacher':b.dataset.mode==='inventory'?'inventory':'';history.replaceState(null,'',url)}
+ remember()});remember(false)}
+ return}
  const rootPrefix=location.pathname.includes('/class-notes/')?'../':'';
  const aside=main?main.closest('aside'):document.createElement('aside');aside.classList.add('site-sidebar');
  const nav=main||document.createElement('nav');nav.id=main?'mainNav':'siteNavigation';nav.setAttribute('aria-label','完整功能分類');

@@ -33,9 +33,6 @@ const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',year:'numeri
 const pad=n=>String(n).padStart(2,'0'),short=d=>d.slice(5).replace('-','/'), range=(a,b)=>short(a)+(b?'–'+short(b):'');
 let [year,month]=today.split('-').map(Number),selected=today;
 const menu=$('directory');
-$('browse').onclick=()=>menu.showModal();
-$('closeMenu').onclick=()=>menu.close();
-menu.onclick=e=>{if(e.target===menu){const r=menu.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)menu.close()}};
 if(['#directory','#study','#exam','#services','#read'].includes(location.hash))menu.showModal();
 $('stamp').textContent=today;
 function front(data){
