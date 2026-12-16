@@ -11,6 +11,9 @@
     details.append(summary, provenance);
   }
   for (const table of document.querySelectorAll('main table')) {
+    const syncFocus=()=>{if(table.scrollWidth>table.clientWidth+1 && ['auto','scroll'].includes(getComputedStyle(table).overflowX))table.tabIndex=0;else table.removeAttribute('tabindex')};
+    syncFocus();
+    if(typeof ResizeObserver!=='undefined')new ResizeObserver(syncFocus).observe(table);
     let region = table.parentElement;
     if (!region.matches('.scroll,.table-scroll,.document-table-scroll') &&
         !['auto', 'scroll'].includes(getComputedStyle(region).overflowX)) {
