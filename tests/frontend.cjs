@@ -92,7 +92,7 @@ run("query='颱風';render()");assert.ok(el('#content').innerHTML.includes('颱�
 const newsId=run('window.LAW_NEWS_GUIDES[0].id');click({readingId:newsId});assert.equal(run('currentReading(dailyPlan()).id'),newsId);
 assert.ok(el('#content').innerHTML.includes('三級虛構案例'));
 const earliest=run('window.LAW_EDITORIAL_ARCHIVE[0].id');click({readingId:earliest});assert.equal(run('currentReading(dailyPlan()).id'),earliest);
-const latestReadingId=run("allDailyArticles().filter(a=>a.archiveKind!=='legacy')[0].id");
+const latestReadingId=run("[dailyFeed?.editorial?.article,...(window.LAW_NEWS_GUIDES||[])].filter(Boolean).sort((a,b)=>b.date.localeCompare(a.date)||Number(b.id.startsWith('news-'))-Number(a.id.startsWith('news-')))[0].id");
 click({dailyOpen:'true'});assert.equal(run('selectedReadingId'),'');assert.equal(run('currentReading(dailyPlan()).id'),latestReadingId);
 console.log('PASS: complete searchable history, nine legacy readings, original date preservation, same-day news and concept guides, selection and latest reset.');
 
