@@ -12,6 +12,7 @@ services:
       node scripts/build_exam_catalog.cjs
       python3 scripts/publish_question_reviews.py
       node scripts/build_analysis_notes.cjs
+      node tests/note-canonicalization.cjs
       python3 scripts/publish_editorials.py
       node scripts/build_search_index.cjs
       python3 scripts/prepare_public_teacher_archive.py

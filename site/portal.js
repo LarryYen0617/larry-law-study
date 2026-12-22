@@ -7,27 +7,41 @@ const events=[
  ['2026-12-14','2026-12-18','新學期課程預選'],
  ['2026-12-17','','本學期休、退學申請截止'],
  ['2026-12-18','2026-12-24','第一學期期末考'],
- ['2026-12-21','','第二學期就學貸款開始辦理'],
+ ['2026-12-21','','第二學期各類學生就學優待減免開始（亞大首頁公告）'],
  ['2026-12-25','','行憲紀念日放假'],
  ['2026-12-27','2027-01-09','彈性學習，依各課程大綱辦理'],
  ['2027-01-01','','開國紀念日放假'],
  ['2027-01-10','2027-02-21','寒假'],
  ['2027-01-11','','住宿生最後離宿日'],
+ ['2027-01-15','','第二學期就學貸款開始辦理'],
  ['2027-01-18','','學期成績繳交截止'],
  ['2027-01-27','','寄發學期成績通知'],
  ['2027-01-31','','第一學期結束'],
  ['2027-02-12','','各學制學生繳費截止'],
  ['2027-02-22','','第二學期開學、開始上課'],
  ['2027-02-22','2027-03-02','全校加退選'],
+ ['2027-02-24','','就學貸款學校存執聯繳交截止'],
+ ['2027-02-27','2027-03-01','和平紀念日連假'],
  ['2027-03-03','2027-03-04','校際選課（外校生至本校）'],
+ ['2027-04-03','2027-04-06','兒童節及清明節連假'],
  ['2027-04-11','2027-04-17','第二學期期中考'],
+ ['2027-04-19','','第二學期停修申請開始'],
+ ['2027-04-28','','期中成績繳交截止'],
+ ['2027-05-21','','第二學期停修申請截止'],
+ ['2027-05-31','2027-06-04','新學期課程預選'],
  ['2027-06-01','','休、退學申請截止'],
  ['2027-06-02','','期末考提前辦理日'],
  ['2027-06-06','2027-06-08','第二學期期末考'],
- ['2027-06-10','2027-06-12','第二學期期末考']
+ ['2027-06-09','','端午節放假'],
+ ['2027-06-10','2027-06-12','第二學期期末考'],
+ ['2027-06-13','2027-06-26','彈性學習，依各課程大綱辦理'],
+ ['2027-06-27','2027-08-31','暑假'],
+ ['2027-07-05','','學期成績繳交截止'],
+ ['2027-07-14','','寄發學期成績通知'],
+ ['2027-07-31','','第二學期結束']
 ];
 // Only major releases and manually selected milestones belong on this board.
-const releases=[['2026-12-16','版本更新','校園首頁與全站分類導覽','directory']];
+const releases=[['2026-12-22','版本更新','全科重點筆記去重與法源校訂','notes'],['2026-12-16','版本更新','校園首頁與全站分類導覽','directory']];
 const milestones=new Set(['第一學期期末考','第二學期開學、開始上課','第二學期期中考','第二學期期末考']);
 const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const pad=n=>String(n).padStart(2,'0'),short=d=>d.slice(5).replace('-','/'), range=(a,b)=>short(a)+(b?'–'+short(b):'');
@@ -35,7 +49,20 @@ let [year,month]=today.split('-').map(Number),selected=today;
 const menu=$('directory');
 if(['#directory','#study','#exam','#services','#read'].includes(location.hash))menu.showModal();
 $('stamp').textContent=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(new Date());
-function front(data){
+let currentFeed=null;
+function mergeFeed(data){
+ if(!data||typeof data!=='object')return currentFeed;
+ if(!currentFeed)return currentFeed=data;
+ const later=(a,b)=>String(a||'')>=String(b||'');
+ const article=data.editorial?.article,previous=currentFeed.editorial?.article;
+ const newerNews=later(data.newsUpdatedAt||data.editionDate,currentFeed.newsUpdatedAt||currentFeed.editionDate);
+ const newerEditorial=article?.title&&(!previous?.title||later(article.date,previous.date));
+ const news=newerNews?data:currentFeed;
+ const plan=later(data.editionDate,currentFeed.editionDate)?data:currentFeed;
+ return currentFeed={...currentFeed,...data,news:news.news,newsUpdatedAt:news.newsUpdatedAt,editionDate:plan.editionDate,plan:plan.plan,editorial:newerEditorial?data.editorial:currentFeed.editorial};
+}
+function front(raw){
+ const data=mergeFeed(raw);
  const rows=(data?.news||[]).filter(n=>n.title&&/^https:\/\//i.test(n.url)).sort((a,b)=>String(b.publishedAt).localeCompare(String(a.publishedAt))).slice(0,4);
  const story=data?.editorial?.article;
  if(data?.plan?.topicTitle){let slot=$('rotation');if(!slot){slot=el('a','');slot.id='rotation';slot.href='workspace.html#/daily';$('feature').parentElement.append(slot)}slot.textContent='輪讀 · '+data.plan.topicTitle}
@@ -51,8 +78,8 @@ function front(data){
 }
 front(window.LAW_DAILY_SNAPSHOT);
 async function refreshNews(){try{
- const r=await fetch(location.hostname==='larry-law-study.onrender.com'?'https://larryyen0617.github.io/larry-law-study/updates/daily.json':'updates/daily.json',{cache:'no-store',credentials:'omit'});
- if(r.ok)front(await r.json())
+ const urls=['updates/daily.json'];if(location.hostname==='larry-law-study.onrender.com')urls.push('https://larryyen0617.github.io/larry-law-study/updates/daily.json');
+ await Promise.allSettled(urls.map(async url=>{const r=await fetch(url,{cache:'no-store',credentials:'omit'});if(r.ok)front(await r.json())}))
 }catch{}}
 refreshNews();setInterval(refreshNews,900000);
 const onDate=d=>events.filter(([a,b])=>a<=d&&d<=(b||a));
@@ -89,7 +116,7 @@ function notices(){
  const item=el('button',''),time=el('time',short(date));
  item.className='notice';item.dataset.type=type;time.dateTime=date;time.title=date;
  item.append(time,el('small',type),el('b',title),el('i','›'));
- item.onclick=()=>{if(target==='directory'){menu.showModal();return}
+ item.onclick=()=>{if(target==='directory'){menu.showModal();return}if(target==='notes'){location.href='class-notes/au-law.html';return}
  jump(date);$('calendar').tabIndex=-1;$('calendar').focus({preventScroll:true});if(matchMedia('(max-width:760px)').matches)$('calendar').scrollIntoView({block:'nearest'})};
  $('news').append(item)
  }

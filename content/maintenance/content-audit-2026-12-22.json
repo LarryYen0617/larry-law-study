@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-22",
+  "baseCommit": "e1005e34915792d2ff47727496798890c039e3d7",
+  "scope": {
+    "courseCatalog": 11,
+    "coreSubjects": 9,
+    "chapters": 97,
+    "analysisRecords": 1016,
+    "searchRecords": 3602,
+    "publicHTML": 42,
+    "staticInternalReferences": 607,
+    "majorJSONFilesParsed": 18
+  },
+  "findings": {
+    "duplicateAliases": 29,
+    "criminalSpecialAliases": 3,
+    "searchDuplicateTitleGroups": 41,
+    "redundantSearchRepresentations": 93,
+    "tableOnlyNotesRestored": 4,
+    "sourceIndexRecordsRetained": 3602,
+    "uniqueSearchIDs": 3602,
+    "missingStaticFileTargets": 0,
+    "missingSearchFileTargets": 0
+  },
+  "fixes": [
+    "Use verified chapter aliases in current reader; preserve bookmark redirects and raw data.",
+    "Group same-subject/title cross-dataset search hits without deleting saved IDs; keep the related links.",
+    "Restore four familial-law comparison tables and source labels; remove repeating first bullet when identical to chapter focus.",
+    "Clarify Criminal Code articles 293/294, 321, 329, 335/336/337, 339-1–339-4, plus Article 17 and corpse-related offense context.",
+    "Clarify administrative procedure art.128 and tax collection art.28.",
+    "Correct selected school calendar entries using the current official homepage and official academic calendar; add relevant future dates; distinguish current homepage benefit-reduction notice from loan start in January.",
+    "Reject stale news/reading updates overriding newer ones on the homepage; bump PWA cache.",
+    "Add canonicalization regression test to Render build."
+  ],
+  "officialSources": [
+    "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=C0000001",
+    "https://cons.judicial.gov.tw/docdata.aspx?fid=100&id=310811",
+    "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030055",
+    "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0340001&flno=28",
+    "https://www.asia.edu.tw/",
+    "https://www.asia.edu.tw/var/file/0/1000/img/23/calendar115.pdf",
+    "https://www.asia.edu.tw/var/file/0/1000/img/23/calendar115_en.pdf"
+  ],
+  "verification": {
+    "structural": "checked",
+    "canonicalAliasTest": "passed using metadata extracted from the exact fetched source records",
+    "scriptSyntax": "passed for changed standalone JS",
+    "allIndividualLegalApplicationsReviewed": false,
+    "allNewsClaimsRechecked": false,
+    "fullLiveBrowserTest": "not yet run",
+    "deployment": "pending"
+  }
+}
