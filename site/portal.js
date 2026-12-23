@@ -112,7 +112,7 @@ function notices(){
  const upcoming=events.filter(([a,b,title])=>milestones.has(title)&&(b||a)>=today&&Date.parse(a)-Date.parse(today)<=21*86400000)
  .map(([a,b,title])=>[a,'大事報',title+(b?' 至 '+short(b):''),'calendar']);
  $('news').replaceChildren();
- for(const [date,type,title,target] of [...upcoming.slice(0,2),...releases].slice(0,3)){
+ for(const [date,type,title,target] of [...upcoming.slice(0,2),...releases.filter(([date])=>date<=today)].slice(0,3)){
  const item=el('button',''),time=el('time',short(date));
  item.className='notice';item.dataset.type=type;time.dateTime=date;time.title=date;
  item.append(time,el('small',type),el('b',title),el('i','›'));

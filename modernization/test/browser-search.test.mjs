@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { readFile, readdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
-import { resolve, extname, dirname } from "node:path";
+import { resolve, extname, dirname, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 import AxeBuilder from "@axe-core/playwright";
@@ -14,7 +14,7 @@ const server=createServer(async(req,res)=>{
   try{
     const url=new URL(req.url,"http://127.0.0.1");
     const path=resolve(site,"."+url.pathname.replace(/^\/larry-law-study\//,"/"));
-    if(!path.startsWith(site+"/")){res.writeHead(403);res.end();return}
+    if(!path.startsWith(site+sep)){res.writeHead(403);res.end();return}
     const data=await readFile(path);
     res.writeHead(200,{"content-type":types[extname(path)]||"application/octet-stream"});
     res.end(data);
@@ -86,6 +86,27 @@ try{
         await view.locator('#browse').click();
         assert.equal(await view.locator('#directory a').count(),20);
         await view.keyboard.press('Escape');
+      }
+    }
+    // Future releases must stay hidden; both published releases retain their own destinations.
+    for(const [stamp,releaseTitles] of [
+      ['2026-12-15T16:00:00Z',['校園首頁與全站分類導覽']],
+      ['2026-12-21T15:59:59Z',['校園首頁與全站分類導覽']],
+      ['2026-12-21T16:00:00Z',['全科重點筆記去重與法源校訂','校園首頁與全站分類導覽']]
+    ]){
+      await view.clock.setFixedTime(new Date(stamp));
+      for(const root of ['/','/larry-law-study/']){
+        const base='http://127.0.0.1:'+port+root;
+        await view.goto(base+'index.html');
+        const updates=view.locator('#news [data-type="版本更新"]');
+        assert.deepEqual(await updates.locator('b').allTextContents(),releaseTitles);
+        await updates.filter({hasText:'校園首頁與全站分類導覽'}).click();
+        assert.ok(await view.locator('#directory').isVisible());
+        await view.keyboard.press('Escape');
+        if(releaseTitles.length===2){
+          await updates.filter({hasText:'全科重點筆記去重與法源校訂'}).click();
+          await view.waitForURL(base+'class-notes/au-law.html');
+        }
       }
     }
     assert.deepEqual(errors,[]);
