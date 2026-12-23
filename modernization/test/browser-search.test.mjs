@@ -155,7 +155,15 @@ try{
   page.on("pageerror",error=>errors.push(error.message));
   await page.goto("http://127.0.0.1:"+port+"/search-preview.html",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>document.querySelector("#status")?.textContent?.includes("筆資料已載入"),null,{timeout:20000});
-  const expectedCount=await page.evaluate(async()=> (await (await fetch("search-index.json")).json()).items.length);
+  const corpus=await page.evaluate(async()=>{
+    const rows=(await (await fetch("search-index.json")).json()).items;
+    const grouped=window.AU_NOTE_DEDUP?window.AU_NOTE_DEDUP.groupSearchResults(rows):rows;
+    return {rawCount:rows.length,visibleCount:grouped.length,
+      rawIds:rows.map(r=>r.id).sort(),
+      reachableIds:grouped.flatMap(r=>[r.id,...(r.related||[]).map(x=>x.id)]).sort()};
+  });
+  const expectedCount=corpus.rawCount, expectedVisibleCount=corpus.visibleCount;
+  assert.deepEqual(corpus.reachableIds,corpus.rawIds,"grouping lost source records or related links");
   const initialStatus=await page.locator("#status").innerText();
   const loadedCount=Number(initialStatus.match(/^(\d+) 筆資料已載入/)?.[1]);
   assert.ok(loadedCount>=3602,"production corpus dropped below 3602 records");
@@ -182,8 +190,8 @@ try{
   await page.selectOption("#subject","");
   await page.selectOption("#kind","");
   await page.locator("#query").fill("");
-  await page.waitForFunction(count=>document.querySelector("#status")?.textContent?.includes("目前顯示 "+count+" 筆"),expectedCount,{timeout:12000});
-  const expectedPages=Math.ceil(expectedCount/20);
+  await page.waitForFunction(count=>document.querySelector("#status")?.textContent?.includes("目前顯示 "+count+" 筆"),expectedVisibleCount,{timeout:12000});
+  const expectedPages=Math.ceil(expectedVisibleCount/20);
   await page.evaluate(()=>{
     const original=Element.prototype.scrollIntoView;
     Element.prototype.scrollIntoView=function(options){window.lastSearchScroll=options;original.call(this,options)};
