@@ -1,0 +1,118 @@
+{
+  "kind": "agent_original",
+  "id": "news-2026-12-27-liuying-rail-recovery",
+  "date": "2026-12-27",
+  "subject": "public-safety",
+  "title": "柳營出軌：用時間戳分清恢復單線與雙線預估",
+  "intro": "12月26日下午柳營站出軌，27日清晨先恢復單線。按兩份臺鐵公告解讀時間、修復狀態與原因調查。",
+  "reflection": "復軌、路線解除封鎖、班次正常及原因查明應分開確認。",
+  "sections": [
+    {
+      "heading": "12 月 26 日下午發生事故",
+      "text": "臺鐵132次新自強號在臺南柳營站西線第9車出軌。臺鐵通報部分軌道及號誌設備受損。",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "heading": "今早先恢復單線",
+      "text": "臺鐵12月27日07:40公告，07:14起先恢復單線雙向通車；當時預估09:00恢復雙線。這筆紀錄不代表09:00已完成復駛，實際車況應看後續公告。",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "heading": "復軌不等於解除封鎖",
+      "text": "臺鐵說第9車完成復軌後仍需拖離，之後才能解封。復軌是車輛處置的節點，不是列車已可在兩股軌道正常營運的證明。",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "heading": "為何會有多個時間",
+      "text": "前一晚先估05:30，今早曾再調整。讀者應優先採用同一事項的最新通報，並將預估與實績各自標明。",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "heading": "兩種利害與兩條證據鏈",
+      "text": "收假旅客在意能否轉乘、是否停駛；安全調查在意事故怎麼發生、保養或作業有何待釐清。搶通消息不會替代事故原因認定。",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "heading": "公開資訊怎麼看",
+      "text": "確認是否通車後仍應讀個別車次的停駛、延誤與轉乘說明。路線可用和所有班次回到原表，是不同狀態。",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "heading": "下一個節點",
+      "text": "追蹤臺鐵後續運轉公告與調查機關的正式說明；未有足夠證據前，不以初步說法定案。",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "sourceKeys": [],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "臺鐵 12 月 27 日 07:40 柳營事故通報",
+      "url": "https://tip.railway.gov.tw/tra-tip-web/tip/tip009/tip911/newsDtl?newsNo=8ae4cac3a2b3cb8b01a2b4c817d800c6",
+      "publisher": "國營臺灣鐵路股份有限公司",
+      "publishedAt": "2026-12-27",
+      "checkedAt": "2026-12-27T01:01:17Z",
+      "contentHash": "477df611e2be2a64038a8b3c570f3fbca41c0ce7a10941c4df7761a1b2941664"
+    },
+    {
+      "id": "S2",
+      "title": "臺鐵 12 月 26 日晚間柳營事故說明",
+      "url": "https://www.railway.gov.tw/tra-tip-web/tip/tip009/tip911/newsDtl?newsNo=8ae4cac3a29f310901a2b2dd8ff22bdc",
+      "publisher": "國營臺灣鐵路股份有限公司",
+      "publishedAt": "2026-12-26",
+      "checkedAt": "2026-12-27T01:01:17Z",
+      "contentHash": "c93fc0e8fad317de99e6111c8947e5d418ae54047a3ca0039d6149caa6ac5cce"
+    }
+  ],
+  "claims": [
+    {
+      "claim": "臺鐵07:40公告已恢復單線，09:00在該公告仍為雙線復駛預估。",
+      "evidence": [
+        {
+          "sourceId": "S1",
+          "quote": "臺鐵公司07時14分已先恢復單線雙向通車，並持續全力搶修中，預估09時00分恢復雙線通車"
+        }
+      ]
+    },
+    {
+      "claim": "臺鐵晚間通報第9車出軌及部分軌道與號誌受損。",
+      "evidence": [
+        {
+          "sourceId": "S2",
+          "quote": "132次第9車(45EM3275)4軸全軸出軌及柳營=林鳳營間部分軌道及號誌設備受損"
+        }
+      ]
+    }
+  ],
+  "reviewedAt": "2026-12-27",
+  "generatedAt": "2026-12-27T01:01:17Z",
+  "verification": {
+    "status": "source_checked",
+    "humanReviewed": false,
+    "checkedAt": "2026-12-27T01:01:17Z",
+    "method": "核對兩份臺鐵原始通報並區分預估與實績。",
+    "factClaims": 2,
+    "readableDocuments": 2
+  }
+}
