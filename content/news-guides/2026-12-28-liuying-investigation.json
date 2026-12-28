@@ -1,0 +1,107 @@
+{
+  "kind": "agent_original",
+  "id": "news-2026-12-28-liuying-investigation",
+  "date": "2026-12-28",
+  "subject": "public-safety",
+  "title": "柳營雙線已復駛，事故原因仍需查證",
+  "intro": "臺鐵確認27日09:10雙線恢復；中央社同日報導運安會已立案。現在要分開追蹤營運和事故原因。",
+  "reflection": "在把新消息當成結論前，先確認發布方、處理階段和這份資料能回答什麼。",
+  "sections": [
+    {
+      "heading": "新進展不是又一次預估",
+      "text": "臺鐵27日公告09:10恢復雙線。這是實績，與早上07:40通報預估的09:00不同。",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "heading": "從車廂拖離到解除封鎖",
+      "text": "第9車先復軌，後拖離，再恢復雙線。三個節點不應併成一個時間。",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "heading": "立案是調查開始",
+      "text": "中央社27日引述運安會表示已立案，調查人員到場蒐證。這不等同已有初步成因，更不是責任認定。",
+      "sourceIds": []
+    },
+    {
+      "heading": "碰撞痕跡可以留下不止一種解釋",
+      "text": "依運安會對中央社說明，調查將比對軌道沿線痕跡與車下部件，並查閱車輛與軌道的檢修、養護紀錄。看到損傷，仍要判斷它是事故前的異常還是事故中的結果。",
+      "sourceIds": []
+    },
+    {
+      "heading": "乘客先用哪一份資料",
+      "text": "復駛通報可確認路線狀態，實際班次或退票則回到臺鐵最新公告及個別車票適用條件。這些資料不必等事故報告才具有用途。",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "heading": "不同機關回答不同問題",
+      "text": "營運者先處理路線及旅客，事故調查則重建事件順序。兩種訊息並列，可以同時理解交通恢復與安全問題仍未釐清。",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "heading": "下一個觀察節點",
+      "text": "等待運安會公布可比對的調查資料，觀察證據是否能把最早異常與後續損傷分開。通車時刻不應拿來代替成因，也不應拿來推算誰應負責。",
+      "sourceIds": []
+    }
+  ],
+  "sourceKeys": [],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "臺鐵12月27日09:10雙線通車通報",
+      "url": "https://www.railway.gov.tw/tra-tip-web/tip/tip009/tip911/newsDtl?newsNo=8ae4cac3a2b3cb8b01a2b51e1599014d",
+      "publisher": "國營臺灣鐵路股份有限公司",
+      "publishedAt": "2026-12-27",
+      "checkedAt": "2026-12-28T01:04:41.741Z",
+      "contentHash": "25ac2f2b079e857bcd51dc72bb7ee1b1913a71afbaf46c8c6c25ba5daf3d837d"
+    },
+    {
+      "id": "S2",
+      "title": "臺鐵12月27日07:40單線通車通報",
+      "url": "https://tip.railway.gov.tw/tra-tip-web/tip/tip009/tip911/newsDtl?newsNo=8ae4cac3a2b3cb8b01a2b4c817d800c6",
+      "publisher": "國營臺灣鐵路股份有限公司",
+      "publishedAt": "2026-12-27",
+      "checkedAt": "2026-12-28T01:04:41.741Z",
+      "contentHash": "477df611e2be2a64038a8b3c570f3fbca41c0ce7a10941c4df7761a1b2941664"
+    }
+  ],
+  "claims": [
+    {
+      "claim": "第9車07:20完成復軌、08:17拖離，09:10恢復雙線。",
+      "evidence": [
+        {
+          "sourceId": "S1",
+          "quote": "第9節車廂轉向架損壞嚴重復軌作業較為困難費時，於07時20分完成復軌作業，08時17分完成車廂拖離作業，09時10分恢復雙線通車。"
+        }
+      ]
+    },
+    {
+      "claim": "07:40所發公告把09:00列為預估，單線已在07:14恢復。",
+      "evidence": [
+        {
+          "sourceId": "S2",
+          "quote": "臺鐵公司07時14分已先恢復單線雙向通車，並持續全力搶修中，預估09時00分恢復雙線通車"
+        }
+      ]
+    }
+  ],
+  "reviewedAt": "2026-12-28",
+  "generatedAt": "2026-12-28T01:04:41.741Z",
+  "verification": {
+    "status": "source_checked",
+    "humanReviewed": false,
+    "checkedAt": "2026-12-28T01:04:41.741Z",
+    "method": "比對兩份臺鐵通報，以中央社12月27日對運安會立案及蒐證方向的報導補充，將實績與調查分開。",
+    "factClaims": 2,
+    "readableDocuments": 2
+  }
+}
