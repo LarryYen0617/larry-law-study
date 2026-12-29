@@ -1,0 +1,111 @@
+{
+  "kind": "agent_original",
+  "id": "news-2026-12-29-business-indicators",
+  "date": "2026-12-29",
+  "subject": "economics",
+  "title": "景氣第十二顆紅燈，為何領先指標反而走弱？",
+  "intro": "11月景氣39分，較10月降1分，仍在紅燈區間；同時指標與領先指標方向不同。",
+  "reflection": "一個指標適合回答一類問題：綜合燈號看當前，領先指標提醒下一步要查什麼。",
+  "sections": [
+    {
+      "heading": "39分仍是紅燈",
+      "text": "國發會12月28日公布11月分數39分，較上月減少1分。區間分類不會因每一分變動立即改色。",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "heading": "同時與領先指標",
+      "text": "同時指標續升，領先指標經回溯修正轉為下滑。前者描寫當前活動，後者是觀察未來變化的線索，不是衰退宣告。",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "heading": "工業生產是另一種統計",
+      "text": "經濟部公布11月工業生產較去年同月增加29.38%，製造業增加31.42%。與燈號月減1分沒有算術矛盾。",
+      "sourceIds": [
+        "S2"
+      ]
+    },
+    {
+      "heading": "比較基準必須寫出來",
+      "text": "39分是綜合分數，29.38%是工業生產年增率。就算都寫在一張圖上，也不是相同單位或時間基準。",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "heading": "不同讀者需要不同拆分",
+      "text": "出口供應鏈會重視訂單與擴產；面向本地消費的店家，更需要看各自來客與支出。總體指標不能代替產業、企業或家庭的紀錄。",
+      "sourceIds": []
+    },
+    {
+      "heading": "修正不是造假",
+      "text": "本月報告包括對歷史資料的回溯修正。分析連續走勢時，以同一發布版本比較，並保留新舊差異。",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "heading": "下次要追哪些數字",
+      "text": "等12月報告，核對領先指標是否續弱，以及高基期下工業生產年增率和月變動是否仍指向相同方向。",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "sourceKeys": [],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "115年11月份景氣概況新聞稿",
+      "url": "https://www.ndc.gov.tw/nc_332_40803",
+      "publisher": "國家發展委員會",
+      "publishedAt": "2026-12-28",
+      "checkedAt": "2026-12-29T00:59:00Z",
+      "contentHash": "bac1579ad82ac6a76960f6dd8e5df518f11b00c2ed3aceaef0fce687bb277751"
+    },
+    {
+      "id": "S2",
+      "title": "115年11月工業生產統計",
+      "url": "https://www.moea.gov.tw/Mns/populace/news/wHandNews_File.ashx?file_id=129716",
+      "publisher": "經濟部",
+      "publishedAt": "2026-12-23",
+      "checkedAt": "2026-12-29T00:59:00Z",
+      "contentHash": "554df7a0c41f7834542d7c298177b746ad5fc4780b369297c0f34d01274c337c"
+    }
+  ],
+  "claims": [
+    {
+      "claim": "11月景氣分數39分，月減1分，燈號仍紅。",
+      "evidence": [
+        {
+          "sourceId": "S1",
+          "quote": "115年11月景氣對策信號綜合判斷分數為39分，較上月減少1分，燈號續呈紅燈"
+        }
+      ]
+    },
+    {
+      "claim": "經濟部11月工業生產較上年同月增29.38%，製造業增31.42%。",
+      "evidence": [
+        {
+          "sourceId": "S2",
+          "quote": "工業生產增加29.38%，其中製造業增加31.42%"
+        }
+      ]
+    }
+  ],
+  "reviewedAt": "2026-12-29",
+  "generatedAt": "2026-12-29T00:59:00Z",
+  "verification": {
+    "status": "source_checked",
+    "humanReviewed": false,
+    "checkedAt": "2026-12-29T00:59:00Z",
+    "method": "核對國發會與經濟部原始資料，區分綜合燈號、單項統計與因果解釋。",
+    "factClaims": 2,
+    "readableDocuments": 2
+  }
+}
