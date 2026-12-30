@@ -1,0 +1,114 @@
+{
+  "kind": "agent_original",
+  "id": "news-2026-12-30-influenza-vaccine",
+  "date": "2026-12-30",
+  "subject": "public-safety",
+  "title": "加強型流感疫苗1月5日擴大：先看資格，再看重症趨勢",
+  "intro": "疾管署12月29日宣布，把公費加強型流感疫苗對象擴大到全國65歲以上尚未接種本季流感疫苗者。",
+  "reflection": "接種資格是公告；病例計數是監測；措施是否改變結果，需要另外追蹤。",
+  "sections": [
+    {
+      "heading": "新制尚未生效",
+      "text": "自2027年1月5日起，對象由部分機構長者擴大至全國符合條件的長者，不是12月29日公告即生效。",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "heading": "不是所有長者都適用",
+      "text": "原始公告另列尚未接種本季流感疫苗的條件，並以民國51年12月31日（含）以前出生判定年齡資格。",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "heading": "重症超過千例的口徑",
+      "text": "12月29日公布本流感季累計1125例重症及281例死亡，流感季從10月1日起算，不是日曆年累計。",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "heading": "假日看診會影響單週統計",
+      "text": "疾管署說明，連假門診休診影響當週類流感就診統計。不能只看一週人次變少就判斷傳播下降。",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "heading": "從符合資格到實際接種",
+      "text": "家屬要確認地方合約院所與供應，診所則須安排服務量。全國合計庫存不等於每家診所備有同樣數量。",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "heading": "比率不是效果值",
+      "text": "重症病人中未接種的比例，是病例構成。要估計疫苗效果，需要適當對照及年齡等條件，不能把這個比例直接當效果。",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "heading": "下一個檢查點",
+      "text": "1月5日確認實際開放及地方接種資訊；春節前追蹤例行週報的就診與重症走勢，不把預估高峰寫成已發生。",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "sourceKeys": [],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "疾管署12月29日流感疫情報告及接種資格公告",
+      "url": "https://www.cdc.gov.tw/Category/ListContent/EmXemht4IT-IRAPrAnyG9A?uaid=UjFc34mTps5sRORMfErgFA",
+      "publisher": "衛生福利部疾病管制署",
+      "publishedAt": "2026-12-29",
+      "checkedAt": "2026-12-30T01:06:47.413Z",
+      "contentHash": "5d18ce2e4767382fcf79d4833f4215757b11893e10af5861ddda629ad71c5222"
+    },
+    {
+      "id": "S2",
+      "title": "疾管署流感疫苗接種專區",
+      "url": "https://www.cdc.gov.tw/Category/MPage/S_ZLz0yyc2lAQ9TStMB0uA",
+      "publisher": "衛生福利部疾病管制署",
+      "publishedAt": "2026-12-29",
+      "checkedAt": "2026-12-30T01:06:47.413Z",
+      "contentHash": "06d9949ac30340c63e7269ff6a56382c7074ac484c2f80a2debc50da8b83ae98"
+    }
+  ],
+  "claims": [
+    {
+      "claim": "截至12月29日公布，本季累計1125例重症與281例死亡。",
+      "evidence": [
+        {
+          "sourceId": "S1",
+          "quote": "已累計1125例重症病例及281例死亡"
+        }
+      ]
+    },
+    {
+      "claim": "疾管署專區列出2027年1月5日起擴大至65歲以上長者；新聞稿另明列本季未接種條件。",
+      "evidence": [
+        {
+          "sourceId": "S2",
+          "quote": "116/1/5起擴大對象：65歲以上長者"
+        }
+      ]
+    }
+  ],
+  "reviewedAt": "2026-12-30",
+  "generatedAt": "2026-12-30T01:06:47.413Z",
+  "verification": {
+    "status": "source_checked",
+    "humanReviewed": false,
+    "checkedAt": "2026-12-30T01:06:47.413Z",
+    "method": "比對疾管署新聞稿與疫苗接種專區，保留統計口徑及生效日期。",
+    "factClaims": 2,
+    "readableDocuments": 2
+  }
+}
