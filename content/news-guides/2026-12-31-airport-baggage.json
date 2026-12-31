@@ -1,0 +1,109 @@
+{
+  "kind": "agent_original",
+  "id": "news-2026-12-31-airport-baggage",
+  "date": "2026-12-31",
+  "subject": "public-safety",
+  "title": "桃機行李延誤：跨地勤支援是研議，不是已上路",
+  "intro": "12月29日晚間部分航班行李等候較長；交通部30日視察，將協調三家地勤研議相互支援。",
+  "reflection": "把流程、承載量與實際等待分開記錄，才能看出改善在哪裡。",
+  "sections": [
+    {
+      "heading": "確定的新進展",
+      "text": "交通部12月30日視察入境行李流程，表示將協調3家地勤公司研議互援。",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "heading": "研議不等於正式生效",
+      "text": "目前不能以跨公司支援已運作描述。後續看權責、啟動條件及值班安排何時公布。",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "heading": "旅運人次不是等待時間",
+      "text": "交通部先前指出今年上半年桃機旅客約2,580萬人次、年增10%。這是背景，不能單憑總量推算12月29日各班次等待。",
+      "sourceIds": [
+        "S2"
+      ]
+    },
+    {
+      "heading": "從機坪到轉盤",
+      "text": "旅客看到的轉盤是最後一段，前面仍有卸載、裝車、運送。定位瓶頸需要逐段時間和人力紀錄。",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "heading": "備援與勞動條件是兩件事",
+      "text": "臨時增援可以協助消化尖峰；穩定排班和留任涉及更長期的勞動條件。交通部要求照顧基層，也應持續查核落實。",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "heading": "不能只公布平均",
+      "text": "應區分不同時段與航班，追蹤首件及末件行李等候，避免正常班次遮住最慢的一群。",
+      "sourceIds": []
+    },
+    {
+      "heading": "連假後看什麼",
+      "text": "觀察跨公司支援是否有正式規則，並用高峰時間的等待與工時評估。沒有公開數字時，不宣稱已改善。",
+      "sourceIds": [
+        "S1"
+      ]
+    }
+  ],
+  "sourceKeys": [],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "交通部視察桃機行李作業",
+      "url": "https://www.motc.gov.tw/ch/app/news_list/view?id=14&module=news&serno=a42f1cd3-ad91-48eb-b314-1f822a2f4f4d",
+      "publisher": "交通部",
+      "publishedAt": "2026-12-30",
+      "checkedAt": "2026-12-31T00:59:52.984Z",
+      "contentHash": "a6d6ecabc739b5b35164c50664e743b255c6334904ff4d69bcdd4420fa82969d"
+    },
+    {
+      "id": "S2",
+      "title": "交通部2026年機場服務費與營運背景",
+      "url": "https://www.motc.gov.tw/ch/app/news_list/view?id=14&module=news&serno=37845262-85f9-4333-83f8-2a469d84eb86",
+      "publisher": "交通部",
+      "publishedAt": "2026-08-04",
+      "checkedAt": "2026-12-31T00:59:52.984Z",
+      "contentHash": "6e87ad002d4e60877564f213442b7288bda5f1bdaa40c6a7da5f8f737670e099"
+    }
+  ],
+  "claims": [
+    {
+      "claim": "交通部表示將協調三家地勤研議支援，尚非制度全面落地。",
+      "evidence": [
+        {
+          "sourceId": "S1",
+          "quote": "後續交通部將協調3家地勤公司，研議在人力不足時相互調度支援機制"
+        }
+      ]
+    },
+    {
+      "claim": "交通部先前資料指出2026上半年桃機旅客約2,580萬人次，年增10%。",
+      "evidence": [
+        {
+          "sourceId": "S2",
+          "quote": "桃園機場115年上半年旅客量約2,580萬人次，較去年同期成長10%"
+        }
+      ]
+    }
+  ],
+  "reviewedAt": "2026-12-31",
+  "generatedAt": "2026-12-31T00:59:52.984Z",
+  "verification": {
+    "status": "source_checked",
+    "humanReviewed": false,
+    "checkedAt": "2026-12-31T00:59:52.984Z",
+    "method": "比對交通部12月30日視察說明及先前公開旅運統計；前者是調度進度，後者僅供背景。",
+    "factClaims": 2,
+    "readableDocuments": 2
+  }
+}
