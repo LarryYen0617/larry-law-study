@@ -1,0 +1,113 @@
+{
+  "kind": "agent_original",
+  "id": "news-2027-01-01-bond-etf-tax",
+  "date": "2027-01-01",
+  "subject": "public-law",
+  "title": "債券ETF證交稅新制：三個日期與商品例外",
+  "intro": "12月30日公布證券交易稅條例第2條之1，1月1日生效，符合條件的主動式債券ETF納入停徵。",
+  "reflection": "把公布、生效、交易日和適用範圍拆開，才能看清新制。",
+  "sections": [
+    {
+      "heading": "規範已修正公布",
+      "text": "總統2026年12月30日公布第2條之1修正，財政部確認元旦生效。",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "heading": "延長的是既有停徵",
+      "text": "公司債、金融債及符合條件的被動式債券ETF停徵延至民國125年12月31日。",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "heading": "新納入的是特定主動式債券ETF",
+      "text": "條文納入以債券為主要投資標的的上市、上櫃主動式ETF受益憑證，不是所有主動式ETF。",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "heading": "商品例外",
+      "text": "槓桿型及反向型債券ETF不適用第2項停徵。商品名稱中有債券二字並不能代替分類。",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "heading": "實際市場節點",
+      "text": "元旦生效不代表元旦有交易；賦稅署指1月4日為年度交易首日。",
+      "sourceIds": [
+        "S2"
+      ]
+    },
+    {
+      "heading": "法學小例",
+      "text": "若案例同時給出一般主動式債券ETF與反向債券ETF，應先辨認商品，再選擇條文與例外，不能把兩者一體套用。",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "heading": "觀察點",
+      "text": "停徵是證交稅規範，不是所有稅費或投資風險都消失。後續可核對券商交割資訊與財政部解釋。",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "sourceKeys": [],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "總統令修正公布證券交易稅條例第2條之1",
+      "url": "https://law.moj.gov.tw/News/NewsDetail.aspx?msgid=201231",
+      "publisher": "全國法規資料庫",
+      "publishedAt": "2026-12-30",
+      "checkedAt": "2027-01-01T01:00:13.681Z",
+      "contentHash": "f952f4e637463e43344b56d4f65e8bf2b58cc0088ac7c9359863d7c248d41b09"
+    },
+    {
+      "id": "S2",
+      "title": "賦稅署：證券交易稅條例第2條之1修正公布",
+      "url": "https://www.dot.gov.tw/singlehtml/ch26?cntId=e2746bd9fdc04b4ea618234de5c23848",
+      "publisher": "財政部賦稅署",
+      "publishedAt": "2026-12-30",
+      "checkedAt": "2027-01-01T01:00:13.681Z",
+      "contentHash": "2f3abca91fd3db4c63171de81c98407235035b5db7048bc327187e3df037fc5d"
+    }
+  ],
+  "claims": [
+    {
+      "claim": "槓桿型及反向型債券ETF不適用該停徵規定。",
+      "evidence": [
+        {
+          "sourceId": "S1",
+          "quote": "槓桿型、反向型之債券指數股票型基金及債券主動式交易所交易基金之受益憑證，不適用前項規定。"
+        }
+      ]
+    },
+    {
+      "claim": "修正自1月1日生效，財政部說明今年交易首日為1月4日。",
+      "evidence": [
+        {
+          "sourceId": "S2",
+          "quote": "係自116年1月1日生效，爰116年1月4日（116年度交易首日）起之交易案件，即可停徵證交稅"
+        }
+      ]
+    }
+  ],
+  "reviewedAt": "2027-01-01",
+  "generatedAt": "2027-01-01T01:00:13.681Z",
+  "verification": {
+    "status": "source_checked",
+    "humanReviewed": false,
+    "checkedAt": "2027-01-01T01:00:13.681Z",
+    "method": "逐項核對總統令條文與財政部說明，區分公布、生效、交易首日與商品例外。",
+    "factClaims": 2,
+    "readableDocuments": 2
+  }
+}
