@@ -1,0 +1,114 @@
+{
+  "kind": "agent_original",
+  "date": "2027-01-02",
+  "sourceKeys": [],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "禁用廚餘養豬進入最後一哩路",
+      "publisher": "農業部",
+      "publishedAt": "2026-12-31",
+      "url": "https://www.moa.gov.tw/theme_data.php?id=10373&sub_theme=agri&theme=news",
+      "checkedAt": "2027-01-02T01:04:02.514Z",
+      "contentHash": "b8f0403c0a0e855d553176c0ceded63bccc25e42fbfc19c32f3be71d83c6a5cc"
+    },
+    {
+      "id": "S2",
+      "title": "全面禁止廚餘養豬首日聯合稽查　臺中、彰化共查獲3案",
+      "publisher": "農業部動植物防疫檢疫署",
+      "publishedAt": "2027-01-01",
+      "url": "https://www.aphia.gov.tw/theme_data.php?id=21604&theme=NewInfoListWS",
+      "checkedAt": "2027-01-02T01:04:02.514Z",
+      "contentHash": "ca8a5a39fa167cf7e1641225d12a5128bcfb4d76540c9d64202c347746db6c64"
+    }
+  ],
+  "claims": [
+    {
+      "claim": "農業部在政策生效前宣布，元旦連假優先查核57場高風險養豬場。",
+      "evidence": [
+        {
+          "sourceId": "S1",
+          "quote": "政府將自元旦連假起全國同步啟動檢、警、環、農聯合稽查，優先針對57場高風險養豬場加強查核"
+        }
+      ]
+    },
+    {
+      "claim": "防檢署公布首日9縣市查核37場、查獲3案。",
+      "evidence": [
+        {
+          "sourceId": "S2",
+          "quote": "首日9縣市共查核37場，查獲違規3案，其中臺中市2案、彰化縣1案"
+        }
+      ]
+    }
+  ],
+  "reviewedAt": "2027-01-02",
+  "generatedAt": "2027-01-02T01:04:02.514Z",
+  "verification": {
+    "status": "source_checked",
+    "humanReviewed": false,
+    "checkedAt": "2027-01-02T01:04:02.514Z",
+    "method": "核對農業部公布的稽查計畫與防檢署首日原始通報；僅將兩份公告各自支持的事實列入證據。",
+    "factClaims": 2,
+    "readableDocuments": 2
+  },
+  "id": "news-2027-01-02-food-waste-pig-ban",
+  "subject": "public-safety",
+  "title": "禁用廚餘養豬首日：三案揭露了什麼？",
+  "intro": "2027年1月1日全面禁用廚餘養豬，首日聯合稽查在9縣市查核37場、查獲3案。這是執法訊號，不是全國違規率。",
+  "reflection": "分清稽查對象、查獲行為與裁處結果，才能讀懂禁令上路後的數字。",
+  "sections": [
+    {
+      "heading": "元旦首日的結果",
+      "text": "中央應變中心公布臺中2案、彰化1案，後續由地方政府依法處理。首日通報不等於裁處書已作成，也不是發現3處感染。",
+      "sourceIds": [
+        "S2"
+      ]
+    },
+    {
+      "heading": "57與37不是同一件事",
+      "text": "57是連假期間優先查核的高風險場數；37是首日實際查核場數。查獲數可作為執法線索，不足以推估所有養豬場狀況。",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "heading": "查的是行為，不只是設備",
+      "text": "防檢署指出，已通過舊制再利用檢核的養豬場也不得再將廚餘運入，蒸煮後同樣不能餵豬。稽查也查剩餘廚餘清運。",
+      "sourceIds": [
+        "S2"
+      ]
+    },
+    {
+      "heading": "兩種行為要分開",
+      "text": "防檢署說明，違規搬運入場與違規餵豬各有適用規定。看到殘留物只是案件起點，須核對何時、如何運入或使用，才能區分待證事實。",
+      "sourceIds": [
+        "S2"
+      ]
+    },
+    {
+      "heading": "養豬場之外，仍有廚餘",
+      "text": "禁止餵豬降低一條防疫風險，但家庭與餐飲端的廚餘仍須去化。有無穩定收運、轉用和處理量能，是和查獲數不同的政策成績。",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "heading": "情境題：能說全國每十二場就有一場違規嗎？",
+      "text": "問題的關鍵不是除法，而是被稽查的對象如何選出。要以抽樣估計全國，須公布涵蓋範圍、抽樣方法及查核標準。",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "heading": "連假後看兩條線",
+      "text": "一是案件如何裁處、複查，二是地方政府如何查核原廚餘養豬場與飼養199頭以下的場。若要檢視廚餘去向，另看地方的收運及去化實績。",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ]
+    }
+  ]
+}
